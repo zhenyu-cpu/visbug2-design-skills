@@ -1,4 +1,5 @@
 /** Change-record capability. Pure where possible; DOM work stays behind this seam. */
+import { parseApplyInput, SCHEMA_VERSION } from './schema.js'
 
 const propertyCapability = property => {
   if (/^padding/i.test(property)) return 'padding'
@@ -72,6 +73,7 @@ export function createRecordBridge({ state, t, visbug, updateBridgeButton }) {
         : computedValue(element, property)
       const verified = normalizeValue(after) === normalizeValue(value)
       const entry = {
+        schemaVersion: SCHEMA_VERSION,
         caseId: `${pidOf(element)}-${property}-${state.changes.length + 1}`,
         capabilityId: propertyCapability(property),
         target: {pid: pidOf(element), property, value},
@@ -104,7 +106,7 @@ export function createRecordBridge({ state, t, visbug, updateBridgeButton }) {
   }
 
   const exportPayload = async () => ({
-    locale: state.locale,
+    schemaVersion: SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
     changeCount: state.changes.length,
     verifiedCount: state.changes.filter(c => c.verified).length,
@@ -136,8 +138,11 @@ export function createRecordBridge({ state, t, visbug, updateBridgeButton }) {
     return payload
   }
 
-  const applyChange = ({ pid, property, value, capabilityId, via = 'skill-api' }) => {
+  const applyChange = input => {
     if (!state.designVisible) return null
+    const parsed = parseApplyInput(input)
+    if (!parsed.ok) throw new TypeError(parsed.error)
+    const { pid, property, value, capabilityId, via } = parsed.value
     const element = document.querySelector(`[data-pid="${pid}"]`)
     if (!element) throw new Error(`pid not found: ${pid}`)
     const isText = property === 'textContent' || property === 'text'
@@ -147,12 +152,10 @@ export function createRecordBridge({ state, t, visbug, updateBridgeButton }) {
 
     const write = next => {
       if (isText) {
-        element.textContent = next
+        element.textContent = String(next)
         return
       }
-      const css = cssProperty(property)
-      if (css.startsWith('--') || css.includes('-')) element.style.setProperty(css, String(next))
-      else element.style[property] = next
+      element.style.setProperty(cssProperty(property), String(next))
     }
 
     const change = {
@@ -180,7 +183,13 @@ export function createRecordBridge({ state, t, visbug, updateBridgeButton }) {
     }
   }
 
-  const applyBatch = changes => changes.map(applyChange)
+  const applyBatch = changes => {
+    if (!Array.isArray(changes)) throw new TypeError('changes must be an array')
+    const parsed = changes.map(parseApplyInput)
+    const invalid = parsed.find(item => !item.ok)
+    if (invalid) throw new TypeError(invalid.error)
+    return parsed.map(item => applyChange(item.value))
+  }
   const result = () => exportPayload()
 
   return {record, applyChange, applyBatch, result, copyForAI, exportForAI}

@@ -1,0 +1,9 @@
+{
+  "name": "visbug2-design-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && node scripts/i18n-check.mjs",
+    "i18n": "node scripts/i18n-check.mjs"
+  }
+}
