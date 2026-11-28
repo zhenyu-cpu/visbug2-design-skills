@@ -4,11 +4,10 @@
  * No network or external resource is required.
  */
 
-import { browserLocale, normalizeLocale, t as translate } from './i18n.js'
+import { createLocale } from './bridge/locale.js'
+import { installPointerGating } from './bridge/events.js'
 
-const override = new URLSearchParams(location.search).get('locale')
-const locale = override ? normalizeLocale(override) : browserLocale()
-const t = key => translate(locale, key)
+const { locale, t, translateModel } = createLocale(location.search)
 
 const LAB = window.__VISBUG_LAB__ = {
   locale,
@@ -18,46 +17,8 @@ const LAB = window.__VISBUG_LAB__ = {
   designVisible: true,
 }
 
-const pointerEvents = new Set(['pointerdown', 'pointermove', 'pointerup',
-  'mousedown', 'mousemove', 'mouseup', 'click'])
-const originalDocumentAdd = document.addEventListener.bind(document)
-document.addEventListener = function (type, listener, options) {
-  if (!pointerEvents.has(type)) return originalDocumentAdd.call(this, type, listener, options)
-  const wrapped = event => {
-    if (!LAB.designVisible) return
-    return typeof listener === 'function'
-      ? listener.call(this, event)
-      : listener.handleEvent?.(event)
-  }
-  return originalDocumentAdd.call(this, type, wrapped, options)
-}
+installPointerGating(LAB)
 
-const originalBodyAdd = document.body.addEventListener.bind(document.body)
-document.body.addEventListener = function (type, listener, options) {
-  if (!pointerEvents.has(type)) return originalBodyAdd.call(this, type, listener, options)
-  const wrapped = event => {
-    if (!LAB.designVisible) return
-    return typeof listener === 'function'
-      ? listener.call(this, event)
-      : listener.handleEvent?.(event)
-  }
-  return originalBodyAdd.call(this, type, wrapped, options)
-}
-
-const translateModel = model => Object.fromEntries(
-  Object.entries(model).map(([key, entry]) => {
-    const label = String(entry.label)
-    const localized = /<u>(.)<\/u>/.test(label)
-      ? label.replace(/^.*<u>(.)<\/u>.*<\/span>$/,
-          (_, letter) => `<span><u>${letter}</u>${t(entry.tool)}</span>`)
-      : t(entry.tool)
-    return [key, {
-      ...entry,
-      label: localized,
-      description: t(`${entry.tool}Description`),
-      instruction: t(`${entry.tool}Instruction`),
-    }]
-  }))
 
 if (!customElements.get('vis-bug'))
   await import('./assets/bundle.js')

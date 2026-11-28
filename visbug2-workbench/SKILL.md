@@ -5,7 +5,7 @@ description: 可视化工作台：把 VisBug2 注入原型网页，支持 UI 级
 
 # 可视化工作台
 
-共享 reference：`../../references/capabilities.md`、`../../references/sidebar-behavior.md`。
+共享 reference：`../references/capabilities.md`、`../references/sidebar-behavior.md`、`../references/design-bridge.md`。
 
 ## 步骤
 
@@ -27,5 +27,5 @@ description: 可视化工作台：把 VisBug2 注入原型网页，支持 UI 级
 - 命令含空格时（如 `empty page`）保持原样传给 `execCommand`。
 - 运行时资源全部位于 `assets/`：`bundle.js`、`chunks/`、`tuts/`，由适配器通过 `import.meta.url` 相对解析；离线时从本地静态服务器打开即可，不加载任何外部资源。
 
-- 侧边栏布局、收起/展开状态与选择隔离以 `../../references/sidebar-behavior.md` 为准。
+- 侧边栏布局、收起/展开状态与选择隔离以 `../references/sidebar-behavior.md` 为准。
 

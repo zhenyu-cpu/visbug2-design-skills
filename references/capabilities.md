@@ -39,7 +39,7 @@
 ## 本地化规则
 
 - 只支持 `zh-CN` 与 `en` 两种 locale；默认取 `navigator.language`，`zh-*` 映射为 `zh-CN`，`en-*` 映射为 `en`，其他语言回退 `zh-CN`。
-- 字符串集中在 `visbug2-workbench/i18n.js`，两种 locale 的键集合必须完全一致，由 `metrics/i18n-check.mjs` 校验。
+- 字符串集中在 `visbug2-workbench/i18n.js`，两种 locale 的键集合必须完全一致；`REQUIRED_KEYS` 是唯一权威键表，由外部检验器比对。
 - `toolbar_model` 在 `append` 前替换，保留 `icon`，翻译 `label / description / instruction`；`<u>` 标签保留在译文中以维持快捷键下划线。
 - 选中菜单、颜色控件 aria-label、导出面板与导出说明同属 locale 表，禁止混入另一种语言的硬编码文案。
 - `selectionActions[].label` 是纯字符串，直接按 locale 生成。
