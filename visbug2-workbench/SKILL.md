@@ -1,11 +1,11 @@
 ---
 name: visbug2-workbench
-description: VisBug2 可视化工作台。把 VisBug2 注入运行中的原型网页，注入中文/多语言能力面板，支持 UI 级调整，把结构化修改记录回写源码。用于 网页里直接改 UI、注入设计工具、可视化调整、打开设计网页。
+description: 可视化工作台：把 VisBug2 注入原型网页，支持 UI 级调整与结构化修改记录回写。用于网页里直接改 UI、注入设计工具、可视化调整。
 ---
 
 # 可视化工作台
 
-共享 reference：`../prototype-ui-design/capabilities.md`、`sidebar-behavior.md`。
+共享 reference：`../../references/capabilities.md`、`../../references/sidebar-behavior.md`。
 
 ## 步骤
 
@@ -25,11 +25,7 @@ description: VisBug2 可视化工作台。把 VisBug2 注入运行中的原型�
 - bundle 是 ES module + `chunks/`，`file://` 不可用。
 - `vis-bug` 使用 closed shadow DOM，外部只通过公开方法与原型链钩子操作。
 - 命令含空格时（如 `empty page`）保持原样传给 `execCommand`。
-
-
-- 左侧工具栏提供两个同风格入口：「复制给 AI」只复制结构化记录到剪贴板；「导出给 AI」只导出结构化 JSON 文件。不在选中元素菜单里重复提供这两个操作。
 - 运行时资源全部位于 `assets/`：`bundle.js`、`chunks/`、`tuts/`，由适配器通过 `import.meta.url` 相对解析；离线时从本地静态服务器打开即可，不加载任何外部资源。
 
-- 收起入口位于整列最底部：展开时作为工具栏最后一个圆形控件，与颜色控件同列；收起后变为可拖拽的圆点，拖到任意位置后点击即可展开，展开后的工具栏从该锚点对齐。只控制工具栏显隐，不改变设计 API 语义。
-- 状态通过 `window.__VISBUG_LAB__.setToolbarVisible(bool)` 与 `visbug-toolbar-toggle` 事件暴露，文案随 locale 切换。
+- 侧边栏布局、收起/展开状态与选择隔离以 `../../references/sidebar-behavior.md` 为准。
 
