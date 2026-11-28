@@ -14,3 +14,5 @@ A single agent skill for VisBug2 in-page visual design and refinement.
 ## Runtime assets
 
 `visbug2-workbench/assets/` contains the bundled VisBug2 runtime, chunks, and tutorial GIFs. The adapter resolves them through `import.meta.url`; no network resource is required. Serve the workspace over local HTTP before opening a prototype.
+
+Runtime build provenance and integrity hashes live in `visbug2-workbench/assets/BUILD.md`.
