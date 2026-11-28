@@ -1,6 +1,6 @@
 /** Sidebar UI: bridge actions, bottom collapse control, draggable collapsed dot. */
 
-export function installSidebar({ VisBugCE, visbug, state, t, copy, export: exportRecord }) {
+export function installSidebar({ VisBugCE, visbug, state, t, copy, export: exportRecord, animation }) {
   const originalSetup = VisBugCE.prototype.setup
   VisBugCE.prototype.setup = function () {
     originalSetup.call(this)
@@ -51,6 +51,13 @@ export function installSidebar({ VisBugCE, visbug, state, t, copy, export: expor
     this.$shadow.appendChild(style)
 
     const actions = [
+      {
+        key: 'animation',
+        label: t('animationTools'),
+        description: t('animationDescription'),
+        icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M14 5v14M3 10h18M3 15h18"/>',
+        run: () => animation(),
+      },
       {
         key: 'copy',
         label: t('copyForAI'),

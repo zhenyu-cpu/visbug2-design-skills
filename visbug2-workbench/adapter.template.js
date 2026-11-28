@@ -8,6 +8,7 @@ import { createLocale } from './bridge/locale.js'
 import { installPointerGating } from './bridge/events.js'
 import { createRecordBridge } from './bridge/records.js'
 import { installSidebar } from './bridge/sidebar.js'
+import { createAnimationInspector } from './bridge/animation.js'
 
 const { locale, t, translateModel } = createLocale(location.search)
 
@@ -21,6 +22,7 @@ const LAB = window.__VISBUG_LAB__ = {
 
 installPointerGating(LAB)
 let updateBridgeButton = () => {}
+let animationInspector = null
 
 
 if (!customElements.get('vis-bug'))
@@ -89,8 +91,13 @@ installSidebar({
   t,
   copy: () => bridgeCopy(),
   export: () => bridgeDownload(),
+  animation: () => animationInspector?.open(),
 })
 document.body.prepend(visbug)
+
+animationInspector = createAnimationInspector({t, visbug})
+window.__VISBUG_LAB__.animations = pid => animationInspector.inspect(pid)
+window.__VISBUG_LAB__.animationControl = (index, action, time) => animationInspector.control(index, action, time)
 
 const originalSelect = visbug.selectorEngine.select.bind(visbug.selectorEngine)
 visbug.selectorEngine.select = (...args) => LAB.designVisible

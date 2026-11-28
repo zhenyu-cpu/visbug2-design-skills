@@ -13,7 +13,8 @@ window.__VISBUG_LAB__ = {
   result() -> payload,
   copyForAI() -> text,
   exportForAI() -> payload,
-  setToolbarVisible(bool) -> void
+  animations(pid?) -> records[],
+  animationControl(index, action, time?) -> record | null,
 }
 ```
 
@@ -27,7 +28,7 @@ window.__VISBUG_LAB__ = {
 | `bridge/events.js` | `installPointerGating(state)` | 仅在安装时包装 document/body 指针监听，按 `state.designVisible` 放行 |
 | `bridge/schema.js` | `parseApplyInput(input) -> {ok, value?, error?}`、`SCHEMA_VERSION` | 类型化输入边界、CSS 值白名单、版本号 |
 | `bridge/records.js` | `createRecordBridge({state, t, visbug, updateBridgeButton})` | 变更序列化、验证、`apply/applyBatch/result/copy/export` |
-| `bridge/sidebar.js` | `installSidebar({VisBugCE, visbug, state, t, copy, export})` | 工具栏入口、底部收起、拖拽圆点、展开锚点对齐 |
+| `bridge/animation.js` | `createAnimationInspector({t, visbug})` | WAAPI 动画枚举、播放/暂停/擦洗、检查面板 |
 
 ## 不变量
 
