@@ -6,6 +6,7 @@
 
 import { createLocale } from './bridge/locale.js'
 import { installPointerGating } from './bridge/events.js'
+import { createRecordBridge } from './bridge/records.js'
 
 const { locale, t, translateModel } = createLocale(location.search)
 
@@ -18,6 +19,7 @@ const LAB = window.__VISBUG_LAB__ = {
 }
 
 installPointerGating(LAB)
+let updateBridgeButton = () => {}
 
 
 if (!customElements.get('vis-bug'))
@@ -342,95 +344,6 @@ visbug.snapshot = () => Array.from(document.querySelectorAll('[data-pid]')).map(
   }
 })
 
-const propertyCapability = property => {
-  if (/^padding/i.test(property)) return 'padding'
-  if (/^margin/i.test(property)) return 'margin'
-  if (property === 'color') return 'font'
-  if (/background|fill/i.test(property)) return 'hueshift'
-  if (/shadow/i.test(property)) return 'boxshadow'
-  if (/transform/i.test(property)) return 'move'
-  if (/position/i.test(property)) return 'position'
-  if (/justify|align|flex/i.test(property)) return 'align'
-  if (/text/i.test(property)) return 'text'
-  if (/selected/i.test(property)) return 'search'
-  if (/3d/i.test(property)) return '3d-transform'
-  return 'inspector'
-}
-
-const pidOf = element => element?.dataset?.pid
-  || (element ? `${element.tagName.toLowerCase()}-${[...element.parentNode.children].indexOf(element)}` : 'unknown')
-
-const selectorOf = element => {
-  if (!element) return ''
-  if (element.dataset.pid) return `[data-pid="${element.dataset.pid}"]`
-  const parts = []
-  let node = element
-  while (node && node !== document.body && parts.length < 6) {
-    let part = node.tagName.toLowerCase()
-    if (node.id) part += `#${node.id}`
-    else if (node.className) part += `.${String(node.className).trim().split(/\s+/).join('.')}`
-    parts.unshift(part)
-    node = node.parentElement
-  }
-  return parts.join(' > ')
-}
-
-const flatten = change => change?.changes?.length ? change.changes : [change]
-
-const normalizeValue = value => {
-  const s = String(value ?? '').trim().toLowerCase()
-  const hex = s.match(/^#([0-9a-f]{6})$/)
-  if (hex) {
-    const r = parseInt(hex[1].slice(0, 2), 16)
-    const g = parseInt(hex[1].slice(2, 4), 16)
-    const b = parseInt(hex[1].slice(4, 6), 16)
-    return `rgb(${r}, ${g}, ${b})`
-  }
-  return s
-}
-
-const record = change => {
-  const now = performance.now()
-  for (const item of flatten(change)) {
-    const element = item.element
-    const property = item.property || item.attribute
-      || (item.newText !== undefined ? 'textContent' : 'style')
-    const value = item.newValue ?? item.newText ?? item.newPosition?.index ?? ''
-    const after = property === 'textContent'
-      ? element?.textContent
-      : element ? getComputedStyle(element)[property] : null
-    const verified = normalizeValue(after) === normalizeValue(value)
-    const entry = {
-      caseId: `${pidOf(element)}-${property}-${LAB.changes.length + 1}`,
-      capabilityId: propertyCapability(property),
-      target: {pid: pidOf(element), property, value},
-      actual: {
-        pid: pidOf(element), property,
-        value: property === 'textContent' ? element?.textContent : value,
-        selector: selectorOf(element),
-      },
-      origin: {
-        oldValue: item.oldValue ?? item.oldText ?? null,
-        newValue: value,
-        computedAfter: after,
-      },
-      verified,
-      timestamp: Date.now(),
-      elapsedMs: Math.round(now - LAB.startedAt),
-      ops: LAB.ops || 1,
-    }
-    LAB.changes.push(entry)
-    if (!verified) (LAB.failures ??= []).push(entry)
-  }
-  updateBridgeButton()
-}
-
-const push = visbug.history.push.bind(visbug.history)
-visbug.history.push = change => {
-  const ok = push(change)
-  if (ok) record(change)
-  return ok
-}
 
 const originalExec = visbug.execCommand.bind(visbug)
 visbug.execCommand = (command, context) => {
@@ -439,100 +352,9 @@ visbug.execCommand = (command, context) => {
   return originalExec(command, context)
 }
 
-const exportPayload = async () => ({
-  locale: LAB.locale,
-  exportedAt: new Date().toISOString(),
-  changeCount: LAB.changes.length,
-  verifiedCount: LAB.changes.filter(c => c.verified).length,
-  failedCount: (LAB.failures ?? []).length,
-  failures: LAB.failures ?? [],
-  changes: LAB.changes,
-  instruction: t('exportInstruction'),
-})
 
-const download = payload => {
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'})
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = `visbug-changes-${LAB.locale}.json`
-  a.click()
-  URL.revokeObjectURL(a.href)
-}
 
-const copyForAI = async () => {
-  const payload = await exportPayload()
-  const text = JSON.stringify(payload, null, 2)
-  try { await navigator.clipboard.writeText(text) } catch {}
-  return text
-}
-
-const exportForAI = async () => {
-  const payload = await exportPayload()
-  download(payload)
-  return payload
-}
-
-const exportAndCopy = async () => {
-  const payload = await exportPayload()
-  download(payload)
-  const text = JSON.stringify(payload, null, 2)
-  try { await navigator.clipboard.writeText(text) } catch {}
-  return payload
-}
-
-const cssProperty = property => property.startsWith('--') || property.includes('-')
-  ? property
-  : property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
-
-/** Programmatic path: AI applies a change through the skill and gets its record back. */
-const applyChange = ({ pid, property, value, capabilityId, via = 'skill-api' }) => {
-  if (!LAB.designVisible) return null
-  const element = document.querySelector(`[data-pid="${pid}"]`)
-  if (!element) throw new Error(`pid not found: ${pid}`)
-  const isText = property === 'textContent' || property === 'text'
-  const oldValue = isText
-    ? element.textContent
-    : getComputedStyle(element)[property] || element.style[property] || ''
-
-  const write = next => {
-    if (isText) {
-      element.textContent = next
-      return
-    }
-    const css = cssProperty(property)
-    if (css.startsWith('--') || css.includes('-')) element.style.setProperty(css, String(next))
-    else element.style[property] = next
-  }
-
-  const change = {
-    element,
-    property: isText ? 'textContent' : property,
-    oldValue,
-    newValue: value,
-    timestamp: Date.now(),
-    via,
-    canMerge: () => false,
-    undo: () => write(oldValue),
-    redo: () => write(value),
-  }
-  write(value)
-  visbug.history.push(change)
-  const record = LAB.changes.at(-1)
-  return {
-    pid: record.target.pid,
-    property: record.target.property,
-    oldValue: record.origin.oldValue,
-    newValue: record.origin.newValue,
-    ...record,
-    capabilityId: capabilityId ?? record.capabilityId,
-    via,
-  }
-}
-
-const applyChanges = changes => changes.map(applyChange)
-const result = () => exportPayload()
-
-const updateBridgeButton = () => {
+updateBridgeButton = () => {
   visbug.$shadow?.querySelectorAll('li[data-bridge-action]').forEach(button => {
     const key = button.getAttribute('data-bridge-action')
     const description = key === 'copy'
@@ -556,11 +378,14 @@ visbug.registerPlugin({
   },
 })
 
+const bridge = createRecordBridge({state: LAB, t, visbug, updateBridgeButton: () => updateBridgeButton()})
+const {applyChange, applyBatch, result, copyForAI, exportForAI} = bridge
+
 bridgeCopy = copyForAI
 bridgeDownload = exportForAI
 updateBridgeButton()
 window.__VISBUG_LAB__.copyForAI = copyForAI
 window.__VISBUG_LAB__.exportForAI = exportForAI
 window.__VISBUG_LAB__.apply = applyChange
-window.__VISBUG_LAB__.applyBatch = applyChanges
+window.__VISBUG_LAB__.applyBatch = applyBatch
 window.__VISBUG_LAB__.result = result
