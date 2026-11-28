@@ -1,10 +1,9 @@
 # VisBug2 design skills
 
-Two agent skills for HTML prototype design and in-page visual refinement.
+A single agent skill for VisBug2 in-page visual design and refinement.
 
-## Skills
+## Skill
 
-- `prototype-ui-design/` — generate an HTML/CSS prototype and its localized VisBug2 capability sheet.
 - `visbug2-workbench/` — inject the bundled VisBug2 runtime, expose localized sidebar actions, accept programmatic edits, and return structured change records.
 
 ## Shared reference
