@@ -8,6 +8,7 @@ import { createLocale } from './bridge/locale.js'
 import { installPointerGating } from './bridge/events.js'
 import { createRecordBridge } from './bridge/records.js'
 import { installSidebar } from './bridge/sidebar.js'
+import { collectTokens, compareSnapshots } from './bridge/tokens.js'
 import { createAnimationInspector } from './bridge/animation.js'
 
 const { locale, t, translateModel } = createLocale(location.search)
@@ -122,6 +123,7 @@ visbug.snapshot = () => Array.from(document.querySelectorAll('[data-pid]')).map(
   const style = getComputedStyle(element)
   return {
     pid: element.dataset.pid,
+    source: element.dataset.source || element.closest('[data-source]')?.dataset.source || null,
     color: style.color,
     backgroundColor: style.backgroundColor,
     fontSize: style.fontSize,
@@ -133,8 +135,16 @@ visbug.snapshot = () => Array.from(document.querySelectorAll('[data-pid]')).map(
     boxShadow: style.boxShadow,
     display: style.display,
     justifyContent: style.justifyContent,
+    '--ring-progress': style.getPropertyValue('--ring-progress').trim() || null,
+    '--ring-thickness': style.getPropertyValue('--ring-thickness').trim() || null,
   }
 })
+
+window.__VISBUG_LAB__.designTokens = pid => {
+  const rows = visbug.snapshot()
+  return collectTokens(pid ? rows.filter(row => row.pid === pid) : rows)
+}
+window.__VISBUG_LAB__.compare = reference => compareSnapshots(reference, visbug.snapshot())
 
 
 const originalExec = visbug.execCommand.bind(visbug)
@@ -162,16 +172,20 @@ updateBridgeButton = () => {
 
 visbug.registerPlugin({
   id: 'design-bridge-actions',
-  commands: ['export-changes', 'copy-changes'],
+  commands: ['export-changes', 'copy-changes', 'brief-changes'],
   execute: ({query}) => {
     if (query === '/copy-changes') return copyForAI()
     if (query === '/export-changes') return exportForAI()
+    if (query === '/brief-changes') return briefForAI()
     return visbug.execCommand('export-html')
   },
 })
 
 const bridge = createRecordBridge({state: LAB, t, visbug, updateBridgeButton: () => updateBridgeButton()})
-const {applyChange, applyBatch, result, copyForAI, exportForAI} = bridge
+const {
+  applyChange, applyBatch, shape, shapeSnapshot, briefForAI, rebindAnchors, anchorStatus,
+  undo, redo, result, copyForAI, exportForAI,
+} = bridge
 
 bridgeCopy = copyForAI
 bridgeDownload = exportForAI
@@ -180,4 +194,12 @@ window.__VISBUG_LAB__.copyForAI = copyForAI
 window.__VISBUG_LAB__.exportForAI = exportForAI
 window.__VISBUG_LAB__.apply = applyChange
 window.__VISBUG_LAB__.applyBatch = applyBatch
+window.__VISBUG_LAB__.shape = shape
+window.__VISBUG_LAB__.shapeSnapshot = shapeSnapshot
+window.__VISBUG_LAB__.snapshot = visbug.snapshot
+window.__VISBUG_LAB__.briefForAI = briefForAI
+window.__VISBUG_LAB__.rebindAnchors = rebindAnchors
+window.__VISBUG_LAB__.anchorStatus = anchorStatus
+window.__VISBUG_LAB__.undo = undo
+window.__VISBUG_LAB__.redo = redo
 window.__VISBUG_LAB__.result = result

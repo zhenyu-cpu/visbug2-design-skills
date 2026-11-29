@@ -95,6 +95,13 @@ export const DICT = Object.freeze({
     exportHtml: '导出为 HTML',
     changes: '条修改',
     exportInstruction: 'changes 数组可直接映射到原型源码；校验由外部套件完成。',
+    briefTitle: 'AI 改动简报',
+    briefTarget: '目标',
+    briefAnchor: '锚点',
+    briefSource: '源码',
+    briefVerified: '已验证',
+    briefNoChanges: '暂无修改记录',
+    briefAnchorStatus: '锚点状态',
   },
   en: {
     guides: 'Guides',
@@ -177,6 +184,13 @@ export const DICT = Object.freeze({
     exportHtml: 'Export as HTML',
     changes: 'changes',
     exportInstruction: 'The changes array maps directly to prototype source; validation is handled by the external harness.',
+    briefTitle: 'AI change brief',
+    briefTarget: 'Target',
+    briefAnchor: 'Anchor',
+    briefSource: 'Source',
+    briefVerified: 'Verified',
+    briefNoChanges: 'No changes recorded',
+    briefAnchorStatus: 'Anchor status',
   },
 })
 

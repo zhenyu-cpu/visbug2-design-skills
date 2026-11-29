@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseApplyInput, validateCssValue } from '../visbug2-workbench/bridge/schema.js'
+import { parseApplyInput, parseShapeInput, validateCssValue } from '../visbug2-workbench/bridge/schema.js'
 
 test('accepts normal style and text edits', () => {
   for (const input of [
@@ -41,4 +41,39 @@ test('rejects script and CSS injection values', () => {
 test('keeps valid functional CSS values', () => {
   assert.equal(validateCssValue('rgba(11, 110, 117, .18)'), 'rgba(11, 110, 117, .18)')
   assert.equal(validateCssValue('0 8px 24px rgba(11,110,117,.18)'), '0 8px 24px rgba(11,110,117,.18)')
+})
+
+test('rejects unbalanced parentheses', () => {
+  for (const value of ['red)', '(red', 'translate(-50%, -50%', 'calc(1px + 2px))']) {
+    assert.equal(validateCssValue(value), null)
+  }
+})
+
+test('parses shape intents into CSS writes', () => {
+  const ring = parseShapeInput({pid: 'ring-core', kind: 'ring', progress: 0.6, thickness: 20})
+  assert.equal(ring.ok, true)
+  assert.deepEqual(ring.value.writes, [
+    {property: '--ring-progress', value: '60%'},
+    {property: '--ring-thickness', value: '20px'},
+  ])
+  assert.equal(ring.value.capabilityId, 'shape-ring')
+
+  const circle = parseShapeInput({pid: 'avatar', kind: 'circle', diameter: 80})
+  assert.equal(circle.ok, true)
+  assert.deepEqual(circle.value.writes.map(write => write.property), ['width', 'height', 'borderRadius'])
+
+  const layout = parseShapeInput({pid: 'radial-menu', kind: 'layout', intent: 'center', axis: 'x'})
+  assert.equal(layout.ok, true)
+  assert.deepEqual(layout.value.writes, [{property: 'justifyContent', value: 'center'}])
+})
+
+test('rejects invalid shape intents', () => {
+  for (const input of [
+    {pid: 'ring-core', kind: 'ring', progress: 1.4},
+    {pid: 'avatar', kind: 'circle'},
+    {pid: 'radial-menu', kind: 'layout', intent: 'scatter'},
+    {pid: 'a"]', kind: 'ring', progress: 0.5},
+  ]) {
+    assert.equal(parseShapeInput(input).ok, false)
+  }
 })

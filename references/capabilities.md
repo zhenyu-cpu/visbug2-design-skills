@@ -36,6 +36,27 @@
 | loop-through-widths | loop through widths | 多宽度预览 | Loop widths |
 | expand-text | expand-text | 文本膨胀模拟 | Expand text |
 
+
+## 语义意图（AI 优先）
+
+| id | 调用 | zh-CN | EN |
+|---|---|---|---|
+| shape-ring | `shape({kind:'ring', progress, thickness, fill, track, label})` | 圆环语义调整 | Ring intent |
+| shape-circle | `shape({kind:'circle', diameter})` / `shape({kind:'radius', value})` | 圆形尺寸与圆角 | Circle intent |
+| layout-center | `shape({kind:'layout', intent:'center', axis?})` | 居中布局意图 | Center intent |
+| layout-distribute | `shape({kind:'layout', intent:'distribute', gap?})` | 等距分布意图 | Distribute intent |
+| design-tokens | `designTokens(pid?)` | 设计令牌提取 | Token extraction |
+| snapshot-diff | `compare(referenceSnapshot)` | 参考快照差异排序 | Snapshot diff |
+| anchor-status | `anchorStatus()` / `rebindAnchors()` | 锚点状态与重绑 | Anchor status |
+
+语义意图最终映射为 `applyBatch()` 的 CSS 写入；所有结果仍使用统一记录格式。
+
+## 交接命令
+
+| command | 说明 |
+|---|---|
+| `/brief-changes` | 输出带锚点与源码提示的 Markdown 简报 |
+
 ## 本地化规则
 
 - 只支持 `zh-CN` 与 `en` 两种 locale；默认取 `navigator.language`，`zh-*` 映射为 `zh-CN`，`en-*` 映射为 `en`，其他语言回退 `zh-CN`。
