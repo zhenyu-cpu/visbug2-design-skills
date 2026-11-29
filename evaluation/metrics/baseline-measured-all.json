@@ -1,0 +1,2183 @@
+{
+  "version": 1,
+  "measuredAt": "2026-11-29",
+  "method": "12-step code-only workflow baseline; skill time is measured one-call LAB.apply",
+  "cases": {
+    "bd-search-form-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 215.403,
+      "skillMs": 0.083,
+      "directPerOpMs": 17.95,
+      "skillPerOpMs": 0.083
+    },
+    "bd-util-news-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 240.343,
+      "skillMs": 0.063,
+      "directPerOpMs": 20.029,
+      "skillPerOpMs": 0.063
+    },
+    "bd-util-news-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 213.405,
+      "skillMs": 0.056,
+      "directPerOpMs": 17.784,
+      "skillPerOpMs": 0.056
+    },
+    "bd-util-news-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 216.811,
+      "skillMs": 0.435,
+      "directPerOpMs": 18.068,
+      "skillPerOpMs": 0.435
+    },
+    "bd-util-video-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 200.745,
+      "skillMs": 0.059,
+      "directPerOpMs": 16.729,
+      "skillPerOpMs": 0.059
+    },
+    "bd-util-video-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 204.683,
+      "skillMs": 0.037,
+      "directPerOpMs": 17.057,
+      "skillPerOpMs": 0.037
+    },
+    "bl-nav-1-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 257.38,
+      "skillMs": 0.058,
+      "directPerOpMs": 21.448,
+      "skillPerOpMs": 0.058
+    },
+    "bl-nav-1-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 209.483,
+      "skillMs": 0.05,
+      "directPerOpMs": 17.457,
+      "skillPerOpMs": 0.05
+    },
+    "bl-nav-1-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 221.83,
+      "skillMs": 0.369,
+      "directPerOpMs": 18.486,
+      "skillPerOpMs": 0.369
+    },
+    "bl-nav-2-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 204.967,
+      "skillMs": 0.056,
+      "directPerOpMs": 17.081,
+      "skillPerOpMs": 0.056
+    },
+    "bl-nav-2-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 203.145,
+      "skillMs": 0.037,
+      "directPerOpMs": 16.929,
+      "skillPerOpMs": 0.037
+    },
+    "bl-search-form-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 212.635,
+      "skillMs": 0.077,
+      "directPerOpMs": 17.72,
+      "skillPerOpMs": 0.077
+    },
+    "ct-nav-flight-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 221.6,
+      "skillMs": 0.053,
+      "directPerOpMs": 18.467,
+      "skillPerOpMs": 0.053
+    },
+    "ct-nav-flight-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 212.468,
+      "skillMs": 0.033,
+      "directPerOpMs": 17.706,
+      "skillPerOpMs": 0.033
+    },
+    "ct-nav-hotel-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 226.302,
+      "skillMs": 0.05,
+      "directPerOpMs": 18.859,
+      "skillPerOpMs": 0.05
+    },
+    "ct-nav-hotel-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.139,
+      "skillMs": 0.046,
+      "directPerOpMs": 18.178,
+      "skillPerOpMs": 0.046
+    },
+    "ct-nav-hotel-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 216.956,
+      "skillMs": 0.349,
+      "directPerOpMs": 18.08,
+      "skillPerOpMs": 0.349
+    },
+    "ct-searchbar-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 216.504,
+      "skillMs": 0.086,
+      "directPerOpMs": 18.042,
+      "skillPerOpMs": 0.086
+    },
+    "jd-login-link-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 236.214,
+      "skillMs": 0.055,
+      "directPerOpMs": 19.685,
+      "skillPerOpMs": 0.055
+    },
+    "jd-login-link-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 213.593,
+      "skillMs": 0.053,
+      "directPerOpMs": 17.799,
+      "skillPerOpMs": 0.053
+    },
+    "jd-login-link-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 214.753,
+      "skillMs": 0.359,
+      "directPerOpMs": 17.896,
+      "skillPerOpMs": 0.359
+    },
+    "jd-reg-link-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.314,
+      "skillMs": 0.06,
+      "directPerOpMs": 18.943,
+      "skillPerOpMs": 0.06
+    },
+    "jd-reg-link-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 210.442,
+      "skillMs": 0.04,
+      "directPerOpMs": 17.537,
+      "skillPerOpMs": 0.04
+    },
+    "jd-search-form-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 222.669,
+      "skillMs": 0.078,
+      "directPerOpMs": 18.556,
+      "skillPerOpMs": 0.078
+    },
+    "mt-coupon-banner-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 202.734,
+      "skillMs": 0.071,
+      "directPerOpMs": 16.895,
+      "skillPerOpMs": 0.071
+    },
+    "mt-location-tip-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 213.561,
+      "skillMs": 0.054,
+      "directPerOpMs": 17.797,
+      "skillPerOpMs": 0.054
+    },
+    "mt-location-tip-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 216.407,
+      "skillMs": 0.036,
+      "directPerOpMs": 18.034,
+      "skillPerOpMs": 0.036
+    },
+    "mt-weather-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 197.12,
+      "skillMs": 0.055,
+      "directPerOpMs": 16.427,
+      "skillPerOpMs": 0.055
+    },
+    "mt-weather-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 217.007,
+      "skillMs": 0.048,
+      "directPerOpMs": 18.084,
+      "skillPerOpMs": 0.048
+    },
+    "ne-date-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 245.259,
+      "skillMs": 0.049,
+      "directPerOpMs": 20.438,
+      "skillPerOpMs": 0.049
+    },
+    "ne-date-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 211.603,
+      "skillMs": 0.018,
+      "directPerOpMs": 17.634,
+      "skillPerOpMs": 0.018
+    },
+    "ne-date-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 206.097,
+      "skillMs": 0.312,
+      "directPerOpMs": 17.175,
+      "skillPerOpMs": 0.312
+    },
+    "ne-search-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 207.567,
+      "skillMs": 0.062,
+      "directPerOpMs": 17.297,
+      "skillPerOpMs": 0.062
+    },
+    "ne-weather-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 200.721,
+      "skillMs": 0.055,
+      "directPerOpMs": 16.727,
+      "skillPerOpMs": 0.055
+    },
+    "ne-weather-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 210.958,
+      "skillMs": 0.034,
+      "directPerOpMs": 17.58,
+      "skillPerOpMs": 0.034
+    },
+    "tb-cart-fontWeight-14": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 221.721,
+      "skillMs": 0.058,
+      "directPerOpMs": 18.477,
+      "skillPerOpMs": 0.058
+    },
+    "tb-filter-borderColor-13": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 208.92,
+      "skillMs": 0.07,
+      "directPerOpMs": 17.41,
+      "skillPerOpMs": 0.07
+    },
+    "tb-link-fav-fontWeight-8": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 220.258,
+      "skillMs": 0.058,
+      "directPerOpMs": 18.355,
+      "skillPerOpMs": 0.058
+    },
+    "tb-link-free-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.885,
+      "skillMs": 0.056,
+      "directPerOpMs": 18.24,
+      "skillPerOpMs": 0.056
+    },
+    "tb-link-free-transform-15": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 208.169,
+      "skillMs": 0.456,
+      "directPerOpMs": 17.347,
+      "skillPerOpMs": 0.456
+    },
+    "tb-link-hello-fontWeight-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 228.935,
+      "skillMs": 0.053,
+      "directPerOpMs": 19.078,
+      "skillPerOpMs": 0.053
+    },
+    "tb-link-hello-textContent-11": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 217.473,
+      "skillMs": 0.038,
+      "directPerOpMs": 18.123,
+      "skillPerOpMs": 0.038
+    },
+    "tb-link-order-fontWeight-7": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.138,
+      "skillMs": 0.058,
+      "directPerOpMs": 18.178,
+      "skillPerOpMs": 0.058
+    },
+    "tb-link-service-fontWeight-10": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.98,
+      "skillMs": 0.057,
+      "directPerOpMs": 18.998,
+      "skillPerOpMs": 0.057
+    },
+    "tb-link-site-fontWeight-12": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 219.319,
+      "skillMs": 0.058,
+      "directPerOpMs": 18.277,
+      "skillPerOpMs": 0.058
+    },
+    "tb-qrbox-borderColor-9": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 239.097,
+      "skillMs": 0.07,
+      "directPerOpMs": 19.925,
+      "skillPerOpMs": 0.07
+    },
+    "tb-search-form-borderColor-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 238.649,
+      "skillMs": 0.04,
+      "directPerOpMs": 19.887,
+      "skillPerOpMs": 0.04
+    },
+    "tb-top-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 229.058,
+      "skillMs": 0.053,
+      "directPerOpMs": 19.088,
+      "skillPerOpMs": 0.053
+    },
+    "tb-top-logo-position-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 222.809,
+      "skillMs": 0.05,
+      "directPerOpMs": 18.567,
+      "skillPerOpMs": 0.05
+    },
+    "tb-top-logo-top-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 208.343,
+      "skillMs": 0.327,
+      "directPerOpMs": 17.362,
+      "skillPerOpMs": 0.327
+    },
+    "wb-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 225.064,
+      "skillMs": 0.025,
+      "directPerOpMs": 18.755,
+      "skillPerOpMs": 0.025
+    },
+    "wb-logo-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.352,
+      "skillMs": 0.33,
+      "directPerOpMs": 18.946,
+      "skillPerOpMs": 0.33
+    },
+    "wb-search-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 202.842,
+      "skillMs": 0.061,
+      "directPerOpMs": 16.904,
+      "skillPerOpMs": 0.061
+    },
+    "wb-top-home-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 206.14,
+      "skillMs": 0.052,
+      "directPerOpMs": 17.178,
+      "skillPerOpMs": 0.052
+    },
+    "wb-top-home-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 194.915,
+      "skillMs": 0.035,
+      "directPerOpMs": 16.243,
+      "skillPerOpMs": 0.035
+    },
+    "xhs-search-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 198.31,
+      "skillMs": 0.071,
+      "directPerOpMs": 16.526,
+      "skillPerOpMs": 0.071
+    },
+    "xhs-top-follow-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 210.785,
+      "skillMs": 0.054,
+      "directPerOpMs": 17.565,
+      "skillPerOpMs": 0.054
+    },
+    "xhs-top-follow-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 215.834,
+      "skillMs": 0.037,
+      "directPerOpMs": 17.986,
+      "skillPerOpMs": 0.037
+    },
+    "xhs-top-found-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.504,
+      "skillMs": 0.05,
+      "directPerOpMs": 18.959,
+      "skillPerOpMs": 0.05
+    },
+    "xhs-top-found-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 204.773,
+      "skillMs": 0.331,
+      "directPerOpMs": 17.064,
+      "skillPerOpMs": 0.331
+    },
+    "zh-nav-1-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 241.373,
+      "skillMs": 0.049,
+      "directPerOpMs": 20.114,
+      "skillPerOpMs": 0.049
+    },
+    "zh-nav-1-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 204.96,
+      "skillMs": 0.047,
+      "directPerOpMs": 17.08,
+      "skillPerOpMs": 0.047
+    },
+    "zh-nav-1-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 217.568,
+      "skillMs": 0.341,
+      "directPerOpMs": 18.131,
+      "skillPerOpMs": 0.341
+    },
+    "zh-nav-2-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 195.588,
+      "skillMs": 0.055,
+      "directPerOpMs": 16.299,
+      "skillPerOpMs": 0.055
+    },
+    "zh-nav-2-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 193.288,
+      "skillMs": 0.036,
+      "directPerOpMs": 16.107,
+      "skillPerOpMs": 0.036
+    },
+    "zh-search-form-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 235.292,
+      "skillMs": 0.071,
+      "directPerOpMs": 19.608,
+      "skillPerOpMs": 0.071
+    },
+    "ab-chip-instant-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.122,
+      "skillMs": 0.051,
+      "directPerOpMs": 18.177,
+      "skillPerOpMs": 0.051
+    },
+    "ab-chip-instant-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 241.257,
+      "skillMs": 0.032,
+      "directPerOpMs": 20.105,
+      "skillPerOpMs": 0.032
+    },
+    "ab-host-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 212.599,
+      "skillMs": 0.05,
+      "directPerOpMs": 17.717,
+      "skillPerOpMs": 0.05
+    },
+    "ab-host-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.356,
+      "skillMs": 0.047,
+      "directPerOpMs": 18.196,
+      "skillPerOpMs": 0.047
+    },
+    "ab-search-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 221.726,
+      "skillMs": 0.076,
+      "directPerOpMs": 18.477,
+      "skillPerOpMs": 0.076
+    },
+    "amz-mini-support-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 228.495,
+      "skillMs": 0.062,
+      "directPerOpMs": 19.041,
+      "skillPerOpMs": 0.062
+    },
+    "amz-mini-support-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 220.822,
+      "skillMs": 0.036,
+      "directPerOpMs": 18.402,
+      "skillPerOpMs": 0.036
+    },
+    "amz-mini-today-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 224.335,
+      "skillMs": 0.051,
+      "directPerOpMs": 18.695,
+      "skillPerOpMs": 0.051
+    },
+    "amz-mini-today-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 229.662,
+      "skillMs": 0.018,
+      "directPerOpMs": 19.139,
+      "skillPerOpMs": 0.018
+    },
+    "amz-mini-today-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.343,
+      "skillMs": 0.334,
+      "directPerOpMs": 19.362,
+      "skillPerOpMs": 0.334
+    },
+    "amz-search-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.341,
+      "skillMs": 0.076,
+      "directPerOpMs": 19.362,
+      "skillPerOpMs": 0.076
+    },
+    "ap-hero-learn-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 293.417,
+      "skillMs": 0.066,
+      "directPerOpMs": 24.451,
+      "skillPerOpMs": 0.066
+    },
+    "ap-nav-mac-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 287.94,
+      "skillMs": 0.051,
+      "directPerOpMs": 23.995,
+      "skillPerOpMs": 0.051
+    },
+    "ap-nav-mac-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 303.273,
+      "skillMs": 0.034,
+      "directPerOpMs": 25.273,
+      "skillPerOpMs": 0.034
+    },
+    "ap-nav-store-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 223.516,
+      "skillMs": 0.05,
+      "directPerOpMs": 18.626,
+      "skillPerOpMs": 0.05
+    },
+    "ap-nav-store-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 250.389,
+      "skillMs": 0.046,
+      "directPerOpMs": 20.866,
+      "skillPerOpMs": 0.046
+    },
+    "ap-nav-store-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 255.87,
+      "skillMs": 0.333,
+      "directPerOpMs": 21.323,
+      "skillPerOpMs": 0.333
+    },
+    "gh-mark-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 294.988,
+      "skillMs": 0.068,
+      "directPerOpMs": 24.582,
+      "skillPerOpMs": 0.068
+    },
+    "gh-mark-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 253.438,
+      "skillMs": 0.057,
+      "directPerOpMs": 21.12,
+      "skillPerOpMs": 0.057
+    },
+    "gh-mark-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 295.083,
+      "skillMs": 0.048,
+      "directPerOpMs": 24.59,
+      "skillPerOpMs": 0.048
+    },
+    "gh-mark-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 333.837,
+      "skillMs": 0.347,
+      "directPerOpMs": 27.82,
+      "skillPerOpMs": 0.347
+    },
+    "gh-top-pulls-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 287.983,
+      "skillMs": 0.069,
+      "directPerOpMs": 23.999,
+      "skillPerOpMs": 0.069
+    },
+    "gh-top-pulls-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 281.865,
+      "skillMs": 0.033,
+      "directPerOpMs": 23.489,
+      "skillPerOpMs": 0.033
+    },
+    "go-account-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 285.983,
+      "skillMs": 0.052,
+      "directPerOpMs": 23.832,
+      "skillPerOpMs": 0.052
+    },
+    "go-account-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 308.574,
+      "skillMs": 0.349,
+      "directPerOpMs": 25.715,
+      "skillPerOpMs": 0.349
+    },
+    "go-search-box-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 270.522,
+      "skillMs": 0.079,
+      "directPerOpMs": 22.543,
+      "skillPerOpMs": 0.079
+    },
+    "go-tab-all-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 332.09,
+      "skillMs": 0.033,
+      "directPerOpMs": 27.674,
+      "skillPerOpMs": 0.033
+    },
+    "go-tab-all-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 311.067,
+      "skillMs": 0.035,
+      "directPerOpMs": 25.922,
+      "skillPerOpMs": 0.035
+    },
+    "li-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 293.49,
+      "skillMs": 0.051,
+      "directPerOpMs": 24.458,
+      "skillPerOpMs": 0.051
+    },
+    "li-logo-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 296.101,
+      "skillMs": 0.046,
+      "directPerOpMs": 24.675,
+      "skillPerOpMs": 0.046
+    },
+    "li-logo-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 326.926,
+      "skillMs": 0.336,
+      "directPerOpMs": 27.244,
+      "skillPerOpMs": 0.336
+    },
+    "li-nav-card-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 284.138,
+      "skillMs": 0.073,
+      "directPerOpMs": 23.678,
+      "skillPerOpMs": 0.073
+    },
+    "li-top-avatar-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 300.462,
+      "skillMs": 0.051,
+      "directPerOpMs": 25.039,
+      "skillPerOpMs": 0.051
+    },
+    "li-top-avatar-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 298.606,
+      "skillMs": 0.037,
+      "directPerOpMs": 24.884,
+      "skillPerOpMs": 0.037
+    },
+    "nf-nav-home-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 285.175,
+      "skillMs": 0.05,
+      "directPerOpMs": 23.765,
+      "skillPerOpMs": 0.05
+    },
+    "nf-nav-home-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 254.166,
+      "skillMs": 0.055,
+      "directPerOpMs": 21.181,
+      "skillPerOpMs": 0.055
+    },
+    "nf-nav-home-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 293.003,
+      "skillMs": 0.353,
+      "directPerOpMs": 24.417,
+      "skillPerOpMs": 0.353
+    },
+    "nf-nav-series-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 255.231,
+      "skillMs": 0.059,
+      "directPerOpMs": 21.269,
+      "skillPerOpMs": 0.059
+    },
+    "nf-nav-series-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 304.567,
+      "skillMs": 0.038,
+      "directPerOpMs": 25.381,
+      "skillPerOpMs": 0.038
+    },
+    "nf-player-controls-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 264.43,
+      "skillMs": 0.077,
+      "directPerOpMs": 22.036,
+      "skillPerOpMs": 0.077
+    },
+    "sp-chip-playlists-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 224.537,
+      "skillMs": 0.061,
+      "directPerOpMs": 18.711,
+      "skillPerOpMs": 0.061
+    },
+    "sp-chip-playlists-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.961,
+      "skillMs": 0.038,
+      "directPerOpMs": 19.413,
+      "skillPerOpMs": 0.038
+    },
+    "sp-lib-footer-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 204.95,
+      "skillMs": 0.073,
+      "directPerOpMs": 17.079,
+      "skillPerOpMs": 0.073
+    },
+    "sp-lib-title-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 219.099,
+      "skillMs": 0.059,
+      "directPerOpMs": 18.258,
+      "skillPerOpMs": 0.059
+    },
+    "sp-lib-title-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 229.664,
+      "skillMs": 0.053,
+      "directPerOpMs": 19.139,
+      "skillPerOpMs": 0.053
+    },
+    "sp-lib-title-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 220.154,
+      "skillMs": 0.376,
+      "directPerOpMs": 18.346,
+      "skillPerOpMs": 0.376
+    },
+    "x-brand-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 234.913,
+      "skillMs": 0.054,
+      "directPerOpMs": 19.576,
+      "skillPerOpMs": 0.054
+    },
+    "x-brand-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 210.122,
+      "skillMs": 0.053,
+      "directPerOpMs": 17.51,
+      "skillPerOpMs": 0.053
+    },
+    "x-brand-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.626,
+      "skillMs": 0.394,
+      "directPerOpMs": 18.969,
+      "skillPerOpMs": 0.394
+    },
+    "x-composer-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 258.406,
+      "skillMs": 0.073,
+      "directPerOpMs": 21.534,
+      "skillPerOpMs": 0.073
+    },
+    "x-nav-post-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 243.749,
+      "skillMs": 0.065,
+      "directPerOpMs": 20.312,
+      "skillPerOpMs": 0.065
+    },
+    "x-nav-post-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 224.398,
+      "skillMs": 0.042,
+      "directPerOpMs": 18.7,
+      "skillPerOpMs": 0.042
+    },
+    "yt-account-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 213.651,
+      "skillMs": 0.053,
+      "directPerOpMs": 17.804,
+      "skillPerOpMs": 0.053
+    },
+    "yt-account-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 240.413,
+      "skillMs": 0.05,
+      "directPerOpMs": 20.034,
+      "skillPerOpMs": 0.05
+    },
+    "yt-account-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.234,
+      "skillMs": 0.423,
+      "directPerOpMs": 19.353,
+      "skillPerOpMs": 0.423
+    },
+    "yt-chip-1-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 224.765,
+      "skillMs": 0.064,
+      "directPerOpMs": 18.73,
+      "skillPerOpMs": 0.064
+    },
+    "yt-chip-1-textContent-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.543,
+      "skillMs": 0.042,
+      "directPerOpMs": 18.212,
+      "skillPerOpMs": 0.042
+    },
+    "yt-search-borderColor-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 219.244,
+      "skillMs": 0.08,
+      "directPerOpMs": 18.27,
+      "skillPerOpMs": 0.08
+    },
+    "ali-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.673,
+      "skillMs": 0.064,
+      "directPerOpMs": 19.389,
+      "skillPerOpMs": 0.064
+    },
+    "ali-logo-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 235.833,
+      "skillMs": 0.056,
+      "directPerOpMs": 19.653,
+      "skillPerOpMs": 0.056
+    },
+    "ali-region-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 237.883,
+      "skillMs": 0.068,
+      "directPerOpMs": 19.824,
+      "skillPerOpMs": 0.068
+    },
+    "ali-region-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.995,
+      "skillMs": 0.056,
+      "directPerOpMs": 19.416,
+      "skillPerOpMs": 0.056
+    },
+    "ali-region-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 234.208,
+      "skillMs": 0.038,
+      "directPerOpMs": 19.517,
+      "skillPerOpMs": 0.038
+    },
+    "bt-page-title-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 237.714,
+      "skillMs": 0.057,
+      "directPerOpMs": 19.81,
+      "skillPerOpMs": 0.057
+    },
+    "bt-page-title-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 255.494,
+      "skillMs": 0.052,
+      "directPerOpMs": 21.291,
+      "skillPerOpMs": 0.052
+    },
+    "bt-page-title-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 249.007,
+      "skillMs": 0.407,
+      "directPerOpMs": 20.751,
+      "skillPerOpMs": 0.407
+    },
+    "bt-top-range-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 263.185,
+      "skillMs": 0.086,
+      "directPerOpMs": 21.932,
+      "skillPerOpMs": 0.086
+    },
+    "bt-top-site-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 219.541,
+      "skillMs": 0.062,
+      "directPerOpMs": 18.295,
+      "skillPerOpMs": 0.062
+    },
+    "bt-top-site-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 231.866,
+      "skillMs": 0.046,
+      "directPerOpMs": 19.322,
+      "skillPerOpMs": 0.046
+    },
+    "dt-page-title-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.075,
+      "skillMs": 0.06,
+      "directPerOpMs": 18.923,
+      "skillPerOpMs": 0.06
+    },
+    "dt-page-title-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.514,
+      "skillMs": 0.052,
+      "directPerOpMs": 19.376,
+      "skillPerOpMs": 0.052
+    },
+    "dt-page-title-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 247.958,
+      "skillMs": 0.411,
+      "directPerOpMs": 20.663,
+      "skillPerOpMs": 0.411
+    },
+    "dt-top-search-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 207.314,
+      "skillMs": 0.082,
+      "directPerOpMs": 17.276,
+      "skillPerOpMs": 0.082
+    },
+    "dt-top-status-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 245.238,
+      "skillMs": 0.063,
+      "directPerOpMs": 20.437,
+      "skillPerOpMs": 0.063
+    },
+    "dt-top-status-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 224.298,
+      "skillMs": 0.039,
+      "directPerOpMs": 18.692,
+      "skillPerOpMs": 0.039
+    },
+    "fs-avatar-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 242.998,
+      "skillMs": 0.057,
+      "directPerOpMs": 20.25,
+      "skillPerOpMs": 0.057
+    },
+    "fs-avatar-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.537,
+      "skillMs": 0.034,
+      "directPerOpMs": 18.961,
+      "skillPerOpMs": 0.034
+    },
+    "fs-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 292.266,
+      "skillMs": 0.052,
+      "directPerOpMs": 24.356,
+      "skillPerOpMs": 0.052
+    },
+    "fs-logo-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 227.618,
+      "skillMs": 0.049,
+      "directPerOpMs": 18.968,
+      "skillPerOpMs": 0.049
+    },
+    "fs-logo-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 251.648,
+      "skillMs": 0.404,
+      "directPerOpMs": 20.971,
+      "skillPerOpMs": 0.404
+    },
+    "fs-search-form-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 314.535,
+      "skillMs": 0.085,
+      "directPerOpMs": 26.211,
+      "skillPerOpMs": 0.085
+    },
+    "jdm-avatar-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 235.568,
+      "skillMs": 0.056,
+      "directPerOpMs": 19.631,
+      "skillPerOpMs": 0.056
+    },
+    "jdm-avatar-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 244.864,
+      "skillMs": 0.036,
+      "directPerOpMs": 20.405,
+      "skillPerOpMs": 0.036
+    },
+    "jdm-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 306.527,
+      "skillMs": 0.056,
+      "directPerOpMs": 25.544,
+      "skillPerOpMs": 0.056
+    },
+    "jdm-logo-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 224.424,
+      "skillMs": 0.052,
+      "directPerOpMs": 18.702,
+      "skillPerOpMs": 0.052
+    },
+    "jdm-logo-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 323.38,
+      "skillMs": 0.387,
+      "directPerOpMs": 26.948,
+      "skillPerOpMs": 0.387
+    },
+    "jdm-search-form-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 261.046,
+      "skillMs": 0.072,
+      "directPerOpMs": 21.754,
+      "skillPerOpMs": 0.072
+    },
+    "mtm-page-title-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 232.19,
+      "skillMs": 0.052,
+      "directPerOpMs": 19.349,
+      "skillPerOpMs": 0.052
+    },
+    "mtm-page-title-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 239.387,
+      "skillMs": 0.047,
+      "directPerOpMs": 19.949,
+      "skillPerOpMs": 0.047
+    },
+    "mtm-page-title-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 239.994,
+      "skillMs": 0.338,
+      "directPerOpMs": 20,
+      "skillPerOpMs": 0.338
+    },
+    "mtm-store-select-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 244.978,
+      "skillMs": 0.068,
+      "directPerOpMs": 20.415,
+      "skillPerOpMs": 0.068
+    },
+    "mtm-top-export-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 240.544,
+      "skillMs": 0.053,
+      "directPerOpMs": 20.045,
+      "skillPerOpMs": 0.053
+    },
+    "mtm-top-export-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 238.677,
+      "skillMs": 0.036,
+      "directPerOpMs": 19.89,
+      "skillPerOpMs": 0.036
+    },
+    "oe-account-select-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 193.271,
+      "skillMs": 0.067,
+      "directPerOpMs": 16.106,
+      "skillPerOpMs": 0.067
+    },
+    "oe-page-title-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 175.681,
+      "skillMs": 0.056,
+      "directPerOpMs": 14.64,
+      "skillPerOpMs": 0.056
+    },
+    "oe-page-title-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 173.526,
+      "skillMs": 0.049,
+      "directPerOpMs": 14.461,
+      "skillPerOpMs": 0.049
+    },
+    "oe-page-title-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 183.112,
+      "skillMs": 0.321,
+      "directPerOpMs": 15.259,
+      "skillPerOpMs": 0.321
+    },
+    "oe-top-export-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 179.278,
+      "skillMs": 0.052,
+      "directPerOpMs": 14.94,
+      "skillPerOpMs": 0.052
+    },
+    "oe-top-export-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 175.745,
+      "skillMs": 0.039,
+      "directPerOpMs": 14.645,
+      "skillPerOpMs": 0.039
+    },
+    "qn-avatar-fontWeight-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 176.863,
+      "skillMs": 0.054,
+      "directPerOpMs": 14.739,
+      "skillPerOpMs": 0.054
+    },
+    "qn-avatar-textContent-9": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 191.353,
+      "skillMs": 0.039,
+      "directPerOpMs": 15.946,
+      "skillPerOpMs": 0.039
+    },
+    "qn-kpi-label-1-fontWeight-10": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 203.129,
+      "skillMs": 0.056,
+      "directPerOpMs": 16.927,
+      "skillPerOpMs": 0.056
+    },
+    "qn-kpi-value-1-fontWeight-14": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 330.333,
+      "skillMs": 0.059,
+      "directPerOpMs": 27.528,
+      "skillPerOpMs": 0.059
+    },
+    "qn-left-menu-borderColor-12": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 200.353,
+      "skillMs": 0.071,
+      "directPerOpMs": 16.696,
+      "skillPerOpMs": 0.071
+    },
+    "qn-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 183.816,
+      "skillMs": 0.053,
+      "directPerOpMs": 15.318,
+      "skillPerOpMs": 0.053
+    },
+    "qn-logo-position-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 186.726,
+      "skillMs": 0.048,
+      "directPerOpMs": 15.561,
+      "skillPerOpMs": 0.048
+    },
+    "qn-logo-top-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 180.639,
+      "skillMs": 0.371,
+      "directPerOpMs": 15.053,
+      "skillPerOpMs": 0.371
+    },
+    "qn-menu-head-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 187.83,
+      "skillMs": 0.059,
+      "directPerOpMs": 15.653,
+      "skillPerOpMs": 0.059
+    },
+    "qn-menu-head-transform-16": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 251.767,
+      "skillMs": 0.397,
+      "directPerOpMs": 20.981,
+      "skillPerOpMs": 0.397
+    },
+    "qn-overview-borderColor-13": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 220.847,
+      "skillMs": 0.07,
+      "directPerOpMs": 18.404,
+      "skillPerOpMs": 0.07
+    },
+    "qn-overview-date-fontWeight-8": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 198.118,
+      "skillMs": 0.061,
+      "directPerOpMs": 16.51,
+      "skillPerOpMs": 0.061
+    },
+    "qn-overview-title-fontWeight-7": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 185.816,
+      "skillMs": 0.055,
+      "directPerOpMs": 15.485,
+      "skillPerOpMs": 0.055
+    },
+    "qn-page-title-fontWeight-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 209.751,
+      "skillMs": 0.064,
+      "directPerOpMs": 17.479,
+      "skillPerOpMs": 0.064
+    },
+    "qn-search-form-borderColor-11": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 223.125,
+      "skillMs": 0.072,
+      "directPerOpMs": 18.594,
+      "skillPerOpMs": 0.072
+    },
+    "tc-logo-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 262.595,
+      "skillMs": 0.042,
+      "directPerOpMs": 21.883,
+      "skillPerOpMs": 0.042
+    },
+    "tc-logo-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 252.822,
+      "skillMs": 0.049,
+      "directPerOpMs": 21.069,
+      "skillPerOpMs": 0.049
+    },
+    "tc-logo-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 235.379,
+      "skillMs": 0.351,
+      "directPerOpMs": 19.615,
+      "skillPerOpMs": 0.351
+    },
+    "tc-region-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 178.553,
+      "skillMs": 0.065,
+      "directPerOpMs": 14.879,
+      "skillPerOpMs": 0.065
+    },
+    "tc-region-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 166.584,
+      "skillMs": 0.055,
+      "directPerOpMs": 13.882,
+      "skillPerOpMs": 0.055
+    },
+    "tc-region-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 236.596,
+      "skillMs": 0.036,
+      "directPerOpMs": 19.716,
+      "skillPerOpMs": 0.036
+    },
+    "wc-page-title-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 182.389,
+      "skillMs": 0.051,
+      "directPerOpMs": 15.199,
+      "skillPerOpMs": 0.051
+    },
+    "wc-page-title-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 179.683,
+      "skillMs": 0.049,
+      "directPerOpMs": 14.974,
+      "skillPerOpMs": 0.049
+    },
+    "wc-page-title-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 187.564,
+      "skillMs": 0.317,
+      "directPerOpMs": 15.63,
+      "skillPerOpMs": 0.317
+    },
+    "wc-top-search-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 169.475,
+      "skillMs": 0.069,
+      "directPerOpMs": 14.123,
+      "skillPerOpMs": 0.069
+    },
+    "wc-top-verified-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 173.959,
+      "skillMs": 0.051,
+      "directPerOpMs": 14.497,
+      "skillPerOpMs": 0.051
+    },
+    "wc-top-verified-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 189.395,
+      "skillMs": 0.033,
+      "directPerOpMs": 15.783,
+      "skillPerOpMs": 0.033
+    },
+    "aws-billing-button-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 171.491,
+      "skillMs": 0.063,
+      "directPerOpMs": 14.291,
+      "skillPerOpMs": 0.063
+    },
+    "aws-billing-button-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 170.279,
+      "skillMs": 0.035,
+      "directPerOpMs": 14.19,
+      "skillPerOpMs": 0.035
+    },
+    "aws-services-button-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 180.829,
+      "skillMs": 0.065,
+      "directPerOpMs": 15.069,
+      "skillPerOpMs": 0.065
+    },
+    "aws-services-button-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 174.252,
+      "skillMs": 0.06,
+      "directPerOpMs": 14.521,
+      "skillPerOpMs": 0.06
+    },
+    "aws-services-button-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 178.322,
+      "skillMs": 0.051,
+      "directPerOpMs": 14.86,
+      "skillPerOpMs": 0.051
+    },
+    "aws-services-button-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 195.442,
+      "skillMs": 0.347,
+      "directPerOpMs": 16.287,
+      "skillPerOpMs": 0.347
+    },
+    "az-create-resource-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 175.929,
+      "skillMs": 0.055,
+      "directPerOpMs": 14.661,
+      "skillPerOpMs": 0.055
+    },
+    "az-create-resource-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 167.297,
+      "skillMs": 0.037,
+      "directPerOpMs": 13.941,
+      "skillPerOpMs": 0.037
+    },
+    "az-global-search-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 181.516,
+      "skillMs": 0.069,
+      "directPerOpMs": 15.126,
+      "skillPerOpMs": 0.069
+    },
+    "az-notifications-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 176.987,
+      "skillMs": 0.054,
+      "directPerOpMs": 14.749,
+      "skillPerOpMs": 0.054
+    },
+    "az-notifications-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 173.603,
+      "skillMs": 0.048,
+      "directPerOpMs": 14.467,
+      "skillPerOpMs": 0.048
+    },
+    "az-notifications-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 178.538,
+      "skillMs": 0.358,
+      "directPerOpMs": 14.878,
+      "skillPerOpMs": 0.358
+    },
+    "dd-brand-label-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 213.874,
+      "skillMs": 0.055,
+      "directPerOpMs": 17.823,
+      "skillPerOpMs": 0.055
+    },
+    "dd-brand-label-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 234.444,
+      "skillMs": 0.035,
+      "directPerOpMs": 19.537,
+      "skillPerOpMs": 0.035
+    },
+    "dd-brandmark-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 184.562,
+      "skillMs": 0.056,
+      "directPerOpMs": 15.38,
+      "skillPerOpMs": 0.056
+    },
+    "dd-brandmark-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 252.922,
+      "skillMs": 0.053,
+      "directPerOpMs": 21.077,
+      "skillPerOpMs": 0.053
+    },
+    "dd-brandmark-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 230.471,
+      "skillMs": 0.372,
+      "directPerOpMs": 19.206,
+      "skillPerOpMs": 0.372
+    },
+    "dd-org-select-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 197.901,
+      "skillMs": 0.075,
+      "directPerOpMs": 16.492,
+      "skillPerOpMs": 0.075
+    },
+    "ga-admin-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 189.461,
+      "skillMs": 0.057,
+      "directPerOpMs": 15.788,
+      "skillPerOpMs": 0.057
+    },
+    "ga-admin-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 186.614,
+      "skillMs": 0.045,
+      "directPerOpMs": 15.551,
+      "skillPerOpMs": 0.045
+    },
+    "ga-admin-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 177.227,
+      "skillMs": 0.353,
+      "directPerOpMs": 14.769,
+      "skillPerOpMs": 0.353
+    },
+    "ga-help-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 170.394,
+      "skillMs": 0.053,
+      "directPerOpMs": 14.2,
+      "skillPerOpMs": 0.053
+    },
+    "ga-help-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 173.781,
+      "skillMs": 0.034,
+      "directPerOpMs": 14.482,
+      "skillPerOpMs": 0.034
+    },
+    "ga-property-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 169.049,
+      "skillMs": 0.068,
+      "directPerOpMs": 14.087,
+      "skillPerOpMs": 0.068
+    },
+    "hs-avatar-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 193.87,
+      "skillMs": 0.053,
+      "directPerOpMs": 16.156,
+      "skillPerOpMs": 0.053
+    },
+    "hs-avatar-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 185.097,
+      "skillMs": 0.036,
+      "directPerOpMs": 15.425,
+      "skillPerOpMs": 0.036
+    },
+    "hs-create-contact-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 191.997,
+      "skillMs": 0.053,
+      "directPerOpMs": 16,
+      "skillPerOpMs": 0.053
+    },
+    "hs-create-contact-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 175.618,
+      "skillMs": 0.047,
+      "directPerOpMs": 14.635,
+      "skillPerOpMs": 0.047
+    },
+    "hs-create-contact-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 187.908,
+      "skillMs": 0.31,
+      "directPerOpMs": 15.659,
+      "skillPerOpMs": 0.31
+    },
+    "hs-global-search-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 177.672,
+      "skillMs": 0.068,
+      "directPerOpMs": 14.806,
+      "skillPerOpMs": 0.068
+    },
+    "ln-brand-label-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 189.644,
+      "skillMs": 0.054,
+      "directPerOpMs": 15.804,
+      "skillPerOpMs": 0.054
+    },
+    "ln-brand-label-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 183.805,
+      "skillMs": 0.034,
+      "directPerOpMs": 15.317,
+      "skillPerOpMs": 0.034
+    },
+    "ln-brandmark-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 172.346,
+      "skillMs": 0.053,
+      "directPerOpMs": 14.362,
+      "skillPerOpMs": 0.053
+    },
+    "ln-brandmark-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 181.707,
+      "skillMs": 0.048,
+      "directPerOpMs": 15.142,
+      "skillPerOpMs": 0.048
+    },
+    "ln-brandmark-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 176.973,
+      "skillMs": 0.33,
+      "directPerOpMs": 14.748,
+      "skillPerOpMs": 0.33
+    },
+    "ln-team-chip-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 175.058,
+      "skillMs": 0.069,
+      "directPerOpMs": 14.588,
+      "skillPerOpMs": 0.069
+    },
+    "no-brand-label-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 176.403,
+      "skillMs": 0.055,
+      "directPerOpMs": 14.7,
+      "skillPerOpMs": 0.055
+    },
+    "no-brand-label-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 172.509,
+      "skillMs": 0.035,
+      "directPerOpMs": 14.376,
+      "skillPerOpMs": 0.035
+    },
+    "no-brandmark-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 178.239,
+      "skillMs": 0.051,
+      "directPerOpMs": 14.853,
+      "skillPerOpMs": 0.051
+    },
+    "no-brandmark-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 197.422,
+      "skillMs": 0.048,
+      "directPerOpMs": 16.452,
+      "skillPerOpMs": 0.048
+    },
+    "no-workspace-chip-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 200.796,
+      "skillMs": 0.07,
+      "directPerOpMs": 16.733,
+      "skillPerOpMs": 0.07
+    },
+    "sf-create-btn-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 172.148,
+      "skillMs": 0.05,
+      "directPerOpMs": 14.346,
+      "skillPerOpMs": 0.05
+    },
+    "sf-create-btn-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 183.304,
+      "skillMs": 0.048,
+      "directPerOpMs": 15.275,
+      "skillPerOpMs": 0.048
+    },
+    "sf-create-btn-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 170.925,
+      "skillMs": 0.332,
+      "directPerOpMs": 14.244,
+      "skillPerOpMs": 0.332
+    },
+    "sf-global-search-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 175.237,
+      "skillMs": 0.067,
+      "directPerOpMs": 14.603,
+      "skillPerOpMs": 0.067
+    },
+    "sf-help-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 181.673,
+      "skillMs": 0.05,
+      "directPerOpMs": 15.139,
+      "skillPerOpMs": 0.05
+    },
+    "sf-help-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 179.265,
+      "skillMs": 0.033,
+      "directPerOpMs": 14.939,
+      "skillPerOpMs": 0.033
+    },
+    "sh-brand-label-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 178.244,
+      "skillMs": 0.052,
+      "directPerOpMs": 14.854,
+      "skillPerOpMs": 0.052
+    },
+    "sh-brand-label-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 206.496,
+      "skillMs": 0.034,
+      "directPerOpMs": 17.208,
+      "skillPerOpMs": 0.034
+    },
+    "sh-brandmark-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 207.171,
+      "skillMs": 0.052,
+      "directPerOpMs": 17.264,
+      "skillPerOpMs": 0.052
+    },
+    "sh-brandmark-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 193.786,
+      "skillMs": 0.048,
+      "directPerOpMs": 16.149,
+      "skillPerOpMs": 0.048
+    },
+    "sh-store-chip-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 287.77,
+      "skillMs": 0.049,
+      "directPerOpMs": 23.981,
+      "skillPerOpMs": 0.049
+    },
+    "st-brand-label-fontWeight-5": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 209.922,
+      "skillMs": 0.056,
+      "directPerOpMs": 17.494,
+      "skillPerOpMs": 0.056
+    },
+    "st-brand-label-textContent-4": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 249.746,
+      "skillMs": 0.035,
+      "directPerOpMs": 20.812,
+      "skillPerOpMs": 0.035
+    },
+    "st-brandmark-fontWeight-1": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 263.919,
+      "skillMs": 0.063,
+      "directPerOpMs": 21.993,
+      "skillPerOpMs": 0.063
+    },
+    "st-brandmark-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 248.379,
+      "skillMs": 0.058,
+      "directPerOpMs": 20.698,
+      "skillPerOpMs": 0.058
+    },
+    "st-brandmark-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 218.379,
+      "skillMs": 0.424,
+      "directPerOpMs": 18.198,
+      "skillPerOpMs": 0.424
+    },
+    "st-workspace-chip-borderColor-6": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 200.915,
+      "skillMs": 0.074,
+      "directPerOpMs": 16.743,
+      "skillPerOpMs": 0.074
+    },
+    "a11y-contrast-13": {
+      "baselineOps": 9,
+      "skillOps": 1,
+      "baselineMs": 0.009,
+      "skillMs": 0.081,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.081
+    },
+    "avatar-move-07": {
+      "baselineOps": 7,
+      "skillOps": 1,
+      "baselineMs": 0.007,
+      "skillMs": 0.595,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.595
+    },
+    "circle-margin-02": {
+      "baselineOps": 6,
+      "skillOps": 3,
+      "baselineMs": 0.006,
+      "skillMs": 0.178,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.059
+    },
+    "circle-padding-01": {
+      "baselineOps": 6,
+      "skillOps": 2,
+      "baselineMs": 0.012,
+      "skillMs": 0.11,
+      "directPerOpMs": 0.002,
+      "skillPerOpMs": 0.055
+    },
+    "copy-edit-08": {
+      "baselineOps": 5,
+      "skillOps": 1,
+      "baselineMs": 0.008,
+      "skillMs": 0.033,
+      "directPerOpMs": 0.002,
+      "skillPerOpMs": 0.033
+    },
+    "donut-hue-05": {
+      "baselineOps": 10,
+      "skillOps": 1,
+      "baselineMs": 0.02,
+      "skillMs": 0.088,
+      "directPerOpMs": 0.002,
+      "skillPerOpMs": 0.088
+    },
+    "radial-align-06": {
+      "baselineOps": 8,
+      "skillOps": 1,
+      "baselineMs": 0.008,
+      "skillMs": 0.055,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.055
+    },
+    "responsive-390-12": {
+      "baselineOps": 10,
+      "skillOps": 1,
+      "baselineMs": 0.005,
+      "skillMs": 0.536,
+      "directPerOpMs": 0,
+      "skillPerOpMs": 0.536
+    },
+    "ring-color-03": {
+      "baselineOps": 8,
+      "skillOps": 1,
+      "baselineMs": 0.008,
+      "skillMs": 0.079,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.079
+    },
+    "ring-position-15": {
+      "baselineOps": 6,
+      "skillOps": 1,
+      "baselineMs": 0.006,
+      "skillMs": 0.051,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.051
+    },
+    "ring-progress-17": {
+      "baselineOps": 4,
+      "skillOps": 1,
+      "baselineMs": 0.004,
+      "skillMs": 0.123,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.123
+    },
+    "ring-shadow-04": {
+      "baselineOps": 8,
+      "skillOps": 1,
+      "baselineMs": 0.024,
+      "skillMs": 0.133,
+      "directPerOpMs": 0.003,
+      "skillPerOpMs": 0.133
+    },
+    "ring-thickness-18": {
+      "baselineOps": 4,
+      "skillOps": 1,
+      "baselineMs": 0.004,
+      "skillMs": 0.132,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.132
+    },
+    "writeback-fidelity-14": {
+      "baselineOps": 7,
+      "skillOps": 1,
+      "baselineMs": 0.007,
+      "skillMs": 0.055,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.055
+    },
+    "mt-weather-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 200.285,
+      "skillMs": 0.387,
+      "directPerOpMs": 16.69,
+      "skillPerOpMs": 0.387
+    },
+    "wb-logo-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 199.663,
+      "skillMs": 0.057,
+      "directPerOpMs": 16.639,
+      "skillPerOpMs": 0.057
+    },
+    "xhs-top-found-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 228.335,
+      "skillMs": 0.05,
+      "directPerOpMs": 19.028,
+      "skillPerOpMs": 0.05
+    },
+    "ab-host-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 216.833,
+      "skillMs": 0.401,
+      "directPerOpMs": 18.069,
+      "skillPerOpMs": 0.401
+    },
+    "go-account-position-2": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 294.696,
+      "skillMs": 0.054,
+      "directPerOpMs": 24.558,
+      "skillPerOpMs": 0.054
+    },
+    "ali-logo-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 229.25,
+      "skillMs": 0.394,
+      "directPerOpMs": 19.104,
+      "skillPerOpMs": 0.394
+    },
+    "no-brandmark-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 178.562,
+      "skillMs": 0.385,
+      "directPerOpMs": 14.88,
+      "skillPerOpMs": 0.385
+    },
+    "sh-brandmark-top-3": {
+      "baselineOps": 12,
+      "skillOps": 1,
+      "baselineMs": 177.493,
+      "skillMs": 0.336,
+      "directPerOpMs": 14.791,
+      "skillPerOpMs": 0.336
+    }
+  }
+}

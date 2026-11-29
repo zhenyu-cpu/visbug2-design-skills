@@ -6,7 +6,7 @@ import {
   designArtOf,
   styleConsistencyOf,
 } from '../visbug2-workbench/bridge/tokens.js'
-import { designArtOf as scoreDesignArt } from '../../metrics/design-score.mjs'
+import { designArtOf as scoreDesignArt } from '../evaluation/metrics/design-score.mjs'
 
 const row = (pid, overrides = {}) => ({
   pid,

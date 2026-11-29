@@ -1,0 +1,31 @@
+{
+  "run": 1,
+  "locale": "zh-CN",
+  "measuredAt": "2026-11-27",
+  "notes": [
+    "两项基准场景真实执行；其余场景未执行，coverage 按实际命中计算。",
+    "writeBack 已通过刷新页面验证：计算值保持 24px / 16px，且 VisBug 改动数为 0。",
+    "i18n 以 13 个工具栏标签为基准，zh-CN 与 en 双向实测。",
+    "baselineMs=60000 为标准基线假设，非本机实测耗时。"
+  ],
+  "results": [
+    {
+      "caseId": "circle-padding-01",
+      "capabilityId": "padding",
+      "target": {"pid": "ring-core", "property": "paddingTop", "value": "24px"},
+      "actual": {"pid": "ring-core", "property": "paddingTop", "value": "24px", "selector": "[data-pid=\"ring-core\"]"},
+      "writeBack": {"applied": true, "computedMatches": true, "intendedDiffs": 1, "unintendedDiffs": 0},
+      "i18n": {"required": 13, "present": 13, "roundTripOk": 13},
+      "interaction": {"baselineOps": 6, "skillOps": 2, "baselineMs": 60000, "skillMs": 1044}
+    },
+    {
+      "caseId": "circle-margin-02",
+      "capabilityId": "margin",
+      "target": {"pid": "ring-core", "property": "marginTop", "value": "16px"},
+      "actual": {"pid": "ring-core", "property": "marginTop", "value": "16px", "selector": "[data-pid=\"ring-core\"]"},
+      "writeBack": {"applied": true, "computedMatches": true, "intendedDiffs": 1, "unintendedDiffs": 0},
+      "i18n": {"required": 13, "present": 13, "roundTripOk": 13},
+      "interaction": {"baselineOps": 6, "skillOps": 3, "baselineMs": 60000, "skillMs": 1093}
+    }
+  ]
+}

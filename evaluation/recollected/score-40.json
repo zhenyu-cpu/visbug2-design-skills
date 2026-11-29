@@ -1,0 +1,15 @@
+{
+  "overall": 99.3,
+  "grade": "A",
+  "label": "可用于生产原型流程",
+  "dimensions": {
+    "precision": 100,
+    "coverage": 100,
+    "writeBack": 100,
+    "i18n": 100,
+    "efficiency": 95.5
+  },
+  "gates": [],
+  "cases": 261,
+  "target": 95
+}

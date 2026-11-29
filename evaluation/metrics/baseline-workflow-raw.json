@@ -1,0 +1,2070 @@
+{
+  "measuredAt": "2026-11-29",
+  "method": "12-step code-only workflow: read source, locate pid, patch, write temp, read back, navigate, verify, cleanup; 2 trials",
+  "cases": {
+    "bd-util-news-fontWeight-1": {
+      "samples": [
+        267.0855000000447,
+        213.6000000005588
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bd-util-news-position-2": {
+      "samples": [
+        211.8912000004202,
+        214.91830000001937
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bd-util-news-top-3": {
+      "samples": [
+        216.8808000003919,
+        216.74100000038743
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bd-search-form-borderColor-4": {
+      "samples": [
+        221.92169999983162,
+        208.88389999978244
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bd-util-video-textContent-5": {
+      "samples": [
+        191.06549999956042,
+        218.3008000003174
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bd-util-video-fontWeight-6": {
+      "samples": [
+        201.23240000009537,
+        200.2583999997005
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bl-nav-1-fontWeight-1": {
+      "samples": [
+        301.82650000043213,
+        212.93379999976605
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bl-nav-1-position-2": {
+      "samples": [
+        206.00800000037998,
+        212.95739999972284
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bl-nav-1-top-3": {
+      "samples": [
+        217.48060000035912,
+        226.17920000012964
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bl-search-form-borderColor-4": {
+      "samples": [
+        211.52859999984503,
+        213.74079999979585
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bl-nav-2-textContent-5": {
+      "samples": [
+        210.09179999958724,
+        196.1981999995187
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bl-nav-2-fontWeight-6": {
+      "samples": [
+        192.48560000024736,
+        217.4484999999404
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ct-nav-hotel-fontWeight-1": {
+      "samples": [
+        247.02960000000894,
+        205.57340000011027
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ct-nav-hotel-position-2": {
+      "samples": [
+        218.22789999935776,
+        218.05010000057518
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ct-nav-hotel-top-3": {
+      "samples": [
+        223.2244000006467,
+        210.68690000008792
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ct-searchbar-borderColor-4": {
+      "samples": [
+        214.74039999954402,
+        218.26860000006855
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ct-nav-flight-textContent-5": {
+      "samples": [
+        213.5789999999106,
+        211.35759999975562
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ct-nav-flight-fontWeight-6": {
+      "samples": [
+        205.6091000000015,
+        237.59059999976307
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jd-login-link-fontWeight-1": {
+      "samples": [
+        243.00910000037402,
+        229.4187000002712
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jd-login-link-position-2": {
+      "samples": [
+        213.5524999992922,
+        213.63300000037998
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jd-login-link-top-3": {
+      "samples": [
+        216.01650000084192,
+        213.4893999993801
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jd-search-form-borderColor-4": {
+      "samples": [
+        210.88690000027418,
+        234.45030000060797
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jd-reg-link-textContent-5": {
+      "samples": [
+        219.93450000043958,
+        200.94930000044405
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jd-reg-link-fontWeight-6": {
+      "samples": [
+        238.09020000044256,
+        216.53819999936968
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mt-weather-fontWeight-1": {
+      "samples": [
+        198.81460000015795,
+        195.42530000023544
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mt-weather-position-2": {
+      "samples": [
+        223.1531999995932,
+        210.86129999998957
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mt-weather-top-3": {
+      "samples": [
+        211.2257999991998,
+        189.3432999998331
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mt-coupon-banner-borderColor-4": {
+      "samples": [
+        216.34659999981523,
+        189.12069999985397
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mt-location-tip-textContent-5": {
+      "samples": [
+        221.55830000061542,
+        211.25620000064373
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mt-location-tip-fontWeight-6": {
+      "samples": [
+        208.95540000032634,
+        218.167199999094
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ne-date-fontWeight-1": {
+      "samples": [
+        265.1505000004545,
+        225.36769999936223
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ne-date-position-2": {
+      "samples": [
+        209.47970000002533,
+        213.7260999996215
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ne-date-top-3": {
+      "samples": [
+        194.7807999998331,
+        217.41370000038296
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ne-search-borderColor-4": {
+      "samples": [
+        192.8636000007391,
+        222.27130000013858
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ne-weather-textContent-5": {
+      "samples": [
+        207.11970000062138,
+        214.79710000008345
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ne-weather-fontWeight-6": {
+      "samples": [
+        185.6968999998644,
+        215.7445000000298
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-top-logo-fontWeight-1": {
+      "samples": [
+        237.96359999943525,
+        220.15320000052452
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-hello-fontWeight-2": {
+      "samples": [
+        257.33399999979883,
+        200.53579999972135
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-search-form-borderColor-3": {
+      "samples": [
+        240.5855000000447,
+        236.71290000062436
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-top-logo-position-4": {
+      "samples": [
+        223.12999999988824,
+        222.48760000057518
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-top-logo-top-5": {
+      "samples": [
+        195.9672999996692,
+        220.71970000024885
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-free-fontWeight-6": {
+      "samples": [
+        219.87380000017583,
+        217.89659999962896
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-order-fontWeight-7": {
+      "samples": [
+        219.4099999992177,
+        216.86549999937415
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-fav-fontWeight-8": {
+      "samples": [
+        222.04579999949783,
+        218.4698999999091
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-qrbox-borderColor-9": {
+      "samples": [
+        246.3675000006333,
+        231.8273999998346
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-service-fontWeight-10": {
+      "samples": [
+        223.71069999970496,
+        232.248399999924
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-hello-textContent-11": {
+      "samples": [
+        213.20810000039637,
+        221.73779999930412
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-site-fontWeight-12": {
+      "samples": [
+        221.44030000083148,
+        217.1979000000283
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-filter-borderColor-13": {
+      "samples": [
+        224.87000000011176,
+        192.96910000033677
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-cart-fontWeight-14": {
+      "samples": [
+        226.8843999998644,
+        216.55750000011176
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tb-link-free-transform-15": {
+      "samples": [
+        219.86050000041723,
+        196.477300000377
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wb-logo-fontWeight-1": {
+      "samples": [
+        248.8037999998778,
+        201.3251000000164
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wb-logo-position-2": {
+      "samples": [
+        200.2956999996677,
+        199.03029999975115
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wb-logo-top-3": {
+      "samples": [
+        240.41299999970943,
+        214.29130000062287
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wb-search-borderColor-4": {
+      "samples": [
+        191.1612999998033,
+        214.52209999971092
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wb-top-home-textContent-5": {
+      "samples": [
+        186.41009999997914,
+        203.4203000003472
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wb-top-home-fontWeight-6": {
+      "samples": [
+        193.39510000031441,
+        218.8847999991849
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "xhs-top-found-fontWeight-1": {
+      "samples": [
+        235.58279999997467,
+        219.4248999999836
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "xhs-top-found-position-2": {
+      "samples": [
+        211.98029999993742,
+        244.69029999990016
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "xhs-top-found-top-3": {
+      "samples": [
+        184.9057999998331,
+        224.63939999975264
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "xhs-search-borderColor-4": {
+      "samples": [
+        190.5871000001207,
+        206.03230000007898
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "xhs-top-follow-textContent-5": {
+      "samples": [
+        217.49560000002384,
+        214.1726000001654
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "xhs-top-follow-fontWeight-6": {
+      "samples": [
+        219.5586000001058,
+        202.0106000006199
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "zh-nav-1-fontWeight-1": {
+      "samples": [
+        253.99139999970794,
+        228.75540000014007
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "zh-nav-1-position-2": {
+      "samples": [
+        185.4362000003457,
+        224.48290000017732
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "zh-nav-1-top-3": {
+      "samples": [
+        213.90190000087023,
+        221.23450000025332
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "zh-search-form-borderColor-4": {
+      "samples": [
+        251.58520000055432,
+        218.99820000026375
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "zh-nav-2-textContent-5": {
+      "samples": [
+        191.37289999984205,
+        195.20310000050813
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "zh-nav-2-fontWeight-6": {
+      "samples": [
+        204.08629999961704,
+        187.0906999995932
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ab-host-fontWeight-1": {
+      "samples": [
+        216.60309999994934,
+        208.5954999998212
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ab-host-position-2": {
+      "samples": [
+        227.85609999950975,
+        208.85580000001937
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ab-host-top-3": {
+      "samples": [
+        213.69319999963045,
+        219.9727999996394
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ab-search-borderColor-4": {
+      "samples": [
+        211.95619999989867,
+        231.49569999985397
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ab-chip-instant-textContent-5": {
+      "samples": [
+        219.98719999939203,
+        262.5265000006184
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ab-chip-instant-fontWeight-6": {
+      "samples": [
+        220.96430000010878,
+        215.27960000000894
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "amz-mini-today-fontWeight-1": {
+      "samples": [
+        231.6337000001222,
+        217.03619999997318
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "amz-mini-today-position-2": {
+      "samples": [
+        228.73209999967366,
+        230.59129999950528
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "amz-mini-today-top-3": {
+      "samples": [
+        237.20120000001043,
+        227.4844000004232
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "amz-search-borderColor-4": {
+      "samples": [
+        195.88619999960065,
+        268.7954000001773
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "amz-mini-support-textContent-5": {
+      "samples": [
+        205.35790000017732,
+        236.28509999997914
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "amz-mini-support-fontWeight-6": {
+      "samples": [
+        229.16399999987334,
+        227.82650000043213
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ap-nav-store-fontWeight-1": {
+      "samples": [
+        220.45139999967068,
+        226.58119999989867
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ap-nav-store-position-2": {
+      "samples": [
+        235.3011999996379,
+        265.47620000038296
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ap-nav-store-top-3": {
+      "samples": [
+        238.72290000040084,
+        273.017100000754
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ap-hero-learn-borderColor-4": {
+      "samples": [
+        286.4922000002116,
+        300.3410000000149
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ap-nav-mac-textContent-5": {
+      "samples": [
+        308.18990000057966,
+        298.3563000001013
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ap-nav-mac-fontWeight-6": {
+      "samples": [
+        281.3596999999136,
+        294.5200999993831
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "gh-mark-fontWeight-1": {
+      "samples": [
+        254.77799999993294,
+        252.097500000149
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "gh-mark-position-2": {
+      "samples": [
+        268.719299999997,
+        321.44639999978244
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "gh-mark-top-3": {
+      "samples": [
+        358.2672000005841,
+        309.4071000004187
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "gh-mark-borderColor-4": {
+      "samples": [
+        300.2489999998361,
+        289.7272999994457
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "gh-top-pulls-textContent-5": {
+      "samples": [
+        179.04810000024736,
+        384.6819000001997
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "gh-top-pulls-fontWeight-6": {
+      "samples": [
+        266.4342000000179,
+        309.5326000005007
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "go-account-fontWeight-1": {
+      "samples": [
+        287.5664000008255,
+        284.3999000005424
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "go-account-position-2": {
+      "samples": [
+        309.79689999949187,
+        279.594299999997
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "go-account-top-3": {
+      "samples": [
+        294.7118000006303,
+        322.4371000006795
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "go-search-box-borderColor-4": {
+      "samples": [
+        210.09819999989122,
+        330.94610000029206
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "go-tab-all-textContent-5": {
+      "samples": [
+        312.50019999966025,
+        309.63399999961257
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "go-tab-all-fontWeight-6": {
+      "samples": [
+        365.9150999998674,
+        298.2652000002563
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "li-logo-fontWeight-1": {
+      "samples": [
+        302.80610000062734,
+        284.173599999398
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "li-logo-position-2": {
+      "samples": [
+        318.6176000004634,
+        273.5844999998808
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "li-logo-top-3": {
+      "samples": [
+        343.6590999998152,
+        310.19290000014007
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "li-nav-card-borderColor-4": {
+      "samples": [
+        282.16019999980927,
+        286.11510000005364
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "li-top-avatar-textContent-5": {
+      "samples": [
+        310.8607000000775,
+        286.350700000301
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "li-top-avatar-fontWeight-6": {
+      "samples": [
+        332.2479999996722,
+        268.67660000082105
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "nf-nav-home-fontWeight-1": {
+      "samples": [
+        287.2872999999672,
+        283.0625
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "nf-nav-home-position-2": {
+      "samples": [
+        253.70359999965876,
+        254.62899999972433
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "nf-nav-home-top-3": {
+      "samples": [
+        283.65660000033677,
+        302.34990000072867
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "nf-player-controls-borderColor-4": {
+      "samples": [
+        281.9545999998227,
+        246.90560000017285
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "nf-nav-series-textContent-5": {
+      "samples": [
+        315.7369999997318,
+        293.3975999997929
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "nf-nav-series-fontWeight-6": {
+      "samples": [
+        190.68560000043362,
+        319.7763000000268
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sp-lib-title-fontWeight-1": {
+      "samples": [
+        233.25380000006407,
+        204.9446000000462
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sp-lib-title-position-2": {
+      "samples": [
+        226.14850000012666,
+        233.17980000004172
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sp-lib-title-top-3": {
+      "samples": [
+        194.53419999964535,
+        245.77400000020862
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sp-lib-footer-borderColor-4": {
+      "samples": [
+        226.25360000040382,
+        183.64630000013858
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sp-chip-playlists-textContent-5": {
+      "samples": [
+        237.21169999986887,
+        228.7111999997869
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sp-chip-playlists-fontWeight-6": {
+      "samples": [
+        224.65409999992698,
+        224.4199999999255
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "x-brand-fontWeight-1": {
+      "samples": [
+        235.45289999991655,
+        234.3730999995023
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "x-brand-position-2": {
+      "samples": [
+        225.2363000009209,
+        195.00729999970645
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "x-brand-top-3": {
+      "samples": [
+        197.38499999977648,
+        257.8662999998778
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "x-composer-borderColor-4": {
+      "samples": [
+        228.1168999997899,
+        288.6951999999583
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "x-nav-post-textContent-5": {
+      "samples": [
+        245.72209999989718,
+        203.07469999976456
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "x-nav-post-fontWeight-6": {
+      "samples": [
+        248.9786000000313,
+        238.52020000014454
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "yt-account-fontWeight-1": {
+      "samples": [
+        242.95349999982864,
+        184.34780000057071
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "yt-account-position-2": {
+      "samples": [
+        255.30559999961406,
+        225.51970000006258
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "yt-account-top-3": {
+      "samples": [
+        224.10639999993145,
+        240.36210000049323
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "yt-search-borderColor-4": {
+      "samples": [
+        234.21749999932945,
+        204.2697999998927
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "yt-chip-1-textContent-5": {
+      "samples": [
+        208.70220000017434,
+        228.38329999987036
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "yt-chip-1-fontWeight-6": {
+      "samples": [
+        200.76740000024438,
+        248.76180000044405
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ali-logo-fontWeight-1": {
+      "samples": [
+        248.75239999964833,
+        216.59320000000298
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ali-logo-position-2": {
+      "samples": [
+        237.05109999980778,
+        234.61550000030547
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ali-logo-top-3": {
+      "samples": [
+        227.88999999966472,
+        230.60930000059307
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ali-region-textContent-4": {
+      "samples": [
+        258.95810000039637,
+        209.45709999930114
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ali-region-fontWeight-5": {
+      "samples": [
+        236.00300000049174,
+        229.98790000006557
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ali-region-borderColor-6": {
+      "samples": [
+        242.17499999981374,
+        233.59109999984503
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bt-page-title-fontWeight-1": {
+      "samples": [
+        237.57019999995828,
+        237.85859999991953
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bt-page-title-position-2": {
+      "samples": [
+        235.82039999961853,
+        275.1684000007808
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bt-page-title-top-3": {
+      "samples": [
+        257.64879999961704,
+        240.36540000047535
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bt-top-site-textContent-4": {
+      "samples": [
+        219.8892000000924,
+        243.8422999996692
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bt-top-site-fontWeight-5": {
+      "samples": [
+        209.93279999960214,
+        229.1489999992773
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "bt-top-range-borderColor-6": {
+      "samples": [
+        262.86320000048727,
+        263.505900000222
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dt-page-title-fontWeight-1": {
+      "samples": [
+        249.84379999991506,
+        204.3063000002876
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dt-page-title-position-2": {
+      "samples": [
+        232.85419999994338,
+        232.1742000002414
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dt-page-title-top-3": {
+      "samples": [
+        254.2613999992609,
+        241.65369999967515
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dt-top-status-textContent-4": {
+      "samples": [
+        198.18330000061542,
+        250.41179999988526
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dt-top-status-fontWeight-5": {
+      "samples": [
+        238.42540000006557,
+        252.05099999997765
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dt-top-search-borderColor-6": {
+      "samples": [
+        201.30139999929816,
+        213.3257999997586
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "fs-logo-fontWeight-1": {
+      "samples": [
+        341.0997000001371,
+        243.432699999772
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "fs-logo-position-2": {
+      "samples": [
+        250.89130000025034,
+        204.3438999997452
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "fs-logo-top-3": {
+      "samples": [
+        253.53230000007898,
+        249.76319999992847
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "fs-avatar-textContent-4": {
+      "samples": [
+        208.57249999977648,
+        246.50180000066757
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "fs-avatar-fontWeight-5": {
+      "samples": [
+        222.75469999946654,
+        263.2416000002995
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "fs-search-form-borderColor-6": {
+      "samples": [
+        323.6650999998674,
+        305.40430000051856
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jdm-logo-fontWeight-1": {
+      "samples": [
+        303.1084000002593,
+        309.9453000007197
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jdm-logo-position-2": {
+      "samples": [
+        220.38100000005215,
+        228.46659999992698
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jdm-logo-top-3": {
+      "samples": [
+        337.94120000023395,
+        308.81979999970645
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jdm-avatar-textContent-4": {
+      "samples": [
+        249.42090000025928,
+        240.30750000011176
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jdm-avatar-fontWeight-5": {
+      "samples": [
+        232.36620000004768,
+        238.76889999955893
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "jdm-search-form-borderColor-6": {
+      "samples": [
+        277.3484999993816,
+        244.7434999998659
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mtm-page-title-fontWeight-1": {
+      "samples": [
+        205.49790000077337,
+        258.88190000038594
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mtm-page-title-position-2": {
+      "samples": [
+        239.03050000034273,
+        239.74360000062734
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mtm-page-title-top-3": {
+      "samples": [
+        235.51759999990463,
+        244.4704999998212
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mtm-top-export-textContent-4": {
+      "samples": [
+        242.02600000053644,
+        235.32730000000447
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mtm-top-export-fontWeight-5": {
+      "samples": [
+        238.72759999986738,
+        242.361099999398
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "mtm-store-select-borderColor-6": {
+      "samples": [
+        248.57280000019819,
+        241.3834999995306
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "oe-page-title-fontWeight-1": {
+      "samples": [
+        167.17189999949187,
+        184.18929999973625
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "oe-page-title-position-2": {
+      "samples": [
+        173.60240000020713,
+        173.44909999985248
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "oe-page-title-top-3": {
+      "samples": [
+        180.1596999997273,
+        186.06400000024587
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "oe-top-export-textContent-4": {
+      "samples": [
+        174.99819999933243,
+        176.49240000080317
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "oe-top-export-fontWeight-5": {
+      "samples": [
+        166.61069999914616,
+        191.94579999987036
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "oe-account-select-borderColor-6": {
+      "samples": [
+        198.84439999982715,
+        187.69770000036806
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-logo-fontWeight-1": {
+      "samples": [
+        191.14319999981672,
+        176.489600000903
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-avatar-fontWeight-2": {
+      "samples": [
+        183.00920000020415,
+        170.7172999996692
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-logo-position-3": {
+      "samples": [
+        182.18950000032783,
+        191.26159999985248
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-logo-top-4": {
+      "samples": [
+        178.2409000005573,
+        183.03779999911785
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-menu-head-fontWeight-5": {
+      "samples": [
+        194.07609999924898,
+        181.58469999954104
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-page-title-fontWeight-6": {
+      "samples": [
+        213.32390000019222,
+        206.17829999979585
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-overview-title-fontWeight-7": {
+      "samples": [
+        185.72690000012517,
+        185.90519999992102
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-overview-date-fontWeight-8": {
+      "samples": [
+        209.39900000020862,
+        186.83739999961108
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-avatar-textContent-9": {
+      "samples": [
+        190.74340000003576,
+        191.96229999978095
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-kpi-label-1-fontWeight-10": {
+      "samples": [
+        198.70220000017434,
+        207.55640000011772
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-search-form-borderColor-11": {
+      "samples": [
+        222.9514999995008,
+        223.29810000024736
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-left-menu-borderColor-12": {
+      "samples": [
+        198.91459999978542,
+        201.79209999926388
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-overview-borderColor-13": {
+      "samples": [
+        202.12060000002384,
+        239.57369999960065
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-kpi-value-1-fontWeight-14": {
+      "samples": [
+        345.6111000003293,
+        315.054999999702
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "qn-menu-head-transform-16": {
+      "samples": [
+        270.93859999999404,
+        232.59499999973923
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tc-logo-fontWeight-1": {
+      "samples": [
+        241.74010000005364,
+        283.4507999997586
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tc-logo-position-2": {
+      "samples": [
+        275.0793000003323,
+        230.56549999956042
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tc-logo-top-3": {
+      "samples": [
+        238.45579999964684,
+        232.30219999980181
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tc-region-textContent-4": {
+      "samples": [
+        274.59019999951124,
+        198.60099999979138
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tc-region-fontWeight-5": {
+      "samples": [
+        164.9786000000313,
+        168.18960000015795
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "tc-region-borderColor-6": {
+      "samples": [
+        176.21810000017285,
+        180.8876000000164
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wc-page-title-fontWeight-1": {
+      "samples": [
+        185.48300000000745,
+        179.29579999949783
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wc-page-title-position-2": {
+      "samples": [
+        178.93319999985397,
+        180.43310000002384
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wc-page-title-top-3": {
+      "samples": [
+        175.4711999995634,
+        199.65660000033677
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wc-top-verified-textContent-4": {
+      "samples": [
+        192.63120000064373,
+        186.15840000007302
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wc-top-verified-fontWeight-5": {
+      "samples": [
+        174.67010000068694,
+        173.2474000006914
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "wc-top-search-borderColor-6": {
+      "samples": [
+        172.38029999937862,
+        166.5692999996245
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "aws-services-button-fontWeight-1": {
+      "samples": [
+        165.2461000001058,
+        183.25690000038594
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "aws-services-button-position-2": {
+      "samples": [
+        179.36990000028163,
+        177.27439999952912
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "aws-services-button-top-3": {
+      "samples": [
+        194.40320000052452,
+        196.480500000529
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "aws-billing-button-textContent-4": {
+      "samples": [
+        172.64559999946505,
+        167.9119000006467
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "aws-billing-button-fontWeight-5": {
+      "samples": [
+        181.18950000032783,
+        161.79199999943376
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "aws-services-button-borderColor-6": {
+      "samples": [
+        164.89319999981672,
+        196.76579999923706
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "az-notifications-fontWeight-1": {
+      "samples": [
+        181.82230000011623,
+        172.15139999985695
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "az-notifications-position-2": {
+      "samples": [
+        175.12749999947846,
+        172.0783999999985
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "az-notifications-top-3": {
+      "samples": [
+        177.30399999953806,
+        179.77220000047237
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "az-create-resource-textContent-4": {
+      "samples": [
+        167.51720000058413,
+        167.07750000059605
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "az-create-resource-fontWeight-5": {
+      "samples": [
+        177.59429999999702,
+        174.26330000068992
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "az-global-search-borderColor-6": {
+      "samples": [
+        169.60670000035316,
+        193.42460000049323
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dd-brandmark-fontWeight-1": {
+      "samples": [
+        174.48519999999553,
+        194.63960000034422
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dd-brandmark-position-2": {
+      "samples": [
+        250.30040000006557,
+        255.543000000529
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dd-brandmark-top-3": {
+      "samples": [
+        239.68889999948442,
+        221.25360000040382
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dd-brand-label-textContent-4": {
+      "samples": [
+        231.57210000045598,
+        237.31550000049174
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dd-brand-label-fontWeight-5": {
+      "samples": [
+        221.53990000020713,
+        206.20760000031441
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "dd-org-select-borderColor-6": {
+      "samples": [
+        202.94220000039786,
+        192.8588000005111
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ga-admin-fontWeight-1": {
+      "samples": [
+        190.04279999993742,
+        188.87990000005811
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ga-admin-position-2": {
+      "samples": [
+        186.48329999949783,
+        186.74550000019372
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ga-admin-top-3": {
+      "samples": [
+        179.73330000042915,
+        174.72090000007302
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ga-help-textContent-4": {
+      "samples": [
+        177.82529999967664,
+        169.73680000007153
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ga-help-fontWeight-5": {
+      "samples": [
+        173.38430000003427,
+        167.40299999993294
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ga-property-borderColor-6": {
+      "samples": [
+        167.00050000008196,
+        171.09820000082254
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "hs-create-contact-fontWeight-1": {
+      "samples": [
+        189.87509999983013,
+        194.11830000020564
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "hs-create-contact-position-2": {
+      "samples": [
+        176.28259999956936,
+        174.95349999982864
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "hs-create-contact-top-3": {
+      "samples": [
+        181.39790000021458,
+        194.4183999998495
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "hs-avatar-textContent-4": {
+      "samples": [
+        193.93809999991208,
+        176.25669999979436
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "hs-avatar-fontWeight-5": {
+      "samples": [
+        173.93240000028163,
+        213.80709999985993
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "hs-global-search-borderColor-6": {
+      "samples": [
+        183.1140000000596,
+        172.22939999960363
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ln-brandmark-fontWeight-1": {
+      "samples": [
+        175.0816000001505,
+        169.61089999973774
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ln-brandmark-position-2": {
+      "samples": [
+        178.50520000047982,
+        184.9080999996513
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ln-brandmark-top-3": {
+      "samples": [
+        173.93410000018775,
+        180.01269999984652
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ln-brand-label-textContent-4": {
+      "samples": [
+        176.60869999974966,
+        191.00089999940246
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ln-brand-label-fontWeight-5": {
+      "samples": [
+        183.70250000059605,
+        195.58499999996275
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "ln-team-chip-borderColor-6": {
+      "samples": [
+        171.66689999960363,
+        178.44909999985248
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "no-brandmark-fontWeight-1": {
+      "samples": [
+        182.46460000053048,
+        174.0139999995008
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "no-brandmark-position-2": {
+      "samples": [
+        215.26679999940097,
+        179.57820000033826
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "no-brandmark-top-3": {
+      "samples": [
+        175.03129999991506,
+        182.09279999975115
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "no-brand-label-textContent-4": {
+      "samples": [
+        175.11309999972582,
+        169.9045000001788
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "no-brand-label-fontWeight-5": {
+      "samples": [
+        181.30269999988377,
+        171.5038999998942
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "no-workspace-chip-borderColor-6": {
+      "samples": [
+        219.14239999931306,
+        182.44959999993443
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sf-create-btn-fontWeight-1": {
+      "samples": [
+        168.03710000030696,
+        176.2583999997005
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sf-create-btn-position-2": {
+      "samples": [
+        198.41139999963343,
+        168.19610000029206
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sf-create-btn-top-3": {
+      "samples": [
+        171.41009999997914,
+        170.440700000152
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sf-help-textContent-4": {
+      "samples": [
+        181.99820000026375,
+        176.53090000059456
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sf-help-fontWeight-5": {
+      "samples": [
+        182.28760000038892,
+        181.05819999985397
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sf-global-search-borderColor-6": {
+      "samples": [
+        176.97559999953955,
+        173.49910000059754
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sh-brandmark-fontWeight-1": {
+      "samples": [
+        233.8711000001058,
+        180.47179999947548
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sh-brandmark-position-2": {
+      "samples": [
+        199.0081000002101,
+        188.56469999998808
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sh-brandmark-top-3": {
+      "samples": [
+        180.8377999998629,
+        174.14900000020862
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sh-brand-label-textContent-4": {
+      "samples": [
+        225.18829999957234,
+        187.80339999962598
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sh-brand-label-fontWeight-5": {
+      "samples": [
+        182.88939999975264,
+        173.5977000007406
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "sh-store-chip-borderColor-6": {
+      "samples": [
+        301.78470000065863,
+        273.7551000006497
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "st-brandmark-fontWeight-1": {
+      "samples": [
+        227.13719999976456,
+        300.7007999997586
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "st-brandmark-position-2": {
+      "samples": [
+        264.31329999957234,
+        232.44419999979436
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "st-brandmark-top-3": {
+      "samples": [
+        225.12420000042766,
+        211.63420000020415
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "st-brand-label-textContent-4": {
+      "samples": [
+        271.47039999999106,
+        228.02080000005662
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "st-brand-label-fontWeight-5": {
+      "samples": [
+        218.52500000037253,
+        201.3192000007257
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    },
+    "st-workspace-chip-borderColor-6": {
+      "samples": [
+        191.7243999997154,
+        210.1058999998495
+      ],
+      "baselineOps": 12,
+      "skillOps": 1
+    }
+  }
+}

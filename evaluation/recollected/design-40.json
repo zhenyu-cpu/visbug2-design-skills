@@ -1,0 +1,173 @@
+{
+  "designArt": 98.9,
+  "styleConsistency": 99.6,
+  "groups": null,
+  "perPage": [
+    {
+      "caseId": "cn-baidu-results",
+      "score": 98.1
+    },
+    {
+      "caseId": "cn-bilibili-home",
+      "score": 98.9
+    },
+    {
+      "caseId": "cn-ctrip-hotel",
+      "score": 96.7
+    },
+    {
+      "caseId": "cn-jd-home",
+      "score": 98.4
+    },
+    {
+      "caseId": "cn-meituan-home",
+      "score": 98.7
+    },
+    {
+      "caseId": "cn-netease-news",
+      "score": 99
+    },
+    {
+      "caseId": "cn-taobao-search",
+      "score": 97.3
+    },
+    {
+      "caseId": "cn-weibo-home",
+      "score": 97.8
+    },
+    {
+      "caseId": "cn-xiaohongshu-explore",
+      "score": 98.9
+    },
+    {
+      "caseId": "cn-zhihu-home",
+      "score": 97.1
+    },
+    {
+      "caseId": "en-airbnb-search",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-amazon-product",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-apple-product",
+      "score": 99.8
+    },
+    {
+      "caseId": "en-github-repo",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-google-search",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-linkedin-feed",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-netflix-browse",
+      "score": 99.8
+    },
+    {
+      "caseId": "en-spotify-web",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-x-home",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-youtube-home",
+      "score": 99.7
+    },
+    {
+      "caseId": "cn-aliyun-console",
+      "score": 97.7
+    },
+    {
+      "caseId": "cn-baidu-tongji",
+      "score": 98.6
+    },
+    {
+      "caseId": "cn-dingtalk-admin",
+      "score": 98.8
+    },
+    {
+      "caseId": "cn-feishu-admin",
+      "score": 98
+    },
+    {
+      "caseId": "cn-jd-merchant",
+      "score": 96.8
+    },
+    {
+      "caseId": "cn-meituan-merchant",
+      "score": 98.6
+    },
+    {
+      "caseId": "cn-oceanengine",
+      "score": 97.7
+    },
+    {
+      "caseId": "cn-qianniu-merchant",
+      "score": 96.9
+    },
+    {
+      "caseId": "cn-tencent-cloud-console",
+      "score": 97.3
+    },
+    {
+      "caseId": "cn-wecom-admin",
+      "score": 98.7
+    },
+    {
+      "caseId": "en-aws-console",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-azure-portal",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-datadog-dashboard",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-google-analytics",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-hubspot-crm",
+      "score": 99.8
+    },
+    {
+      "caseId": "en-linear-workspace",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-notion-admin",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-salesforce-dashboard",
+      "score": 99.7
+    },
+    {
+      "caseId": "en-shopify-admin",
+      "score": 99.9
+    },
+    {
+      "caseId": "en-stripe-dashboard",
+      "score": 99.9
+    }
+  ],
+  "targets": {
+    "overall": 95,
+    "designArt": 95,
+    "styleConsistency": 95
+  },
+  "passed": true
+}

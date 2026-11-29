@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "target": 90,
+  "tolerance": {
+    "numeric": 0.01,
+    "color": 0.02,
+    "categorical": 0
+  },
+  "catalog": [
+    {"id": "guides", "weight": 1},
+    {"id": "inspector", "weight": 1},
+    {"id": "accessibility", "weight": 1},
+    {"id": "position", "weight": 1},
+    {"id": "margin", "weight": 1},
+    {"id": "padding", "weight": 1},
+    {"id": "align", "weight": 1},
+    {"id": "move", "weight": 1},
+    {"id": "hueshift", "weight": 1},
+    {"id": "boxshadow", "weight": 1},
+    {"id": "font", "weight": 1},
+    {"id": "text", "weight": 1},
+    {"id": "search", "weight": 1},
+    {"id": "export", "weight": 1},
+    {"id": "3d-transform", "weight": 1},
+    {"id": "shape-ring", "weight": 1},
+    {"id": "shape-circle", "weight": 1},
+    {"id": "brief", "weight": 1}
+  ],
+  "cases": [
+    {
+      "id": "circle-padding-01",
+      "category": "circular-component",
+      "capabilityId": "padding",
+      "target": {"pid": "ring-core", "property": "paddingTop", "value": "24px"},
+      "tolerance": {"numeric": 0.01},
+      "baselineOps": 6,
+      "note": "圆环容器四边留白"
+    },
+    {
+      "id": "circle-margin-02",
+      "category": "circular-component",
+      "capabilityId": "margin",
+      "target": {"pid": "ring-core", "property": "marginTop", "value": "16px"},
+      "tolerance": {"numeric": 0.01},
+      "baselineOps": 6
+    },
+    {
+      "id": "ring-color-03",
+      "category": "circular-component",
+      "capabilityId": "font",
+      "target": {"pid": "ring-value", "property": "color", "value": "#0b6e75"},
+      "tolerance": {"color": 0.02},
+      "baselineOps": 8
+    },
+    {
+      "id": "ring-shadow-04",
+      "category": "circular-component",
+      "capabilityId": "boxshadow",
+      "target": {"pid": "ring-core", "property": "boxShadow", "value": "0 8px 24px rgba(11,110,117,.18)"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 8
+    },
+    {
+      "id": "donut-hue-05",
+      "category": "circular-component",
+      "capabilityId": "hueshift",
+      "target": {"pid": "donut-seg-2", "property": "backgroundColor", "value": "#e07a4f"},
+      "tolerance": {"color": 0.02},
+      "baselineOps": 10
+    },
+    {
+      "id": "radial-align-06",
+      "category": "layout",
+      "capabilityId": "align",
+      "target": {"pid": "radial-menu", "property": "justifyContent", "value": "center"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 8
+    },
+    {
+      "id": "avatar-move-07",
+      "category": "layout",
+      "capabilityId": "move",
+      "target": {"pid": "avatar", "property": "transform", "value": "translateY(-4px)"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 7
+    },
+    {
+      "id": "copy-edit-08",
+      "category": "content",
+      "capabilityId": "text",
+      "target": {"pid": "ring-caption", "property": "textContent", "value": "本周完成率"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 5
+    },
+    {
+      "id": "search-select-09",
+      "category": "interaction",
+      "capabilityId": "search",
+      "target": {"pid": "radial-menu", "property": "data-selected", "value": "true"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 6
+    },
+    {
+      "id": "export-html-10",
+      "category": "interaction",
+      "capabilityId": "export",
+      "target": {"pid": "ring-core", "property": "exportFormat", "value": "html"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 9
+    },
+    {
+      "id": "i18n-parity-11",
+      "category": "localization",
+      "capabilityId": "guides",
+      "target": {"pid": "toolbar", "property": "locale", "value": "zh-CN"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 4
+    },
+    {
+      "id": "responsive-390-12",
+      "category": "responsive",
+      "capabilityId": "inspector",
+      "target": {"pid": "ring-core", "property": "width", "value": "280px"},
+      "tolerance": {"numeric": 0.01},
+      "baselineOps": 10
+    },
+    {
+      "id": "a11y-contrast-13",
+      "category": "accessibility",
+      "capabilityId": "accessibility",
+      "target": {"pid": "ring-caption", "property": "color", "value": "#37474f"},
+      "tolerance": {"color": 0.02},
+      "baselineOps": 9
+    },
+    {
+      "id": "writeback-fidelity-14",
+      "category": "write-back",
+      "capabilityId": "padding",
+      "target": {"pid": "ring-core", "property": "padding", "value": "24px"},
+      "tolerance": {"numeric": 0.01},
+      "baselineOps": 7
+    },
+    {
+      "id": "ring-position-15",
+      "category": "layout",
+      "capabilityId": "position",
+      "target": {"pid": "ring-core", "property": "position", "value": "relative"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 6
+    },
+    {
+      "id": "ring-progress-17",
+      "category": "circular-component",
+      "capabilityId": "shape-ring",
+      "target": {"pid": "ring-core", "property": "--ring-progress", "value": "60%"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 4,
+      "note": "语义进度调整，不手写 conic-gradient"
+    },
+    {
+      "id": "ring-thickness-18",
+      "category": "circular-component",
+      "capabilityId": "shape-ring",
+      "target": {"pid": "ring-core", "property": "--ring-thickness", "value": "20px"},
+      "tolerance": {"numeric": 0.01},
+      "baselineOps": 4
+    },
+    {
+      "id": "circle-diameter-19",
+      "category": "circular-component",
+      "capabilityId": "shape-circle",
+      "target": {"pid": "avatar", "property": "width", "value": "80px"},
+      "tolerance": {"numeric": 0.01},
+      "baselineOps": 4
+    },
+    {
+      "id": "brief-anchor-20",
+      "category": "handoff",
+      "capabilityId": "brief",
+      "target": {"pid": "ring-core", "property": "sourceHint", "value": "src/prototype/ring.tsx:42"},
+      "tolerance": {"categorical": 0},
+      "baselineOps": 3
+    }
+  ]
+}

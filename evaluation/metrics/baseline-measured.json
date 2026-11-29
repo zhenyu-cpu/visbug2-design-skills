@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "measuredAt": "2026-11-29",
+  "method": "Chromium relay: 10 trials x 100 writes per case, median per operation",
+  "cases": {
+    "a11y-contrast-13": {
+      "baselineOps": 9,
+      "skillOps": 1,
+      "baselineMs": 0.009,
+      "skillMs": 0.081,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.081
+    },
+    "avatar-move-07": {
+      "baselineOps": 7,
+      "skillOps": 1,
+      "baselineMs": 0.007,
+      "skillMs": 0.595,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.595
+    },
+    "circle-margin-02": {
+      "baselineOps": 6,
+      "skillOps": 3,
+      "baselineMs": 0.006,
+      "skillMs": 0.178,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.059
+    },
+    "circle-padding-01": {
+      "baselineOps": 6,
+      "skillOps": 2,
+      "baselineMs": 0.012,
+      "skillMs": 0.11,
+      "directPerOpMs": 0.002,
+      "skillPerOpMs": 0.055
+    },
+    "copy-edit-08": {
+      "baselineOps": 5,
+      "skillOps": 1,
+      "baselineMs": 0.008,
+      "skillMs": 0.033,
+      "directPerOpMs": 0.002,
+      "skillPerOpMs": 0.033
+    },
+    "donut-hue-05": {
+      "baselineOps": 10,
+      "skillOps": 1,
+      "baselineMs": 0.02,
+      "skillMs": 0.088,
+      "directPerOpMs": 0.002,
+      "skillPerOpMs": 0.088
+    },
+    "radial-align-06": {
+      "baselineOps": 8,
+      "skillOps": 1,
+      "baselineMs": 0.008,
+      "skillMs": 0.055,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.055
+    },
+    "responsive-390-12": {
+      "baselineOps": 10,
+      "skillOps": 1,
+      "baselineMs": 0.005,
+      "skillMs": 0.536,
+      "directPerOpMs": 0,
+      "skillPerOpMs": 0.536
+    },
+    "ring-color-03": {
+      "baselineOps": 8,
+      "skillOps": 1,
+      "baselineMs": 0.008,
+      "skillMs": 0.079,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.079
+    },
+    "ring-position-15": {
+      "baselineOps": 6,
+      "skillOps": 1,
+      "baselineMs": 0.006,
+      "skillMs": 0.051,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.051
+    },
+    "ring-progress-17": {
+      "baselineOps": 4,
+      "skillOps": 1,
+      "baselineMs": 0.004,
+      "skillMs": 0.123,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.123
+    },
+    "ring-shadow-04": {
+      "baselineOps": 8,
+      "skillOps": 1,
+      "baselineMs": 0.024,
+      "skillMs": 0.133,
+      "directPerOpMs": 0.003,
+      "skillPerOpMs": 0.133
+    },
+    "ring-thickness-18": {
+      "baselineOps": 4,
+      "skillOps": 1,
+      "baselineMs": 0.004,
+      "skillMs": 0.132,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.132
+    },
+    "writeback-fidelity-14": {
+      "baselineOps": 7,
+      "skillOps": 1,
+      "baselineMs": 0.007,
+      "skillMs": 0.055,
+      "directPerOpMs": 0.001,
+      "skillPerOpMs": 0.055
+    }
+  }
+}

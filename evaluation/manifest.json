@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-29",
+  "purpose": "Reproducible evaluation evidence for the VisBug2 workbench skill.",
+  "groups": {
+    "metrics": "Scoring harness, baseline measurements, full and 40-page result sets, and reports.",
+    "recollected": "40-page browser recollection: results, capability/design scores, and final snapshots.",
+    "research": "Repository research reports behind the workbench design decisions."
+  },
+  "finalMetrics": {
+    "overall": 99.3,
+    "efficiency": 95.5,
+    "designArt": 98.9,
+    "styleConsistency": 99.6,
+    "passed": true
+  },
+  "commands": {
+    "tests": "npm test",
+    "capabilityScore": "node evaluation/metrics/score.mjs evaluation/recollected/results-40.json evaluation/metrics/baseline-cases.json evaluation/metrics/baseline-measured-all.json",
+    "designScore": "node evaluation/metrics/design-score.mjs evaluation/recollected/snapshots.json"
+  },
+  "notes": [
+    "evaluation/metrics/design-score.mjs imports ../visbug2-workbench/bridge/tokens.js so runtime and scoring share one implementation.",
+    "schemaVersion 2 records are required by the recollected result sets.",
+    "top/position baselines use 5x1000 samples; other cases use 10x100 samples."
+  ]
+}

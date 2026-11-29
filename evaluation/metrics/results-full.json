@@ -1,0 +1,2700 @@
+{
+  "run": "full",
+  "stage": "full-catalog-18-capabilities",
+  "locale": "zh-CN",
+  "measuredAt": "2026-11-29",
+  "target": 95,
+  "measuredWith": "omp relay (app:'relay'), ?variant=A, page.setCacheEnabled(false) before every navigation",
+  "notes": [
+    "61 cases come from the existing 10-page validation run.",
+    "3 prototype cases cover shape-ring, shape-circle and brief introduced by P0/P1.",
+    "Efficiency for ring-progress-17 uses the measured browser baseline; other legacy cases keep their recorded baselineMs."
+  ],
+  "results": [
+    {
+      "caseId": "admin-title-fontWeight-1",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "guides",
+      "via": "guides overlay + token-safe font-weight refinement",
+      "target": {
+        "pid": "admin-title",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "admin-title",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"admin-title\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 3,
+        "elapsedMs": 282
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 4,
+        "skillOps": 3,
+        "baselineMs": 60000,
+        "skillMs": 282
+      }
+    },
+    {
+      "caseId": "admin-secondary-action-fontWeight-2",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "inspector",
+      "via": "inspector computed style + token-safe font-weight refinement",
+      "target": {
+        "pid": "admin-secondary-action",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "admin-secondary-action",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"admin-secondary-action\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 5,
+        "elapsedMs": 390
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 108
+      }
+    },
+    {
+      "caseId": "admin-primary-action-borderColor-3",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "accessibility",
+      "via": "accessibility contrast check + setColor(border)",
+      "target": {
+        "pid": "admin-primary-action",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "admin-primary-action",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"admin-primary-action\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(11, 110, 117)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 7,
+        "elapsedMs": 487
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 9,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 97
+      }
+    },
+    {
+      "caseId": "admin-subtitle-position-4",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "admin-subtitle",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "admin-subtitle",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"admin-subtitle\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 8,
+        "elapsedMs": 569
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 82
+      }
+    },
+    {
+      "caseId": "admin-subtitle-top-5",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "admin-subtitle",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "admin-subtitle",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"admin-subtitle\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 8,
+        "elapsedMs": 569
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "admin-topbar-fontWeight-6",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "margin",
+      "via": "margin inspection + token-safe font-weight refinement",
+      "target": {
+        "pid": "admin-topbar",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "admin-topbar",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"admin-topbar\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 10,
+        "elapsedMs": 670
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 101
+      }
+    },
+    {
+      "caseId": "admin-brand-fontWeight-7",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "padding",
+      "via": "padding inspection + token-safe font-weight refinement",
+      "target": {
+        "pid": "admin-brand",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "admin-brand",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"admin-brand\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 12,
+        "elapsedMs": 771
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 101
+      }
+    },
+    {
+      "caseId": "admin-metrics-display-8",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "align",
+      "via": "align tool keyboard nudge",
+      "target": {
+        "pid": "admin-metrics",
+        "property": "display",
+        "value": "flex"
+      },
+      "actual": {
+        "pid": "admin-metrics",
+        "property": "display",
+        "value": "flex",
+        "selector": "[data-pid=\"admin-metrics\"]"
+      },
+      "origin": {
+        "oldValue": "",
+        "newValue": "flex",
+        "computedAfter": "flex",
+        "ops": 13,
+        "elapsedMs": 835
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 64
+      }
+    },
+    {
+      "caseId": "admin-metrics-alignItems-9",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "align",
+      "via": "align tool keyboard nudge",
+      "target": {
+        "pid": "admin-metrics",
+        "property": "alignItems",
+        "value": "center"
+      },
+      "actual": {
+        "pid": "admin-metrics",
+        "property": "alignItems",
+        "value": "center",
+        "selector": "[data-pid=\"admin-metrics\"]"
+      },
+      "origin": {
+        "oldValue": "normal",
+        "newValue": "center",
+        "computedAfter": "center",
+        "ops": 13,
+        "elapsedMs": 835
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "admin-metric-revenue-borderColor-10",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "boxshadow",
+      "via": "shadow inspection + setColor(border)",
+      "target": {
+        "pid": "admin-metric-revenue",
+        "property": "borderColor",
+        "value": "rgb(194, 108, 58)"
+      },
+      "actual": {
+        "pid": "admin-metric-revenue",
+        "property": "borderColor",
+        "value": "rgb(194, 108, 58)",
+        "selector": "[data-pid=\"admin-metric-revenue\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(219, 228, 231)",
+        "newValue": "rgb(194, 108, 58)",
+        "computedAfter": "rgb(194, 108, 58)",
+        "ops": 15,
+        "elapsedMs": 921
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 86
+      }
+    },
+    {
+      "caseId": "admin-metric-active-fontWeight-11",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "admin-metric-active",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "admin-metric-active",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"admin-metric-active\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 16,
+        "elapsedMs": 992
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 71
+      }
+    },
+    {
+      "caseId": "admin-brand-textContent-12",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "admin-brand",
+        "property": "textContent",
+        "value": "NORTH / OPS ·"
+      },
+      "actual": {
+        "pid": "admin-brand",
+        "property": "textContent",
+        "value": "NORTH / OPS ·",
+        "selector": "[data-pid=\"admin-brand\"]"
+      },
+      "origin": {
+        "oldValue": "NORTH / OPS",
+        "newValue": "NORTH / OPS ·",
+        "computedAfter": "NORTH / OPS ·",
+        "ops": 17,
+        "elapsedMs": 1104
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 112
+      }
+    },
+    {
+      "caseId": "admin-metric-tickets-fontWeight-13",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "search",
+      "via": "search tool selector + token-safe font-weight refinement",
+      "target": {
+        "pid": "admin-metric-tickets",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "admin-metric-tickets",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"admin-metric-tickets\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 19,
+        "elapsedMs": 1615
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 511
+      }
+    },
+    {
+      "caseId": "admin-trend-panel-borderColor-14",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "admin-trend-panel",
+        "property": "borderColor",
+        "value": "rgb(11, 110, 117)"
+      },
+      "actual": {
+        "pid": "admin-trend-panel",
+        "property": "borderColor",
+        "value": "rgb(11, 110, 117)",
+        "selector": "[data-pid=\"admin-trend-panel\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(219, 228, 231)",
+        "newValue": "rgb(11, 110, 117)",
+        "computedAfter": "rgb(11, 110, 117)",
+        "ops": 20,
+        "elapsedMs": 1685
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 70
+      }
+    },
+    {
+      "caseId": "admin-metric-revenue-fontWeight-15",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "export",
+      "via": "export-html execCommand on changed selection",
+      "target": {
+        "pid": "admin-metric-revenue",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "admin-metric-revenue",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"admin-metric-revenue\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 21,
+        "elapsedMs": 1751
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 9,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 66
+      }
+    },
+    {
+      "caseId": "admin-brand-transform-16",
+      "prototypeCaseId": "tob-admin-dashboard",
+      "capabilityId": "3d-transform",
+      "via": "3d-transform execCommand + corner drag",
+      "target": {
+        "pid": "admin-brand",
+        "property": "transform",
+        "value": "matrix3d(0.858896, 0.0552147, 0, -0.0015337, -0.164622, 1.06442, 0, 0.0017893, 0, 0, 1, 0, -18.908, 7.39877, 0, 0.923313)"
+      },
+      "actual": {
+        "pid": "admin-brand",
+        "property": "transform",
+        "value": "matrix3d(0.858896, 0.0552147, 0, -0.0015337, -0.164622, 1.06442, 0, 0.0017893, 0, 0, 1, 0, -18.908, 7.39877, 0, 0.923313)",
+        "selector": "[data-pid=\"admin-brand\"]"
+      },
+      "origin": {
+        "oldValue": "none",
+        "newValue": "matrix3d(0.858896, 0.0552147, 0, -0.0015337, -0.164622, 1.06442, 0, 0.0017893, 0, 0, 1, 0, -18.908, 7.39877, 0, 0.923313)",
+        "computedAfter": "matrix3d(0.858896, 0.0552147, 0, -0.0015337, -0.164622, 1.06442, 0, 0.0017893, 0, 0, 1, 0, -18.908, 7.39877, 0, 0.923313)",
+        "ops": 23,
+        "elapsedMs": 3744
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 12,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 1993
+      }
+    },
+    {
+      "caseId": "orders-title-fontWeight-1",
+      "prototypeCaseId": "tob-orders-table",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "orders-title",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "orders-title",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"orders-title\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 2,
+        "elapsedMs": 222
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 222
+      }
+    },
+    {
+      "caseId": "orders-title-position-2",
+      "prototypeCaseId": "tob-orders-table",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "orders-title",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "orders-title",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"orders-title\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 311
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 89
+      }
+    },
+    {
+      "caseId": "orders-title-top-3",
+      "prototypeCaseId": "tob-orders-table",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "orders-title",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "orders-title",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"orders-title\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 311
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "orders-filters-borderColor-4",
+      "prototypeCaseId": "tob-orders-table",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "orders-filters",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "orders-filters",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"orders-filters\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 390
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 79
+      }
+    },
+    {
+      "caseId": "orders-title-textContent-5",
+      "prototypeCaseId": "tob-orders-table",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "orders-title",
+        "property": "textContent",
+        "value": "订单管理 ·"
+      },
+      "actual": {
+        "pid": "orders-title",
+        "property": "textContent",
+        "value": "订单管理 ·",
+        "selector": "[data-pid=\"orders-title\"]"
+      },
+      "origin": {
+        "oldValue": "订单管理",
+        "newValue": "订单管理 ·",
+        "computedAfter": "订单管理 ·",
+        "ops": 5,
+        "elapsedMs": 498
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 108
+      }
+    },
+    {
+      "caseId": "product-cart-fontWeight-1",
+      "prototypeCaseId": "toc-product-detail",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "product-cart",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "product-cart",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"product-cart\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 2,
+        "elapsedMs": 203
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 203
+      }
+    },
+    {
+      "caseId": "product-logo-position-2",
+      "prototypeCaseId": "toc-product-detail",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "product-logo",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "product-logo",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"product-logo\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 297
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 94
+      }
+    },
+    {
+      "caseId": "product-logo-top-3",
+      "prototypeCaseId": "toc-product-detail",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "product-logo",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "product-logo",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"product-logo\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 297
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "product-cart-borderColor-4",
+      "prototypeCaseId": "toc-product-detail",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "product-cart",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "product-cart",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"product-cart\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(221, 227, 228)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 372
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 75
+      }
+    },
+    {
+      "caseId": "product-logo-textContent-5",
+      "prototypeCaseId": "toc-product-detail",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "product-logo",
+        "property": "textContent",
+        "value": "AURORA STORE ·"
+      },
+      "actual": {
+        "pid": "product-logo",
+        "property": "textContent",
+        "value": "AURORA STORE ·",
+        "selector": "[data-pid=\"product-logo\"]"
+      },
+      "origin": {
+        "oldValue": "AURORA STORE",
+        "newValue": "AURORA STORE ·",
+        "computedAfter": "AURORA STORE ·",
+        "ops": 5,
+        "elapsedMs": 489
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 117
+      }
+    },
+    {
+      "caseId": "feed-search-fontWeight-1",
+      "prototypeCaseId": "toc-onboarding-feed",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "feed-search",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "feed-search",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"feed-search\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 2,
+        "elapsedMs": 216
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 216
+      }
+    },
+    {
+      "caseId": "feed-logo-position-2",
+      "prototypeCaseId": "toc-onboarding-feed",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "feed-logo",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "feed-logo",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"feed-logo\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 307
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 91
+      }
+    },
+    {
+      "caseId": "feed-logo-top-3",
+      "prototypeCaseId": "toc-onboarding-feed",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "feed-logo",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "feed-logo",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"feed-logo\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 307
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "feed-search-borderColor-4",
+      "prototypeCaseId": "toc-onboarding-feed",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "feed-search",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "feed-search",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"feed-search\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(221, 228, 225)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 383
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 76
+      }
+    },
+    {
+      "caseId": "feed-logo-textContent-5",
+      "prototypeCaseId": "toc-onboarding-feed",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "feed-logo",
+        "property": "textContent",
+        "value": "FIELDNOTES ·"
+      },
+      "actual": {
+        "pid": "feed-logo",
+        "property": "textContent",
+        "value": "FIELDNOTES ·",
+        "selector": "[data-pid=\"feed-logo\"]"
+      },
+      "origin": {
+        "oldValue": "FIELDNOTES",
+        "newValue": "FIELDNOTES ·",
+        "computedAfter": "FIELDNOTES ·",
+        "ops": 5,
+        "elapsedMs": 500
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 117
+      }
+    },
+    {
+      "caseId": "crm-title-fontWeight-1",
+      "prototypeCaseId": "tob-crm-contacts",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "crm-title",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "crm-title",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"crm-title\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 2,
+        "elapsedMs": 236
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 236
+      }
+    },
+    {
+      "caseId": "crm-title-position-2",
+      "prototypeCaseId": "tob-crm-contacts",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "crm-title",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "crm-title",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"crm-title\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 334
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 98
+      }
+    },
+    {
+      "caseId": "crm-title-top-3",
+      "prototypeCaseId": "tob-crm-contacts",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "crm-title",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "crm-title",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"crm-title\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 334
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "crm-toolbar-borderColor-4",
+      "prototypeCaseId": "tob-crm-contacts",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "crm-toolbar",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "crm-toolbar",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"crm-toolbar\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 413
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 79
+      }
+    },
+    {
+      "caseId": "crm-title-textContent-5",
+      "prototypeCaseId": "tob-crm-contacts",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "crm-title",
+        "property": "textContent",
+        "value": "客户管理 ·"
+      },
+      "actual": {
+        "pid": "crm-title",
+        "property": "textContent",
+        "value": "客户管理 ·",
+        "selector": "[data-pid=\"crm-title\"]"
+      },
+      "origin": {
+        "oldValue": "客户管理",
+        "newValue": "客户管理 ·",
+        "computedAfter": "客户管理 ·",
+        "ops": 5,
+        "elapsedMs": 514
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 101
+      }
+    },
+    {
+      "caseId": "finance-title-fontWeight-1",
+      "prototypeCaseId": "tob-finance-report",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "finance-title",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "finance-title",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"finance-title\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 2,
+        "elapsedMs": 217
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 217
+      }
+    },
+    {
+      "caseId": "finance-title-position-2",
+      "prototypeCaseId": "tob-finance-report",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "finance-title",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "finance-title",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"finance-title\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 311
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 94
+      }
+    },
+    {
+      "caseId": "finance-title-top-3",
+      "prototypeCaseId": "tob-finance-report",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "finance-title",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "finance-title",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"finance-title\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 311
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "finance-period-borderColor-4",
+      "prototypeCaseId": "tob-finance-report",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "finance-period",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "finance-period",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"finance-period\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 388
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 77
+      }
+    },
+    {
+      "caseId": "finance-title-textContent-5",
+      "prototypeCaseId": "tob-finance-report",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "finance-title",
+        "property": "textContent",
+        "value": "财务报表 ·"
+      },
+      "actual": {
+        "pid": "finance-title",
+        "property": "textContent",
+        "value": "财务报表 ·",
+        "selector": "[data-pid=\"finance-title\"]"
+      },
+      "origin": {
+        "oldValue": "财务报表",
+        "newValue": "财务报表 ·",
+        "computedAfter": "财务报表 ·",
+        "ops": 5,
+        "elapsedMs": 489
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 101
+      }
+    },
+    {
+      "caseId": "inventory-title-fontWeight-1",
+      "prototypeCaseId": "tob-inventory-stock",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "inventory-title",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "inventory-title",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"inventory-title\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 2,
+        "elapsedMs": 222
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 222
+      }
+    },
+    {
+      "caseId": "inventory-title-position-2",
+      "prototypeCaseId": "tob-inventory-stock",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "inventory-title",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "inventory-title",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"inventory-title\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 316
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 94
+      }
+    },
+    {
+      "caseId": "inventory-title-top-3",
+      "prototypeCaseId": "tob-inventory-stock",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "inventory-title",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "inventory-title",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"inventory-title\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 316
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "inventory-toolbar-borderColor-4",
+      "prototypeCaseId": "tob-inventory-stock",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "inventory-toolbar",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "inventory-toolbar",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"inventory-toolbar\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 393
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 77
+      }
+    },
+    {
+      "caseId": "inventory-title-textContent-5",
+      "prototypeCaseId": "tob-inventory-stock",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "inventory-title",
+        "property": "textContent",
+        "value": "库存管理 ·"
+      },
+      "actual": {
+        "pid": "inventory-title",
+        "property": "textContent",
+        "value": "库存管理 ·",
+        "selector": "[data-pid=\"inventory-title\"]"
+      },
+      "origin": {
+        "oldValue": "库存管理",
+        "newValue": "库存管理 ·",
+        "computedAfter": "库存管理 ·",
+        "ops": 5,
+        "elapsedMs": 508
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 115
+      }
+    },
+    {
+      "caseId": "cart-step-fontWeight-1",
+      "prototypeCaseId": "toc-checkout-cart",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "cart-step",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "cart-step",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"cart-step\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 2,
+        "elapsedMs": 221
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 221
+      }
+    },
+    {
+      "caseId": "cart-logo-position-2",
+      "prototypeCaseId": "toc-checkout-cart",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "cart-logo",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "cart-logo",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"cart-logo\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 315
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 94
+      }
+    },
+    {
+      "caseId": "cart-logo-top-3",
+      "prototypeCaseId": "toc-checkout-cart",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "cart-logo",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "cart-logo",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"cart-logo\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 315
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "cart-items-borderColor-4",
+      "prototypeCaseId": "toc-checkout-cart",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "cart-items",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "cart-items",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"cart-items\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 397
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 82
+      }
+    },
+    {
+      "caseId": "cart-logo-textContent-5",
+      "prototypeCaseId": "toc-checkout-cart",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "cart-logo",
+        "property": "textContent",
+        "value": "AURORA STORE ·"
+      },
+      "actual": {
+        "pid": "cart-logo",
+        "property": "textContent",
+        "value": "AURORA STORE ·",
+        "selector": "[data-pid=\"cart-logo\"]"
+      },
+      "origin": {
+        "oldValue": "AURORA STORE",
+        "newValue": "AURORA STORE ·",
+        "computedAfter": "AURORA STORE ·",
+        "ops": 5,
+        "elapsedMs": 525
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 128
+      }
+    },
+    {
+      "caseId": "course-nav-fontWeight-1",
+      "prototypeCaseId": "toc-course-detail",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "course-nav",
+        "property": "fontWeight",
+        "value": "500"
+      },
+      "actual": {
+        "pid": "course-nav",
+        "property": "fontWeight",
+        "value": "500",
+        "selector": "[data-pid=\"course-nav\"]"
+      },
+      "origin": {
+        "oldValue": "400",
+        "newValue": "500",
+        "computedAfter": "500",
+        "ops": 2,
+        "elapsedMs": 206
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 206
+      }
+    },
+    {
+      "caseId": "course-logo-position-2",
+      "prototypeCaseId": "toc-course-detail",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "course-logo",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "course-logo",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"course-logo\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 294
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 88
+      }
+    },
+    {
+      "caseId": "course-logo-top-3",
+      "prototypeCaseId": "toc-course-detail",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "course-logo",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "course-logo",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"course-logo\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 294
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "course-outline-borderColor-4",
+      "prototypeCaseId": "toc-course-detail",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "course-outline",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "course-outline",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"course-outline\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 372
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 78
+      }
+    },
+    {
+      "caseId": "course-logo-textContent-5",
+      "prototypeCaseId": "toc-course-detail",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "course-logo",
+        "property": "textContent",
+        "value": "FIELD SCHOOL ·"
+      },
+      "actual": {
+        "pid": "course-logo",
+        "property": "textContent",
+        "value": "FIELD SCHOOL ·",
+        "selector": "[data-pid=\"course-logo\"]"
+      },
+      "origin": {
+        "oldValue": "FIELD SCHOOL",
+        "newValue": "FIELD SCHOOL ·",
+        "computedAfter": "FIELD SCHOOL ·",
+        "ops": 5,
+        "elapsedMs": 505
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 133
+      }
+    },
+    {
+      "caseId": "settings-avatar-fontWeight-1",
+      "prototypeCaseId": "toc-account-settings",
+      "capabilityId": "font",
+      "via": "font tool weight nudge",
+      "target": {
+        "pid": "settings-avatar",
+        "property": "fontWeight",
+        "value": "800"
+      },
+      "actual": {
+        "pid": "settings-avatar",
+        "property": "fontWeight",
+        "value": "800",
+        "selector": "[data-pid=\"settings-avatar\"]"
+      },
+      "origin": {
+        "oldValue": "700",
+        "newValue": "800",
+        "computedAfter": "800",
+        "ops": 2,
+        "elapsedMs": 242
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 8,
+        "skillOps": 2,
+        "baselineMs": 60000,
+        "skillMs": 242
+      }
+    },
+    {
+      "caseId": "settings-logo-position-2",
+      "prototypeCaseId": "toc-account-settings",
+      "capabilityId": "position",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "settings-logo",
+        "property": "position",
+        "value": "relative"
+      },
+      "actual": {
+        "pid": "settings-logo",
+        "property": "position",
+        "value": "relative",
+        "selector": "[data-pid=\"settings-logo\"]"
+      },
+      "origin": {
+        "oldValue": "static",
+        "newValue": "relative",
+        "computedAfter": "relative",
+        "ops": 3,
+        "elapsedMs": 345
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 6,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 103
+      }
+    },
+    {
+      "caseId": "settings-logo-top-3",
+      "prototypeCaseId": "toc-account-settings",
+      "capabilityId": "move",
+      "via": "position tool keyboard nudge",
+      "target": {
+        "pid": "settings-logo",
+        "property": "top",
+        "value": "1px"
+      },
+      "actual": {
+        "pid": "settings-logo",
+        "property": "top",
+        "value": "1px",
+        "selector": "[data-pid=\"settings-logo\"]"
+      },
+      "origin": {
+        "oldValue": "auto",
+        "newValue": "1px",
+        "computedAfter": "1px",
+        "ops": 3,
+        "elapsedMs": 345
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 7,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 1
+      }
+    },
+    {
+      "caseId": "settings-nav-borderColor-4",
+      "prototypeCaseId": "toc-account-settings",
+      "capabilityId": "hueshift",
+      "via": "hueshift tool + setColor(border)",
+      "target": {
+        "pid": "settings-nav",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)"
+      },
+      "actual": {
+        "pid": "settings-nav",
+        "property": "borderColor",
+        "value": "rgb(11, 95, 165)",
+        "selector": "[data-pid=\"settings-nav\"]"
+      },
+      "origin": {
+        "oldValue": "rgb(223, 229, 231)",
+        "newValue": "rgb(11, 95, 165)",
+        "computedAfter": "rgb(11, 95, 165)",
+        "ops": 4,
+        "elapsedMs": 434
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 10,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 89
+      }
+    },
+    {
+      "caseId": "settings-logo-textContent-5",
+      "prototypeCaseId": "toc-account-settings",
+      "capabilityId": "text",
+      "via": "text tool inline edit",
+      "target": {
+        "pid": "settings-logo",
+        "property": "textContent",
+        "value": "FIELDNOTES ·"
+      },
+      "actual": {
+        "pid": "settings-logo",
+        "property": "textContent",
+        "value": "FIELDNOTES ·",
+        "selector": "[data-pid=\"settings-logo\"]"
+      },
+      "origin": {
+        "oldValue": "FIELDNOTES",
+        "newValue": "FIELDNOTES ·",
+        "computedAfter": "FIELDNOTES ·",
+        "ops": 5,
+        "elapsedMs": 557
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 56,
+        "present": 56,
+        "uiRoundTrip": true,
+        "roundTripOk": 56
+      },
+      "interaction": {
+        "baselineOps": 5,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 123
+      }
+    },
+    {
+      "caseId": "ring-progress-17",
+      "prototypeCaseId": "ring-progress-prototype",
+      "capabilityId": "shape-ring",
+      "via": "shape ring intent + label sync",
+      "target": {
+        "pid": "ring-core",
+        "property": "--ring-progress",
+        "value": "60%"
+      },
+      "actual": {
+        "pid": "ring-core",
+        "property": "--ring-progress",
+        "value": "60%",
+        "selector": "[data-pid=\"ring-core\"]"
+      },
+      "origin": {
+        "oldValue": "76%",
+        "newValue": "60%",
+        "computedAfter": "60%",
+        "ops": 1,
+        "elapsedMs": 123
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 74,
+        "present": 74,
+        "roundTripOk": 74
+      },
+      "interaction": {
+        "baselineOps": 4,
+        "skillOps": 1,
+        "baselineMs": 0.004,
+        "skillMs": 0.123
+      }
+    },
+    {
+      "caseId": "circle-diameter-19",
+      "prototypeCaseId": "ring-progress-prototype",
+      "capabilityId": "shape-circle",
+      "via": "shape circle intent",
+      "target": {
+        "pid": "avatar",
+        "property": "width",
+        "value": "80px"
+      },
+      "actual": {
+        "pid": "avatar",
+        "property": "width",
+        "value": "80px",
+        "selector": "[data-pid=\"avatar\"]"
+      },
+      "origin": {
+        "oldValue": "72px",
+        "newValue": "80px",
+        "computedAfter": "80px",
+        "ops": 1,
+        "elapsedMs": 132
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 74,
+        "present": 74,
+        "roundTripOk": 74
+      },
+      "interaction": {
+        "baselineOps": 4,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 132
+      }
+    },
+    {
+      "caseId": "brief-anchor-20",
+      "prototypeCaseId": "ring-progress-prototype",
+      "capabilityId": "brief",
+      "via": "briefForAI source anchor",
+      "target": {
+        "pid": "ring-core",
+        "property": "sourceHint",
+        "value": "src/prototype/ring.tsx:42"
+      },
+      "actual": {
+        "pid": "ring-core",
+        "property": "sourceHint",
+        "value": "src/prototype/ring.tsx:42",
+        "selector": "[data-pid=\"ring-core\"]"
+      },
+      "origin": {
+        "oldValue": null,
+        "newValue": "src/prototype/ring.tsx:42",
+        "computedAfter": "src/prototype/ring.tsx:42",
+        "ops": 1,
+        "elapsedMs": 120
+      },
+      "writeBack": {
+        "applied": true,
+        "computedMatches": true,
+        "intendedDiffs": 1,
+        "unintendedDiffs": 0
+      },
+      "i18n": {
+        "required": 74,
+        "present": 74,
+        "roundTripOk": 74
+      },
+      "interaction": {
+        "baselineOps": 3,
+        "skillOps": 1,
+        "baselineMs": 60000,
+        "skillMs": 120
+      }
+    }
+  ]
+}
