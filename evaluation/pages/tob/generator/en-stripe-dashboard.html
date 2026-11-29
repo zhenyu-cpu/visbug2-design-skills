@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments overview · Dashboard</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#16333a;background:#f4f7f5;font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:#5c757b}
+.tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:8px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}
+.sidebar{border-right:1px solid #d9e3df;padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;padding:4px 8px}
+.brandmark{width:26px;height:26px;border-radius:7px;background:#0b6e75;color:#ffffff;display:grid;place-items:center;font-size:12px}
+.spacechip{border:1px solid #d9e3df;border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.navgroup{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5c757b;padding:10px 8px 4px}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:7px;padding:9px 10px;text-align:left;font-size:13px}
+.navitem:hover{background:#f4f7f5}
+.navitem[data-current]{background:#e3f2ef;color:#0b6e75;font-weight:700;border-left:3px solid #0b6e75;padding-left:7px}
+.navitem .navbadge{margin-left:auto;background:#d9e3df;border-radius:999px;padding:0 6px;font-size:10px}
+.sidefoot{margin-top:auto;border-top:1px solid #d9e3df;padding:10px 8px;font-size:11px;color:#5c757b}
+.workspace{min-width:0}
+.topbar{height:58px;border-bottom:1px solid #d9e3df;display:flex;align-items:center;gap:12px;padding:0 20px}
+.topsearch{position:relative;width:260px}
+.topsearch input{width:100%;height:32px;border:1px solid #d9e3df;border-radius:8px;background:#ffffff;padding:0 12px 0 32px;outline:none;font-size:12px}
+.topsearch .icon{position:absolute;left:9px;top:8px;color:#5c757b}
+.select{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 10px;font-size:12px}
+.primarybtn{border:0;background:#0b6e75;color:#ffffff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700}
+.ghostbtn{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#0b6e75);color:#ffffff;display:grid;place-items:center;font-size:10px;font-weight:700}
+.content{padding:20px;display:flex;flex-direction:column;gap:16px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pagehead h1{font-size:30px;letter-spacing:-.6px;margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dual{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+.card{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:16px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cardhead h2{font-size:15px;margin:0}
+.cardhead h3{font-size:13px;margin:0}
+.kpi .klabel{font-size:11px;color:#5c757b}
+.kpi .kvalue{font-size:26px;font-weight:750;letter-spacing:-.5px;color:#0b6e75;margin:4px 0}
+.kpi .kdelta{font-size:11px;color:#0b6e75}
+.kpi .kdelta.down{color:#e07a4f}
+.spark{height:32px;width:100%;margin-top:8px}
+.bars{height:140px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #d9e3df;padding-bottom:4px}
+.bars i{flex:1;background:#d9e3df;border-radius:4px 4px 0 0;display:block;min-height:8px}
+.bars i:nth-child(3n){background:#0b6e75}
+.barlabels{display:flex;gap:8px;margin-top:6px}
+.barlabels span{flex:1;text-align:center;font-size:10px;color:#5c757b}
+.legend{display:flex;gap:12px;font-size:11px;color:#5c757b;margin-top:10px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;background:#0b6e75;margin-right:4px}
+.legend em{display:inline-block;width:9px;height:9px;border-radius:2px;background:#d9e3df;margin-right:4px;font-style:normal}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #d9e3df;margin-bottom:12px;overflow:auto}
+.tab{border:0;background:none;padding:8px 12px;font-size:12px;color:#5c757b;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[data-current]{color:#0b6e75;border-bottom-color:#0b6e75;font-weight:700}
+.filterrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid #d9e3df;background:#ffffff;border-radius:999px;padding:4px 10px;font-size:11px}
+.chip[data-current]{background:#e3f2ef;border-color:#0b6e75;color:#0b6e75;font-weight:700}
+.tblwrap{overflow:auto;border:1px solid #d9e3df;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e3f2ef;white-space:nowrap}
+th{background:#f4f7f5;color:#5c757b;font-weight:600;font-size:11px}
+th button{border:0;background:none;padding:0;font-weight:600;color:#5c757b;font-size:11px}
+th button:after{content:' ↕';font-size:10px}
+th button[data-sortdir="asc"]:after{content:' ↑'}
+th button[data-sortdir="desc"]:after{content:' ↓'}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4f7f5}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;background:#e3f2ef;color:#0b6e75}
+.pill.ok{background:#e3f2ef;color:#0b6e75}
+.pill.warn{background:#f4f7f5;color:#e07a4f}
+.pill.bad{background:#f4f7f5;color:#e07a4f}
+.money{font-variant-numeric:tabular-nums;font-weight:600}
+.pager{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.pager button{border:1px solid #d9e3df;background:#ffffff;border-radius:6px;padding:5px 10px;font-size:11px}
+.pager button[data-current]{background:#0b6e75;color:#ffffff;border-color:#0b6e75}
+.linechart{width:100%;height:150px;border-bottom:1px solid #d9e3df}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#5c757b}
+.field input,.field select,.field textarea{border:1px solid #d9e3df;border-radius:7px;padding:8px;background:#ffffff;font-size:12px;width:100%}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px}
+.toggle i{width:30px;height:16px;border-radius:999px;background:#d9e3df;position:relative;display:inline-block}
+.toggle i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff}
+.toggle[data-on] i{background:#0b6e75}
+.toggle[data-on] i:after{left:16px}
+.progress{height:7px;border-radius:999px;background:#e3f2ef;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:#0b6e75}
+.modal{display:none;position:fixed;inset:0;background:#16333a;z-index:120;place-items:center;padding:20px}
+.modal.is-open{display:grid}
+.modalbox{width:min(480px,100%);border:1px solid #d9e3df;background:#ffffff;border-radius:10px;padding:20px}
+.modalbox h2{margin:0 0 4px;font-size:18px}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #d9e3df;border-radius:999px;box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:#f4f7f5;border-radius:999px;padding:5px 12px;font-size:12px}
+.variant-switcher span{font-size:12px;min-width:150px;text-align:center;font-weight:700}
+html[data-variant="A"] .app{grid-template-columns:224px minmax(0,1fr)}
+html[data-variant="A"] .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-variant="B"] .app{grid-template-columns:74px minmax(0,1fr)}
+html[data-variant="B"] .nav-label,html[data-variant="B"] .navbadge{display:none}
+html[data-variant="B"] .navitem{justify-content:center;padding:10px 0}
+html[data-variant="B"] .navitem[data-current]{border-left:0;padding:10px 0}
+html[data-variant="B"] .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="B"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .app{grid-template-columns:1fr}
+html[data-variant="C"] .sidebar{border-right:0;border-bottom:1px solid #d9e3df;flex-direction:row;align-items:center;flex-wrap:wrap}
+html[data-variant="C"] .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+html[data-variant="C"] .navitem{width:auto;padding:7px 10px}
+html[data-variant="C"] .navgroup,.html[data-variant="C"] .sidefoot{display:none}
+html[data-variant="C"] .grid4,html[data-variant="C"] .grid2,html[data-variant="C"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .topbar{flex-wrap:wrap;height:auto;padding:10px 16px}
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="app" data-pid="st-shell">
+  <aside class="sidebar" data-pid="st-sidebar-nav">
+    <div class="brand" data-pid="st-brand"><span class="brandmark" data-pid="st-brandmark">ST</span><span class="nav-label" data-pid="st-brand-label">Payments Cloud</span></div>
+    <div class="spacechip" data-pid="st-workspace-chip"><span data-pid="st-workspace-name">Acme Studio</span><span class="muted" data-pid="st-workspace-switch">⌄</span></div>
+    <div class="navgroup" data-pid="st-navgroup-main">Workspace</div>
+    <nav aria-label="Main" data-pid="st-nav-main">
+      <button type="button" class="navitem" data-current="true" data-pid="st-nav-overview"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="nav-label" data-pid="st-label-overview">Overview</span></button>
+      <button type="button" class="navitem" data-pid="st-nav-payments"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="nav-label" data-pid="st-label-payments">Payments</span><span class="navbadge" data-pid="st-badge-payments">24</span></button>
+      <button type="button" class="navitem" data-pid="st-nav-customers"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg><span class="nav-label" data-pid="st-label-customers">Customers</span></button>
+      <button type="button" class="navitem" data-pid="st-nav-subscriptions"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l3-4h10l3 4M8 12h8"/></svg><span class="nav-label" data-pid="st-label-subscriptions">Subscriptions</span></button>
+      <button type="button" class="navitem" data-pid="st-nav-disputes"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 3 7v6c0 5 4 7 9 8 5-1 9-3 9-8V7z"/></svg><span class="nav-label" data-pid="st-label-disputes">Disputes</span><span class="navbadge" data-pid="st-badge-disputes">3</span></button>
+      <button type="button" class="navitem" data-pid="st-nav-charts"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-5 4 3 5-8"/></svg><span class="nav-label" data-pid="st-label-charts">Reports</span></button>
+    </nav>
+    <div class="navgroup" data-pid="st-navgroup-tools">Tools</div>
+    <nav aria-label="Tools" data-pid="st-nav-tools">
+      <button type="button" class="navitem" data-pid="st-nav-balances"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/></svg><span class="nav-label" data-pid="st-label-balances">Balances</span></button>
+      <button type="button" class="navitem" data-pid="st-nav-settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="nav-label" data-pid="st-label-settings">Settings</span></button>
+    </nav>
+    <div class="sidefoot" data-pid="st-sidebar-footer">Test mode · API version 2026-01<br>Documentation · Support</div>
+  </aside>
+  <div class="workspace" data-pid="st-workspace">
+    <header class="topbar" data-pid="st-header">
+      <div class="row tiny muted" data-pid="st-breadcrumb">Dashboard <span>/</span> Overview</div>
+      <div class="topsearch" data-pid="st-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search payments, customers" aria-label="Search"></div>
+      <select class="select" aria-label="Date range" data-pid="st-date-select"><option>Last 30 days</option><option>Last 7 days</option><option>This year</option></select>
+      <button type="button" class="ghostbtn" data-modal-open="#st-modal" data-pid="st-export-btn">Export</button>
+      <button type="button" class="primarybtn" data-modal-open="#st-modal" data-pid="st-create-btn">Create payment</button>
+      <div class="avatar" data-pid="st-user-avatar">AM</div>
+    </header>
+    <main class="content" data-pid="st-content">
+      <div class="pagehead" data-pid="st-page-head">
+        <div><h1 data-pid="st-page-title">Payments overview</h1><div class="muted tiny" data-pid="st-page-sub">Live data · updated a few seconds ago</div></div>
+        <div class="row" data-pid="st-head-actions"><button type="button" class="ghostbtn" data-pid="st-period-btn">This month</button><button type="button" class="ghostbtn" data-pid="st-compare-btn">Compare</button></div>
+      </div>
+
+      <section class="grid4" data-pid="st-revenue-overview">
+        <article class="card kpi" data-pid="st-kpi-1"><div class="klabel" data-pid="st-kpi1-label">Total volume</div><div class="kvalue" data-pid="st-kpi1-value">$248,930</div><div class="kdelta" data-pid="st-kpi1-delta">↑ 12.4% vs last month</div><svg class="spark" viewBox="0 0 120 32" data-pid="st-kpi1-spark"><polyline points="0,26 20,20 40,22 60,12 80,16 100,5 120,8" fill="none" stroke="#0b6e75" stroke-width="2"/></svg></article>
+        <article class="card kpi" data-pid="st-kpi-2"><div class="klabel" data-pid="st-kpi2-label">Successful payments</div><div class="kvalue" data-pid="st-kpi2-value">1,842</div><div class="kdelta" data-pid="st-kpi2-delta">↑ 8.1% vs last month</div><svg class="spark" viewBox="0 0 120 32" data-pid="st-kpi2-spark"><polyline points="0,24 18,18 36,20 54,10 72,14 90,9 108,12 120,4" fill="none" stroke="#0b6e75" stroke-width="2"/></svg></article>
+        <article class="card kpi" data-pid="st-kpi-3"><div class="klabel" data-pid="st-kpi3-label">Average payment</div><div class="kvalue" data-pid="st-kpi3-value">$135.14</div><div class="kdelta down" data-pid="st-kpi3-delta">↓ 1.8% vs last month</div><svg class="spark" viewBox="0 0 120 32" data-pid="st-kpi3-spark"><polyline points="0,8 20,10 40,7 60,14 80,13 100,20 120,22" fill="none" stroke="#e07a4f" stroke-width="2"/></svg></article>
+        <article class="card kpi" data-pid="st-kpi-4"><div class="klabel" data-pid="st-kpi4-label">Refunds</div><div class="kvalue" data-pid="st-kpi4-value">$4,218</div><div class="kdelta" data-pid="st-kpi4-delta">↑ 2.0% vs last month</div><svg class="spark" viewBox="0 0 120 32" data-pid="st-kpi4-spark"><polyline points="0,28 20,25 40,26 60,18 80,20 100,14 120,16" fill="none" stroke="#0b6e75" stroke-width="2"/></svg></article>
+      </section>
+
+      <section class="grid2" data-pid="st-charts-section">
+        <article class="card" data-pid="st-barchart-card">
+          <div class="cardhead" data-pid="st-barchart-head"><h3 data-pid="st-barchart-title">Volume by day</h3><span class="tiny muted" data-pid="st-barchart-sub">Daily settled amount</span></div>
+          <div class="bars" data-pid="st-barchart-bars"><i style="height:42%" data-pid="st-bar-1"></i><i style="height:58%" data-pid="st-bar-2"></i><i style="height:74%" data-pid="st-bar-3"></i><i style="height:51%" data-pid="st-bar-4"></i><i style="height:88%" data-pid="st-bar-5"></i><i style="height:63%" data-pid="st-bar-6"></i><i style="height:95%" data-pid="st-bar-7"></i><i style="height:70%" data-pid="st-bar-8"></i><i style="height:82%" data-pid="st-bar-9"></i><i style="height:55%" data-pid="st-bar-10"></i><i style="height:91%" data-pid="st-bar-11"></i><i style="height:66%" data-pid="st-bar-12"></i></div>
+          <div class="barlabels" data-pid="st-bar-labels"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span><span>15</span><span>17</span><span>19</span><span>21</span><span>23</span></div>
+          <div class="legend" data-pid="st-barchart-legend"><span><b></b>Gross volume</span><span><em></em>Previous period</span></div>
+        </article>
+        <article class="card" data-pid="st-linechart-card">
+          <div class="cardhead" data-pid="st-linechart-head"><h3 data-pid="st-linechart-title">Success rate</h3><span class="tiny muted" data-pid="st-linechart-sub">Rolling 7-day average</span></div>
+          <svg class="linechart" viewBox="0 0 320 150" preserveAspectRatio="none" data-pid="st-linechart-svg">
+            <g stroke="#e3f2ef" stroke-width="1" data-pid="st-gridlines"><path d="M0 30h320M0 70h320M0 110h320"/></g>
+            <polyline points="0,110 40,96 80,102 120,70 160,78 200,52 240,58 280,32 320,40" fill="none" stroke="#0b6e75" stroke-width="3" data-pid="st-line"/>
+            <polyline points="0,124 40,118 80,120 120,108 160,112 200,98 240,102 280,88 320,92" fill="none" stroke="#d9e3df" stroke-width="2" data-pid="st-line-prev"/>
+          </svg>
+          <div class="legend" data-pid="st-linechart-legend"><span><b></b>Current</span><span><em></em>Previous</span></div>
+        </article>
+      </section>
+
+      <section class="card" data-pid="st-payment-list">
+        <div class="cardhead" data-pid="st-payment-head"><h2 data-pid="st-payment-title">Payments</h2><button type="button" class="ghostbtn" data-pid="st-payment-more">View all</button></div>
+        <div class="tabs" role="tablist" data-pid="st-payment-tabs">
+          <button type="button" class="tab" data-current="true" data-tab-target="#st-panel-all" data-pid="st-tab-all">All payments</button>
+          <button type="button" class="tab" data-tab-target="#st-panel-success" data-pid="st-tab-success">Succeeded</button>
+          <button type="button" class="tab" data-tab-target="#st-panel-pending" data-pid="st-tab-pending">Pending</button>
+          <button type="button" class="tab" data-tab-target="#st-panel-failed" data-pid="st-tab-failed">Failed</button>
+        </div>
+        <div class="filterrow" data-pid="st-payment-filters">
+          <button type="button" class="chip" data-current="true" data-filter-set="#st-payment-table" data-filter-value="" data-pid="st-filter-all">All statuses</button>
+          <button type="button" class="chip" data-filter-set="#st-payment-table" data-filter-value="succeeded" data-pid="st-filter-succeeded">Succeeded</button>
+          <button type="button" class="chip" data-filter-set="#st-payment-table" data-filter-value="pending" data-pid="st-filter-pending">Pending</button>
+          <button type="button" class="chip" data-filter-set="#st-payment-table" data-filter-value="failed" data-pid="st-filter-failed">Failed</button>
+          <input class="select" type="search" placeholder="Filter by customer" aria-label="Filter by customer" data-pid="st-payment-filter-input">
+        </div>
+        <div class="tblwrap" data-pid="st-payment-table">
+          <table data-pid="st-payment-grid">
+            <thead data-pid="st-payment-thead"><tr data-pid="st-payment-hrow">
+              <th data-pid="st-payment-th-amount"><button type="button" data-sort-key="amount" data-pid="st-sort-amount">Amount</button></th>
+              <th data-pid="st-payment-th-customer"><button type="button" data-sort-key="customer" data-pid="st-sort-customer">Customer</button></th>
+              <th data-pid="st-payment-th-date"><button type="button" data-sort-key="date" data-pid="st-sort-date">Date</button></th>
+              <th data-pid="st-payment-th-status">Status</th>
+              <th data-pid="st-payment-th-id">Payment ID</th>
+            </tr></thead>
+            <tbody data-pid="st-payment-tbody">
+              <tr data-row-status="succeeded" data-pid="st-payrow-1"><td class="money" data-pid="st-pay1-amount">$1,240.00</td><td data-pid="st-pay1-customer">Northwind Co.</td><td data-pid="st-pay1-date">Nov 26, 2026</td><td><span class="pill ok" data-pid="st-pay1-status">Succeeded</span></td><td data-pid="st-pay1-id">pi_8Nk21a</td></tr>
+              <tr data-row-status="pending" data-pid="st-payrow-2"><td class="money" data-pid="st-pay2-amount">$389.00</td><td data-pid="st-pay2-customer">Fieldwork Lab</td><td data-pid="st-pay2-date">Nov 26, 2026</td><td><span class="pill warn" data-pid="st-pay2-status">Pending</span></td><td data-pid="st-pay2-id">pi_7Lm40b</td></tr>
+              <tr data-row-status="succeeded" data-pid="st-payrow-3"><td class="money" data-pid="st-pay3-amount">$2,890.50</td><td data-pid="st-pay3-customer">Studio Orchard</td><td data-pid="st-pay3-date">Nov 25, 2026</td><td><span class="pill ok" data-pid="st-pay3-status">Succeeded</span></td><td data-pid="st-pay3-id">pi_4Bd18c</td></tr>
+              <tr data-row-status="failed" data-pid="st-payrow-4"><td class="money" data-pid="st-pay4-amount">$75.00</td><td data-pid="st-pay4-customer">Riverbend Shop</td><td data-pid="st-pay4-date">Nov 25, 2026</td><td><span class="pill bad" data-pid="st-pay4-status">Failed</span></td><td data-pid="st-pay4-id">pi_9We73d</td></tr>
+              <tr data-row-status="succeeded" data-pid="st-payrow-5"><td class="money" data-pid="st-pay5-amount">$612.20</td><td data-pid="st-pay5-customer">Atlas Works</td><td data-pid="st-pay5-date">Nov 24, 2026</td><td><span class="pill ok" data-pid="st-pay5-status">Succeeded</span></td><td data-pid="st-pay5-id">pi_2Qa55e</td></tr>
+              <tr data-row-status="pending" data-pid="st-payrow-6"><td class="money" data-pid="st-pay6-amount">$148.75</td><td data-pid="st-pay6-customer">Copper Lane</td><td data-pid="st-pay6-date">Nov 24, 2026</td><td><span class="pill warn" data-pid="st-pay6-status">Pending</span></td><td data-pid="st-pay6-id">pi_6Ht02f</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager" data-pid="st-payment-pager"><button type="button" data-pid="st-page-prev">Previous</button><button type="button" data-current="true" data-pid="st-page-1">1</button><button type="button" data-pid="st-page-2">2</button><button type="button" data-pid="st-page-next">Next</button></div>
+      </section>
+
+      <div class="dual">
+        <section class="card" data-pid="st-customer-table">
+          <div class="cardhead" data-pid="st-customer-head"><h2 data-pid="st-customer-title">Customers</h2><button type="button" class="ghostbtn" data-pid="st-customer-add">Add customer</button></div>
+          <div class="tblwrap" data-pid="st-customer-wrap"><table data-pid="st-customer-grid"><thead data-pid="st-customer-thead"><tr data-pid="st-customer-hrow"><th data-pid="st-customer-th-name"><button type="button" data-sort-key="name" data-pid="st-sort-name">Name</button></th><th data-pid="st-customer-th-email">Email</th><th data-pid="st-customer-th-spend"><button type="button" data-sort-key="spend" data-pid="st-sort-spend">Total spent</button></th><th data-pid="st-customer-th-since">Created</th></tr></thead><tbody data-pid="st-customer-tbody">
+            <tr data-pid="st-custrow-1"><td data-pid="st-cust1-name">Northwind Co.</td><td data-pid="st-cust1-email">billing@northwind.example</td><td class="money" data-pid="st-cust1-spend">$42,810</td><td data-pid="st-cust1-date">Mar 2023</td></tr>
+            <tr data-pid="st-custrow-2"><td data-pid="st-cust2-name">Fieldwork Lab</td><td data-pid="st-cust2-email">hello@fieldwork.example</td><td class="money" data-pid="st-cust2-spend">$18,420</td><td data-pid="st-cust2-date">Jul 2024</td></tr>
+            <tr data-pid="st-custrow-3"><td data-pid="st-cust3-name">Studio Orchard</td><td data-pid="st-cust3-email">team@orchard.example</td><td class="money" data-pid="st-cust3-spend">$31,905</td><td data-pid="st-cust3-date">Jan 2025</td></tr>
+            <tr data-pid="st-custrow-4"><td data-pid="st-cust4-name">Atlas Works</td><td data-pid="st-cust4-email">accounts@atlas.example</td><td class="money" data-pid="st-cust4-spend">$9,240</td><td data-pid="st-cust4-date">Sep 2025</td></tr>
+            <tr data-pid="st-custrow-5"><td data-pid="st-cust5-name">Copper Lane</td><td data-pid="st-cust5-email">shop@copperlane.example</td><td class="money" data-pid="st-cust5-spend">$6,115</td><td data-pid="st-cust5-date">Feb 2026</td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="card" data-pid="st-subscriptions">
+          <div class="cardhead" data-pid="st-subs-head"><h2 data-pid="st-subs-title">Subscriptions</h2><button type="button" class="ghostbtn" data-pid="st-subs-new">New plan</button></div>
+          <div class="tblwrap" data-pid="st-subs-wrap"><table data-pid="st-subs-grid"><thead data-pid="st-subs-thead"><tr data-pid="st-subs-hrow"><th data-pid="st-subs-th-customer">Customer</th><th data-pid="st-subs-th-plan">Plan</th><th data-pid="st-subs-th-amount">Amount</th><th data-pid="st-subs-th-status">Status</th></tr></thead><tbody data-pid="st-subs-tbody">
+            <tr data-pid="st-subrow-1"><td data-pid="st-sub1-customer">Northwind Co.</td><td data-pid="st-sub1-plan">Business · monthly</td><td class="money" data-pid="st-sub1-amount">$199</td><td><span class="pill ok" data-pid="st-sub1-status">Active</span></td></tr>
+            <tr data-pid="st-subrow-2"><td data-pid="st-sub2-customer">Fieldwork Lab</td><td data-pid="st-sub2-plan">Team · annual</td><td class="money" data-pid="st-sub2-amount">$1,080</td><td><span class="pill ok" data-pid="st-sub2-status">Active</span></td></tr>
+            <tr data-pid="st-subrow-3"><td data-pid="st-sub3-customer">Copper Lane</td><td data-pid="st-sub3-plan">Starter · monthly</td><td class="money" data-pid="st-sub3-amount">$29</td><td><span class="pill warn" data-pid="st-sub3-status">Past due</span></td></tr>
+            <tr data-pid="st-subrow-4"><td data-pid="st-sub4-customer">Atlas Works</td><td data-pid="st-sub4-plan">Business · annual</td><td class="money" data-pid="st-sub4-amount">$1,990</td><td><span class="pill" data-pid="st-sub4-status">Trialing</span></td></tr>
+          </tbody></table></div>
+        </section>
+      </div>
+
+      <section class="card" data-pid="st-disputes">
+        <div class="cardhead" data-pid="st-disputes-head"><h2 data-pid="st-disputes-title">Disputes</h2><span class="pill warn" data-pid="st-disputes-count">3 open</span></div>
+        <div class="filterrow" data-pid="st-dispute-filters"><button type="button" class="chip" data-current="true" data-pid="st-dispute-filter-open">Needs response</button><button type="button" class="chip" data-pid="st-dispute-filter-closed">Closed</button><button type="button" class="chip" data-pid="st-dispute-filter-all">All disputes</button></div>
+        <div class="tblwrap" data-pid="st-dispute-wrap"><table data-pid="st-dispute-grid"><thead data-pid="st-dispute-thead"><tr data-pid="st-dispute-hrow"><th data-pid="st-dispute-th-id">Dispute</th><th data-pid="st-dispute-th-payment">Payment</th><th data-pid="st-dispute-th-amount"><button type="button" data-sort-key="amount" data-pid="st-dispute-sort-amount">Amount</button></th><th data-pid="st-dispute-th-reason">Reason</th><th data-pid="st-dispute-th-deadline">Respond by</th><th data-pid="st-dispute-th-action">Action</th></tr></thead><tbody data-pid="st-dispute-tbody">
+          <tr data-pid="st-disputerow-1"><td data-pid="st-dispute1-id">dp_4Kd91</td><td data-pid="st-dispute1-payment">pi_8Nk21a</td><td class="money" data-pid="st-dispute1-amount">$1,240.00</td><td data-pid="st-dispute1-reason">Product not received</td><td data-pid="st-dispute1-deadline">Nov 29, 2026</td><td><button type="button" class="ghostbtn" data-modal-open="#st-modal" data-pid="st-dispute1-action">Respond</button></td></tr>
+          <tr data-pid="st-disputerow-2"><td data-pid="st-dispute2-id">dp_7Bv02</td><td data-pid="st-dispute2-payment">pi_4Bd18c</td><td class="money" data-pid="st-dispute2-amount">$2,890.50</td><td data-pid="st-dispute2-reason">Duplicate charge</td><td data-pid="st-dispute2-deadline">Dec 1, 2026</td><td><button type="button" class="ghostbtn" data-modal-open="#st-modal" data-pid="st-dispute2-action">Respond</button></td></tr>
+          <tr data-pid="st-disputerow-3"><td data-pid="st-dispute3-id">dp_1Xz88</td><td data-pid="st-dispute3-payment">pi_2Qa55e</td><td class="money" data-pid="st-dispute3-amount">$612.20</td><td data-pid="st-dispute3-reason">Credit not issued</td><td data-pid="st-dispute3-deadline">Dec 3, 2026</td><td><button type="button" class="ghostbtn" data-modal-open="#st-modal" data-pid="st-dispute3-action">Respond</button></td></tr>
+        </tbody></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="st-modal" data-pid="st-modal" role="dialog" aria-modal="true" aria-label="Create payment">
+  <div class="modalbox" data-pid="st-modal-box">
+    <div class="spread" data-pid="st-modal-head"><h2 data-pid="st-modal-title">Create a payment</h2><button type="button" class="ghostbtn" data-modal-close data-pid="st-modal-close">Close</button></div>
+    <p class="muted tiny" data-pid="st-modal-desc">Send a payment link to a customer. Fields are placeholders in this prototype.</p>
+    <form data-pid="st-create-form">
+      <div class="formgrid" data-pid="st-form-grid">
+        <label class="field" data-pid="st-field-amount">Amount<input type="number" placeholder="0.00" data-pid="st-input-amount"></label>
+        <label class="field" data-pid="st-field-currency">Currency<select data-pid="st-select-currency"><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+        <label class="field" data-pid="st-field-customer">Customer email<input type="email" placeholder="name@example.com" data-pid="st-input-email"></label>
+        <label class="field" data-pid="st-field-method">Payment method<select data-pid="st-select-method"><option>Card</option><option>Bank transfer</option></select></label>
+      </div>
+      <label class="field" style="margin-top:10px" data-pid="st-field-desc">Description<textarea rows="2" placeholder="What is this payment for?" data-pid="st-input-description"></textarea></label>
+      <label class="toggle" style="margin-top:10px" data-on data-pid="st-toggle-receipt"><i></i>Send receipt email</label>
+      <div class="modalfoot" data-pid="st-modal-foot"><button type="button" class="ghostbtn" data-modal-close data-pid="st-modal-cancel">Cancel</button><button type="button" class="primarybtn" data-modal-close data-pid="st-modal-submit">Create payment</button></div>
+    </form>
+  </div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="st-vswitch">
+  <button type="button" data-step="-1" data-pid="st-vprev">上一个</button>
+  <span id="variant-label">A · Sidebar layout</span>
+  <button type="button" data-step="1" data-pid="st-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Sidebar layout',B:'B · Compact rail',C:'C · Stacked views'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector(open.getAttribute('data-modal-open'));if(m)m.classList.add('is-open');return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var box=close.closest('.modal');if(box)box.classList.remove('is-open');return;}
+    var nav=t.closest('.navitem');
+    if(nav){var all=document.querySelectorAll('.navitem');for(var j=0;j<all.length;j++)all[j].removeAttribute('data-current');nav.setAttribute('data-current','true');return;}
+    var tab=t.closest('.tab[data-tab-target]');
+    if(tab){var tabs=tab.parentNode.querySelectorAll('.tab');for(var k=0;k<tabs.length;k++)tabs[k].removeAttribute('data-current');tab.setAttribute('data-current','true');var panel=document.querySelector(tab.getAttribute('data-tab-target'));if(panel)panel.hidden=false;return;}
+    var chip=t.closest('.chip[data-filter-set]');
+    if(chip){var scope=chip.parentNode;var peers=scope.querySelectorAll('.chip');for(var n=0;n<peers.length;n++)peers[n].removeAttribute('data-current');chip.setAttribute('data-current','true');var table=document.querySelector(chip.getAttribute('data-filter-set'));if(table){table.setAttribute('data-filter',chip.getAttribute('data-filter-value')||'');var rows=table.querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++){var v=chip.getAttribute('data-filter-value');rows[r].hidden=!!v&&rows[r].getAttribute('data-row-status')!==v;}}return;}
+    var sort=t.closest('button[data-sort-key]');
+    if(sort){var dir=sort.getAttribute('data-sortdir')==='asc'?'desc':'asc';sort.setAttribute('data-sortdir',dir);return;}
+    var toggle=t.closest('.toggle');
+    if(toggle){if(toggle.hasAttribute('data-on'))toggle.removeAttribute('data-on');else toggle.setAttribute('data-on','');return;}
+    var pgr=t.closest('.pager button');
+    if(pgr){var pb=pgr.parentNode.querySelectorAll('button');for(var p=0;p<pb.length;p++)pb[p].removeAttribute('data-current');pgr.setAttribute('data-current','true');}
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-stripe-dashboard-1"></i><i data-pid="ds-token-en-stripe-dashboard-2"></i><i data-pid="ds-token-en-stripe-dashboard-3"></i><i data-pid="ds-token-en-stripe-dashboard-4"></i><i data-pid="ds-token-en-stripe-dashboard-5"></i><i data-pid="ds-token-en-stripe-dashboard-6"></i><i data-pid="ds-token-en-stripe-dashboard-7"></i><i data-pid="ds-token-en-stripe-dashboard-8"></i></div></body>
+</html>

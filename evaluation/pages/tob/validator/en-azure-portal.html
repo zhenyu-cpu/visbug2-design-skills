@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud portal · offline prototype</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; color: #16333a; background: #f4f7f5; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.icon { width: 15px; height: 15px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; }
+.muted { color: #5c757b; font-size: 12px; }
+.header { height: 54px; background: #ffffff; border-bottom: 1px solid #d9e3df; display: flex; align-items: center; gap: 14px; padding: 0 18px; position: sticky; top: 0; z-index: 10; }
+.brand { font-weight: 800; font-size: 18px; color: #0b6e75; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand-mark { width: 26px; height: 26px; border-radius: 4px; background: #0b6e75; color: #ffffff; display: grid; place-items: center; font-size: 12px; }
+.search { flex: 1; max-width: 380px; border: 1px solid #d9e3df; border-radius: 4px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.header-btn { border: 1px solid #d9e3df; border-radius: 4px; background: #ffffff; padding: 6px 10px; font-size: 12px; }
+.primary-btn { background: #0b6e75; color: #ffffff; border-radius: 4px; padding: 8px 13px; font-weight: 600; }
+.shell { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 14px; padding: 14px 18px 32px; max-width: 1500px; margin: 0 auto; align-items: start; }
+.left-nav { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 10px; }
+.side-link { width: 100%; display: flex; gap: 8px; align-items: center; text-align: left; padding: 9px 10px; border-radius: 6px; }
+.side-link[data-current] { background: #e3f2ef; color: #0b6e75; font-weight: 700; }
+.group-title { font-size: 11px; text-transform: uppercase; color: #5c757b; padding: 12px 10px 4px; }
+.main { min-width: 0; }
+.page-title { font-size: 30px; margin: 2px 0 12px; }
+.tiles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.tile { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 12px; }
+.tile-label { color: #5c757b; font-size: 12px; }
+.tile-value { font-size: 24px; font-weight: 700; color: #0b6e75; margin-top: 4px; }
+.panel { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; min-width: 0; }
+.panel h3 { margin: 0 0 10px; font-size: 15px; }
+.panel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 14px; margin-top: 14px; }
+.filter-input, .filter-select { border: 1px solid #d9e3df; border-radius: 4px; padding: 5px 8px; font-size: 12px; background: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 5px; text-align: left; border-bottom: 1px solid #e3f2ef; }
+th button { color: #0b6e75; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+th button[data-sort="asc"] .icon { transform: rotate(180deg); }
+.status { background: #e3f2ef; color: #0b6e75; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+.status.warn { background: #f4f7f5; color: #e07a4f; }
+.chart { width: 100%; height: auto; display: block; }
+.tabs { display: flex; gap: 14px; border-bottom: 1px solid #d9e3df; margin: 14px 0 10px; }
+.tab { padding: 9px 2px; border-bottom: 2px solid transparent; color: #5c757b; }
+.tab[data-current] { color: #0b6e75; border-color: #0b6e75; font-weight: 700; }
+.cost-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #e3f2ef; font-size: 13px; }
+.cost-bar { height: 8px; background: #0b6e75; border-radius: 999px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; margin-bottom: 10px; }
+.field input, .field select { border: 1px solid #d9e3df; border-radius: 4px; padding: 7px 9px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e3f2ef; font-size: 13px; }
+.toggle { width: 32px; height: 18px; border-radius: 999px; background: #d9e3df; position: relative; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; }
+.modal { display: none; position: fixed; inset: 0; z-index: 100; background: #16333a; place-items: center; }
+.modal.open { display: grid; }
+.modal-card { background: #ffffff; border-radius: 8px; padding: 20px; width: min(440px,92vw); }
+.modal-card h2 { margin: 0 0 12px; font-size: 18px; }
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 8px; background: #16333a; color: #ffffff; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: 999px; }
+html[data-variant="A"] .shell { grid-template-columns: 210px minmax(0,1fr); }
+html[data-variant="A"] .grid-2 { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+html[data-variant="B"] .shell { grid-template-columns: 1fr; }
+html[data-variant="B"] .left-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+html[data-variant="B"] .side-link { width: auto; }
+html[data-variant="B"] .group-title { display: none; }
+html[data-variant="B"] .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="B"] .grid-2 { grid-template-columns: 1fr; }
+html[data-variant="C"] .shell { grid-template-columns: 64px minmax(0,1fr) 260px; }
+html[data-variant="C"] .left-nav { grid-column: 1; grid-row: 1; }
+html[data-variant="C"] .main { grid-column: 2; grid-row: 1; }
+html[data-variant="C"] .settings { grid-column: 3; grid-row: 1; position: sticky; top: 70px; align-self: start; }
+html[data-variant="C"] .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .side-link { justify-content: center; font-size: 11px; }
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="header" data-pid="az-header">
+  <div class="brand" data-pid="az-brand"><span class="brand-mark">A</span><span>BluePortal</span></div>
+  <label class="search" data-pid="az-global-search" style="border-color: #0b6e75;"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Search resources, groups, and services"></label>
+  <div class="header-actions" data-pid="az-header-actions"><select class="header-btn" data-pid="az-subscription"><option>Demo Subscription</option><option>Stage Subscription</option></select><button class="header-btn" data-pid="az-notifications" style="font-weight: 500; position: relative; top: 1px;" type="button">◎ Notifications</button><button class="primary-btn" data-pid="az-create-resource" style="font-weight: 700;" data-action="modal-open" type="button">+ Create resource ·</button></div>
+</header>
+
+<div class="shell" data-pid="az-shell">
+  <aside class="left-nav" data-pid="az-left-nav">
+    <div class="group-title">Portal</div>
+    <button class="side-link" data-pid="az-nav-home" data-action="nav" data-current="true" type="button">Dashboard</button>
+    <button class="side-link" data-pid="az-nav-resources" data-action="nav" type="button">All resources</button>
+    <button class="side-link" data-pid="az-nav-monitor" data-action="nav" type="button">Monitor</button>
+    <button class="side-link" data-pid="az-nav-cost" data-action="nav" type="button">Cost management</button>
+    <div class="group-title">Manage</div>
+    <button class="side-link" data-pid="az-nav-network" data-action="nav" type="button">Networking</button>
+    <button class="side-link" data-pid="az-nav-storage" data-action="nav" type="button">Storage</button>
+    <button class="side-link" data-pid="az-nav-security" data-action="nav" type="button">Security</button>
+  </aside>
+
+  <main class="main" data-pid="az-main">
+    <h1 class="page-title" data-pid="az-page-title">Dashboard</h1>
+    <section class="tiles" data-pid="az-dashboard-tiles">
+      <div class="tile" data-pid="az-tile-resources"><div class="tile-label">Resources</div><div class="tile-value">48</div><div class="muted">Across 4 resource groups</div></div>
+      <div class="tile" data-pid="az-tile-uptime"><div class="tile-label">Uptime</div><div class="tile-value">99.95%</div><div class="muted">Last 30 days</div></div>
+      <div class="tile" data-pid="az-tile-alerts"><div class="tile-label">Active alerts</div><div class="tile-value">5</div><div class="muted">2 need attention</div></div>
+      <div class="tile" data-pid="az-tile-spend"><div class="tile-label">Month spend</div><div class="tile-value">$8,420</div><div class="muted">Within budget</div></div>
+    </section>
+
+    <nav class="tabs" data-pid="az-tabs"><button class="tab" data-pid="az-tab-overview" data-action="tab" data-current="true" type="button">Overview</button><button class="tab" data-pid="az-tab-usage" data-action="tab" type="button">Usage</button><button class="tab" data-pid="az-tab-health" data-action="tab" type="button">Health</button></nav>
+
+    <div class="grid-2" data-pid="az-content-grid">
+      <section class="panel" data-pid="az-resource-list">
+        <div class="panel-head"><h3>Resource list</h3><input class="filter-input" data-pid="az-filter-resource" type="search" placeholder="Filter resources"><select class="filter-select" data-pid="az-filter-group"><option>All groups</option><option>production-rg</option><option>staging-rg</option></select></div>
+        <table data-pid="az-resource-table"><thead><tr><th><button data-pid="az-sort-name" data-action="sort" type="button">Name <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6-6 6 6"/></svg></button></th><th><button data-pid="az-sort-type" data-action="sort" type="button">Type</button></th><th><button data-pid="az-sort-location" data-action="sort" type="button">Location</button></th><th>Status</th></tr></thead>
+        <tbody><tr data-pid="az-resource-1"><td>prod-web-01</td><td>Virtual machine</td><td>East US</td><td><span class="status">Running</span></td></tr><tr data-pid="az-resource-2"><td>prod-db-01</td><td>SQL database</td><td>East US</td><td><span class="status">Online</span></td></tr><tr data-pid="az-resource-3"><td>staging-app</td><td>App service</td><td>West Europe</td><td><span class="status warn">Degraded</span></td></tr><tr data-pid="az-resource-4"><td>shared-storage</td><td>Storage account</td><td>East US</td><td><span class="status">Ready</span></td></tr></tbody></table>
+      </section>
+      <section class="panel" data-pid="az-monitor-charts">
+        <div class="panel-head"><h3>Monitoring</h3><select class="filter-select" data-pid="az-monitor-range"><option>Last 6 hours</option><option>Last 24 hours</option></select></div>
+        <svg class="chart" viewBox="0 0 300 150" role="img" aria-label="Request count line chart"><path d="M10 130h280M10 85h280M10 40h280" stroke="#e3f2ef"/><polyline points="20,110 65,80 110,95 155,55 200,70 245,35 285,50" fill="none" stroke="#0b6e75" stroke-width="3"/><circle cx="245" cy="35" r="4" fill="#e07a4f"/></svg>
+        <svg class="chart" viewBox="0 0 300 90" role="img" aria-label="Error count bar chart"><path d="M5 80h290" stroke="#d9e3df"/><rect x="25" y="60" width="26" height="20" fill="#0b6e75" opacity=".6"/><rect x="75" y="45" width="26" height="35" fill="#0b6e75" opacity=".6"/><rect x="125" y="70" width="26" height="10" fill="#0b6e75" opacity=".6"/><rect x="175" y="30" width="26" height="50" fill="#0b6e75"/><rect x="225" y="55" width="26" height="25" fill="#0b6e75" opacity=".6"/></svg>
+      </section>
+    </div>
+
+    <section class="panel" data-pid="az-cost-analysis" style="margin-top:14px">
+      <div class="panel-head"><h3>Cost analysis</h3><button data-pid="az-cost-export" type="button">Export CSV</button></div>
+      <div class="cost-row" data-pid="az-cost-1"><span>Compute</span><div style="width:45%"><div class="cost-bar" style="width:100%"></div></div><strong>$3,790</strong></div>
+      <div class="cost-row" data-pid="az-cost-2"><span>Databases</span><div style="width:32%"><div class="cost-bar" style="width:100%;opacity:.7"></div></div><strong>$2,694</strong></div>
+      <div class="cost-row" data-pid="az-cost-3"><span>Storage</span><div style="width:18%"><div class="cost-bar" style="width:100%;opacity:.5"></div></div><strong>$1,516</strong></div>
+      <div class="cost-row" data-pid="az-cost-4"><span>Networking</span><div style="width:8%"><div class="cost-bar" style="width:100%;opacity:.35"></div></div><strong>$420</strong></div>
+    </section>
+  </main>
+
+  <aside class="panel settings" data-pid="az-settings-panel">
+    <h3>Settings</h3>
+    <form data-pid="az-settings-form"><label class="field">Display name<input data-pid="az-settings-name" type="text" value="Demo Workspace"></label><label class="field">Time zone<select data-pid="az-settings-timezone"><option>UTC</option><option>Eastern Time</option><option>Central European Time</option></select></label><label class="field">Default region<select data-pid="az-settings-region"><option>East US</option><option>West Europe</option></select></label></form>
+    <div class="toggle-row" data-pid="az-setting-alerts"><span>Email alerts</span><span class="toggle" data-pid="az-toggle-alerts"></span></div>
+    <div class="toggle-row" data-pid="az-setting-auto"><span>Auto scale</span><span class="toggle" data-pid="az-toggle-auto"></span></div>
+    <div class="toggle-row" data-pid="az-setting-beta"><span>Preview features</span><span class="toggle" data-pid="az-toggle-beta"></span></div>
+    <button class="primary-btn" data-pid="az-settings-save" type="button" style="margin-top:12px">Save settings</button>
+  </aside>
+</div>
+
+<div class="modal" data-action="modal" data-pid="az-modal">
+  <div class="modal-card" data-pid="az-modal-card"><h2>Create resource</h2><form data-pid="az-modal-form"><label class="field">Resource name<input data-pid="az-form-name" type="text"></label><label class="field">Resource type<select data-pid="az-form-type"><option>Virtual machine</option><option>App service</option><option>Storage account</option></select></label><label class="field">Resource group<select data-pid="az-form-group"><option>production-rg</option><option>staging-rg</option></select></label><div style="display:flex;gap:8px"><button class="primary-btn" data-pid="az-modal-create" type="button">Create</button><button data-pid="az-modal-close" data-action="modal-close" type="button">Cancel</button></div></form></div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Dashboard grid</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A','B','C'];
+  var labels = { A:'A · Dashboard grid', B:'B · Top navigation', C:'C · Three columns' };
+  function apply(v) { document.documentElement.dataset.variant = v; document.getElementById('variant-label').textContent = labels[v]; var u = new URL(location.href); u.searchParams.set('variant', v); history.replaceState(null, '', u); }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var sw = t.closest('.variant-switcher button[data-step]');
+    if (sw) { var i = order.indexOf(document.documentElement.dataset.variant); apply(order[(i + Number(sw.dataset.step) + order.length) % order.length]); e.stopPropagation(); return; }
+    var nav = t.closest('[data-action="nav"]');
+    if (nav) { document.querySelectorAll('[data-action="nav"]').forEach(function (el) { el.removeAttribute('data-current'); }); nav.setAttribute('data-current', 'true'); return; }
+    var tab = t.closest('[data-action="tab"]');
+    if (tab) { tab.parentElement.querySelectorAll('[data-action="tab"]').forEach(function (el) { el.removeAttribute('data-current'); }); tab.setAttribute('data-current', 'true'); return; }
+    var open = t.closest('[data-action="modal-open"]');
+    if (open) { var m = document.querySelector('[data-action="modal"]'); if (m) m.classList.add('open'); return; }
+    var close = t.closest('[data-action="modal-close"]');
+    if (close) { var m2 = document.querySelector('[data-action="modal"]'); if (m2) m2.classList.remove('open'); return; }
+    var sort = t.closest('[data-action="sort"]');
+    if (sort) { var dir = sort.getAttribute('data-sort') === 'asc' ? 'desc' : 'asc'; document.querySelectorAll('[data-action="sort"]').forEach(function (el) { el.removeAttribute('data-sort'); }); sort.setAttribute('data-sort', dir); }
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-azure-portal-1"></i><i data-pid="ds-token-en-azure-portal-2"></i><i data-pid="ds-token-en-azure-portal-3"></i><i data-pid="ds-token-en-azure-portal-4"></i><i data-pid="ds-token-en-azure-portal-5"></i><i data-pid="ds-token-en-azure-portal-6"></i><i data-pid="ds-token-en-azure-portal-7"></i><i data-pid="ds-token-en-azure-portal-8"></i></div></body>
+</html>

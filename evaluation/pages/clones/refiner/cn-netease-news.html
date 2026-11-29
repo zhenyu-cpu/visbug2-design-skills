@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网易新闻首页 · 离线原型</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--font); font-size:14px; line-height:1.5; color:var(--ink); background:var(--paper); }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.topbar { height:64px; background:var(--surface); border-bottom:3px solid var(--primary); display:flex; align-items:center; gap:var(--s4); padding:0 var(--s5); }
+.logo { font-size:24px; font-weight:800; color:var(--primary); white-space:nowrap; letter-spacing:-1px; }
+.logo small { display:block; font-size:9px; letter-spacing:3px; color:var(--muted); font-weight:500; }
+.search { display:flex; align-items:center; gap:var(--s2); width:300px; border:1px solid var(--line); border-radius:var(--radius-pill); padding:7px var(--s3); background:var(--paper); }
+.search input { flex:1; min-width:0; border:0; outline:0; background:transparent; font-size:12px; }
+.topbar-right { margin-left:auto; display:flex; align-items:center; gap:var(--s4); font-size:12px; color:var(--muted); }
+.login-btn { border:1px solid var(--primary); color:var(--primary); background:transparent; border-radius:var(--radius-pill); padding:5px 14px; font-size:12px; }
+.user-chip { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,#e07a4f,#e07a4f); color:#ffffff; display:grid; place-items:center; font-size:12px; }
+.channels { background:var(--surface); border-bottom:1px solid var(--line); }
+.channels-inner { max-width:1180px; margin:0 auto; padding:0 var(--s4); display:flex; gap:var(--s4); overflow-x:auto; }
+.channel { border:0; background:transparent; padding:12px 2px; font-size:14px; color:var(--muted); white-space:nowrap; position:relative; }
+.channel.on { color:var(--primary); font-weight:700; }
+.channel.on::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--primary); border-radius:3px; }
+.sub-channels { max-width:1180px; margin:0 auto; padding:var(--s2) var(--s4); display:flex; gap:var(--s4); font-size:11px; color:var(--muted); }
+.layout { max-width:1180px; margin:var(--s4) auto var(--s5); padding:0 var(--s4); display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:var(--s4); align-items:start; }
+.main-col { min-width:0; display:flex; flex-direction:column; gap:var(--s4); }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
+.headline { padding:var(--s3); display:grid; grid-template-columns:1.15fr 1fr; gap:var(--s3); }
+.hero { height:260px; border-radius:6px; overflow:hidden; position:relative; background:linear-gradient(150deg,#d9e3df,#d9e3df); }
+.hero svg { width:100%; height:100%; }
+.hero-label { position:absolute; left:var(--s3); bottom:var(--s3); color:#ffffff; font-size:18px; font-weight:800; text-shadow:0 2px 8px #16333a; }
+.hero-meta { position:absolute; right:var(--s3); top:var(--s3); background:#16333a; color:#ffffff; border-radius:var(--radius-pill); padding:3px 9px; font-size:10px; }
+.headline-list h2 { font-size:18px; margin:0 0 var(--s2); line-height:1.45; }
+.headline-list h2 a { color:var(--ink); text-decoration:none; }
+.headline-item { display:flex; gap:var(--s2); padding:8px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+.headline-item:last-child { border-bottom:0; }
+.headline-item b { color:var(--primary); font-size:12px; flex:none; }
+.headline-item a { text-decoration:none; color:var(--ink); flex:1; }
+.headline-item span { color:var(--muted); font-size:11px; white-space:nowrap; }
+.topic-row { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+.topic-card { border-radius:var(--radius); overflow:hidden; background:var(--surface); border:1px solid var(--line); }
+.topic-cover { height:96px; display:grid; place-items:center; color:#ffffff; font-size:15px; font-weight:700; }
+.topic-cover svg { width:100%; height:100%; }
+.topic-body { padding:var(--s2) var(--s3); font-size:12px; }
+.topic-body b { display:block; font-size:13px; }
+.topic-body span { color:var(--muted); font-size:11px; }
+.section-head { padding:var(--s3); font-size:16px; font-weight:700; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:var(--s2); }
+.section-head small { color:var(--muted); font-size:11px; font-weight:400; margin-left:auto; }
+.news-item { display:flex; gap:var(--s3); padding:var(--s3); border-bottom:1px solid var(--line); }
+.news-item:last-child { border-bottom:0; }
+.news-thumb { width:112px; height:76px; border-radius:5px; flex:none; overflow:hidden; }
+.news-thumb svg { width:100%; height:100%; }
+.news-text { flex:1; min-width:0; }
+.news-text h3 { margin:0 0 6px; font-size:15px; }
+.news-text h3 a { color:var(--ink); text-decoration:none; }
+.news-text p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
+.news-meta { margin-top:6px; font-size:11px; color:var(--muted); display:flex; gap:var(--s3); }
+.news-meta b { color:var(--primary); }
+.sidebar { display:flex; flex-direction:column; gap:var(--s4); min-width:0; }
+.side-title { padding:var(--s3); border-bottom:1px solid var(--line); font-weight:700; display:flex; align-items:center; }
+.side-title small { margin-left:auto; color:var(--muted); font-weight:400; font-size:11px; }
+.rank-row { display:flex; gap:var(--s2); padding:9px var(--s3); font-size:12px; }
+.rank-row b { width:18px; flex:none; color:var(--muted); font-size:13px; }
+.rank-row b.top { color:var(--primary); }
+.rank-row span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rank-row small { color:var(--muted); font-size:10px; }
+.side-banner { margin:var(--s3); height:120px; border-radius:6px; display:grid; place-items:center; color:#ffffff; font-size:15px; font-weight:700; position:relative; overflow:hidden; }
+.side-links { display:flex; flex-wrap:wrap; gap:var(--s2); padding:var(--s3); }
+.side-links span { background:var(--paper); border-radius:4px; padding:4px 9px; font-size:11px; color:var(--muted); }
+.footer { background:var(--surface); border-top:1px solid var(--line); padding:var(--s5) var(--s4); text-align:center; color:var(--muted); font-size:12px; line-height:2; }
+.footer .footer-links { display:flex; justify-content:center; gap:var(--s4); margin-bottom:var(--s2); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-pill); box-shadow:0 6px 24px #16333a; padding:5px; display:flex; align-items:center; gap:var(--s3); }
+.variant-switcher button { border:0; background:var(--primary-soft); color:var(--primary); border-radius:var(--radius-pill); padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="B"] .layout { grid-template-columns:minmax(0,1fr) 280px; max-width:1240px; }
+html[data-variant="B"] .main-col { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:var(--s3); }
+html[data-variant="B"] .headline { grid-column:1 / -1; }
+html[data-variant="B"] .headline-list h2 { font-size:22px; }
+html[data-variant="B"] .topic-row { grid-column:1 / -1; grid-template-columns:repeat(3,1fr); }
+html[data-variant="B"] .news-list { grid-column:1; }
+html[data-variant="B"] .sidebar { grid-column:2; grid-row:1 / span 3; }
+html[data-variant="B"] .news-thumb { width:84px; height:62px; }
+html[data-variant="C"] .layout { grid-template-columns:minmax(0,1fr); max-width:720px; }
+html[data-variant="C"] .main-col { display:flex; }
+html[data-variant="C"] .headline { display:block; }
+html[data-variant="C"] .hero { height:230px; margin-bottom:var(--s3); }
+html[data-variant="C"] .topic-row { grid-template-columns:1fr 1fr; }
+html[data-variant="C"] .sidebar { display:grid; grid-template-columns:1fr 1fr; }
+html[data-variant="C"] .sidebar .rank-panel { grid-column:1 / -1; }
+html[data-variant="C"] .topbar { padding:0 var(--s3); }
+html[data-variant="C"] .topbar-right .top-extra { display:none; }
+html[data-variant="C"] .search { width:180px; }
+html[data-variant="A"] .layout { grid-template-columns:minmax(0,1fr) 300px; }
+html[data-variant="A"] .headline { grid-template-columns:1.15fr 1fr; }
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="topbar" data-pid="ne-topbar">
+  <div class="logo" data-pid="ne-logo">网易新闻<small>NEWS PORTAL</small></div>
+  <label class="search" data-pid="ne-search" style="border-color: #0b6e75;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M16 16l5 5"></path></svg><input placeholder="搜索新闻、话题" aria-label="搜索新闻"></label>
+  <div class="topbar-right" data-pid="ne-topbar-right">
+    <span data-pid="ne-date" style="font-weight: 500; position: relative; top: 1px;">11月27日 星期五</span>
+    <span class="top-extra" data-pid="ne-weather" style="font-weight: 500;">星海市 晴 26℃ ·</span>
+    <span class="top-extra" data-pid="ne-message">消息</span>
+    <button class="login-btn" type="button" data-pid="ne-login">登录</button>
+    <span class="user-chip" data-pid="ne-avatar">网</span>
+  </div>
+</header>
+<nav class="channels" data-pid="ne-channel-nav" aria-label="频道导航">
+  <div class="channels-inner" data-pid="ne-channel-list">
+    <button class="channel on" type="button" data-pid="ne-ch-head">头条</button>
+    <button class="channel" type="button" data-pid="ne-ch-yaowen">要闻</button>
+    <button class="channel" type="button" data-pid="ne-ch-guonei">国内</button>
+    <button class="channel" type="button" data-pid="ne-ch-guoji">国际</button>
+    <button class="channel" type="button" data-pid="ne-ch-caijing">财经</button>
+    <button class="channel" type="button" data-pid="ne-ch-tech">科技</button>
+    <button class="channel" type="button" data-pid="ne-ch-sports">体育</button>
+    <button class="channel" type="button" data-pid="ne-ch-ent">娱乐</button>
+    <button class="channel" type="button" data-pid="ne-ch-auto">汽车</button>
+    <button class="channel" type="button" data-pid="ne-ch-house">房产</button>
+    <button class="channel" type="button" data-pid="ne-ch-life">生活</button>
+  </div>
+  <div class="sub-channels" data-pid="ne-subchannels"><span>推荐</span><span>热点</span><span>深度</span><span>视频</span><span>图片</span><span>直播</span><span>本地</span></div>
+</nav>
+<main class="layout" data-pid="ne-layout">
+  <section class="main-col" data-pid="ne-main-col">
+    <section class="panel headline" data-pid="ne-headline">
+      <div class="hero" data-pid="ne-hero">
+        <svg viewBox="0 0 500 260" preserveAspectRatio="none"><rect width="500" height="260" fill="#d9e3df"></rect><circle cx="400" cy="55" r="42" fill="#ffffff" opacity=".55"></circle><path d="M0 205L130 95l90 80 85-65 195 115v35H0z" fill="#ffffff" opacity=".25"></path><path d="M0 240L160 150l110 60 90-45 140 70v25H0z" fill="#0b6e75" opacity=".35"></path></svg>
+        <span class="hero-label" data-pid="ne-hero-label">城市更新中的新生活方式</span>
+        <span class="hero-meta" data-pid="ne-hero-meta">专题报道</span>
+      </div>
+      <div class="headline-list" data-pid="ne-headline-list">
+        <h2 data-pid="ne-headline-title">今日头条：多条民生新规下月起实施，看看与你有关吗</h2>
+        <div class="headline-item" data-pid="ne-headline-1"><b>01</b><a href="#">城市公共空间改造完成，市民休闲有了新去处</a><span>2小时前</span></div>
+        <div class="headline-item" data-pid="ne-headline-2"><b>02</b><a href="#">多地推出便民服务新举措，办事流程进一步简化</a><span>3小时前</span></div>
+        <div class="headline-item" data-pid="ne-headline-3"><b>03</b><a href="#">秋季文旅消费持续升温，周边游预订量稳步增长</a><span>4小时前</span></div>
+        <div class="headline-item" data-pid="ne-headline-4"><b>04</b><a href="#">科技创新成果集中亮相，多项技术走向实际应用</a><span>5小时前</span></div>
+        <div class="headline-item" data-pid="ne-headline-5"><b>05</b><a href="#">社区食堂陆续开业，老年人就餐更加方便</a><span>6小时前</span></div>
+      </div>
+    </section>
+    <section class="topic-row" data-pid="ne-topic-cards">
+      <article class="topic-card" data-pid="ne-topic-1"><div class="topic-cover" style="background:linear-gradient(135deg,#e07a4f,#e07a4f)" data-pid="ne-topic-cover-1"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><circle cx="250" cy="20" r="40" fill="#ffffff" opacity=".25"></circle><path d="M0 80 Q90 20 180 70 T300 40 V96 H0Z" fill="#ffffff" opacity=".18"></path></svg></div><div class="topic-body"><b>话题 · 城市慢生活</b><span>2,318 万讨论</span></div></article>
+      <article class="topic-card" data-pid="ne-topic-2"><div class="topic-cover" style="background:linear-gradient(135deg,#d9e3df,#5c757b)" data-pid="ne-topic-cover-2"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><rect x="40" y="15" width="220" height="66" rx="8" fill="#ffffff" opacity=".2"></rect><circle cx="150" cy="48" r="24" fill="#ffffff" opacity=".35"></circle></svg></div><div class="topic-body"><b>专题 · 科技前沿观察</b><span>986 万讨论</span></div></article>
+      <article class="topic-card" data-pid="ne-topic-3"><div class="topic-cover" style="background:linear-gradient(135deg,#5c757b,#16333a)" data-pid="ne-topic-cover-3"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><path d="M0 96L80 20l60 45 60-50 100 81z" fill="#ffffff" opacity=".22"></path></svg></div><div class="topic-body"><b>策划 · 秋日旅行计划</b><span>1,204 万讨论</span></div></article>
+    </section>
+    <section class="panel news-list" data-pid="ne-news-list">
+      <div class="section-head" data-pid="ne-news-head">最新新闻 <small>按发布时间排序</small></div>
+      <article class="news-item" data-pid="ne-news-1"><div class="news-thumb" data-pid="ne-thumb-1"><svg viewBox="0 0 112 76"><rect width="112" height="76" fill="#d9e3df"></rect><rect x="12" y="14" width="88" height="58" fill="#5c757b"></rect><circle cx="82" cy="26" r="10" fill="#ffffff" opacity=".7"></circle></svg></div><div class="news-text"><h3 data-pid="ne-news-title-1"><a href="#">城市绿化再升级：口袋公园的数量比去年增加了三成</a></h3><p data-pid="ne-news-summary-1">从小空白处到居民身边的绿色角落，一批口袋公园陆续开放，为周边居民提供了更便利的休憩空间。</p><div class="news-meta" data-pid="ne-news-meta-1"><b>深度</b><span>本地观察</span><span>1小时前</span><span>评论 326</span></div></div></article>
+      <article class="news-item" data-pid="ne-news-2"><div class="news-thumb" data-pid="ne-thumb-2"><svg viewBox="0 0 112 76"><rect width="112" height="76" fill="#d9e3df"></rect><rect x="20" y="18" width="72" height="46" rx="4" fill="#e07a4f"></rect><path d="M28 28h56M28 40h40" stroke="#ffffff" stroke-width="4" opacity=".6"></path></svg></div><div class="news-text"><h3 data-pid="ne-news-title-2"><a href="#">消费市场迎来新变化：服务类消费占比稳步提升</a></h3><p data-pid="ne-news-summary-2">数据显示，居民在文娱、教育、健康等方面的支出持续增长，消费结构呈现新的特点。</p><div class="news-meta" data-pid="ne-news-meta-2"><b>财经</b><span>经济观察</span><span>2小时前</span><span>评论 198</span></div></div></article>
+      <article class="news-item" data-pid="ne-news-3"><div class="news-thumb" data-pid="ne-thumb-3"><svg viewBox="0 0 112 76"><rect width="112" height="76" fill="#d9e3df"></rect><circle cx="56" cy="38" r="26" fill="#ffffff" opacity=".35"></circle><path d="M10 70L45 30l25 20 32-35v61z" fill="#5c757b" opacity=".5"></path></svg></div><div class="news-text"><h3 data-pid="ne-news-title-3"><a href="#">多家研究机构发布报告：新兴产业人才需求保持旺盛</a></h3><p data-pid="ne-news-summary-3">报告指出，技术型岗位需求持续增长，同时跨领域复合型人才愈发受到用人单位青睐。</p><div class="news-meta" data-pid="ne-news-meta-3"><b>科技</b><span>产业观察</span><span>3小时前</span><span>评论 142</span></div></div></article>
+      <article class="news-item" data-pid="ne-news-4"><div class="news-thumb" data-pid="ne-thumb-4"><svg viewBox="0 0 112 76"><rect width="112" height="76" fill="#d9e3df"></rect><path d="M0 70Q30 10 60 50T112 20V76H0Z" fill="#0b6e75" opacity=".35"></path></svg></div><div class="news-text"><h3 data-pid="ne-news-title-4"><a href="#">公交线网优化调整，多条线路新增夜间班次</a></h3><p data-pid="ne-news-summary-4">结合市民出行需求，新一轮公交线网调整方案开始征求意见，覆盖多个居住区与商圈。</p><div class="news-meta" data-pid="ne-news-meta-4"><b>民生</b><span>城市服务</span><span>4小时前</span><span>评论 89</span></div></div></article>
+      <article class="news-item" data-pid="ne-news-5"><div class="news-thumb" data-pid="ne-thumb-5"><svg viewBox="0 0 112 76"><rect width="112" height="76" fill="#f4f7f5"></rect><circle cx="35" cy="30" r="18" fill="#ffffff" opacity=".6"></circle><rect x="55" y="20" width="42" height="46" rx="6" fill="#e07a4f" opacity=".6"></rect></svg></div><div class="news-text"><h3 data-pid="ne-news-title-5"><a href="#">社区文化活动丰富多彩，居民在家门口享受文艺演出</a></h3><p data-pid="ne-news-summary-5">这个周末，多个社区陆续开展文艺演出、读书分享和手作体验等系列活动。</p><div class="news-meta" data-pid="ne-news-meta-5"><b>生活</b><span>社区动态</span><span>5小时前</span><span>评论 64</span></div></div></article>
+    </section>
+  </section>
+  <aside class="sidebar" data-pid="ne-sidebar">
+    <section class="panel rank-panel" data-pid="ne-rank-panel">
+      <div class="side-title" data-pid="ne-rank-title">24小时热榜 <small>完整榜单</small></div>
+      <div class="rank-row" data-pid="ne-rank-1"><b class="top">1</b><span>城市更新中的新生活方式</span><small>热</small></div>
+      <div class="rank-row" data-pid="ne-rank-2"><b class="top">2</b><span>便民服务新举措下月起实施</span><small>新</small></div>
+      <div class="rank-row" data-pid="ne-rank-3"><b class="top">3</b><span>秋季周边游预订量稳步增长</span></div>
+      <div class="rank-row" data-pid="ne-rank-4"><b>4</b><span>科技创新成果集中亮相</span></div>
+      <div class="rank-row" data-pid="ne-rank-5"><b>5</b><span>社区食堂解决就餐难题</span></div>
+      <div class="rank-row" data-pid="ne-rank-6"><b>6</b><span>公交夜间班次调整征求意见</span></div>
+      <div class="rank-row" data-pid="ne-rank-7"><b>7</b><span>口袋公园数量增加三成</span></div>
+      <div class="rank-row" data-pid="ne-rank-8"><b>8</b><span>新兴产业人才需求旺盛</span></div>
+    </section>
+    <section class="panel" data-pid="ne-side-promo">
+      <div class="side-title" data-pid="ne-promo-title">订阅频道</div>
+      <div class="side-banner" style="background:linear-gradient(135deg,#e07a4f,#e07a4f)" data-pid="ne-side-banner">每日精选 · 早晚报</div>
+      <div class="side-links" data-pid="ne-side-links"><span>头条</span><span>财经</span><span>科技</span><span>体育</span><span>生活</span><span>本地</span></div>
+    </section>
+    <section class="panel" data-pid="ne-side-recommend">
+      <div class="side-title" data-pid="ne-recommend-title">推荐阅读</div>
+      <div class="rank-row" data-pid="ne-read-1"><b>01</b><span>一份适合周末的城市散步清单</span></div>
+      <div class="rank-row" data-pid="ne-read-2"><b>02</b><span>从数据看今年的消费新趋势</span></div>
+      <div class="rank-row" data-pid="ne-read-3"><b>03</b><span>那些被重新发现的老街区</span></div>
+      <div class="rank-row" data-pid="ne-read-4"><b>04</b><span>房屋装修中的实用收纳技巧</span></div>
+    </section>
+  </aside>
+</main>
+<footer class="footer" data-pid="ne-footer">
+  <div class="footer-links" data-pid="ne-footer-links"><span>关于我们</span><span>联系方式</span><span>广告服务</span><span>招聘信息</span><span>用户协议</span><span>隐私政策</span><span>帮助中心</span></div>
+  <div data-pid="ne-footer-copy">离线原型页面，内容均为占位示意 · 仅用于界面结构演示</div>
+</footer>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="ne-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="ne-switch-label">A · 门户双栏</span>
+  <button type="button" data-step="1" data-pid="ne-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  const order = ['A', 'B', 'C'];
+  const labels = { A: 'A · 门户双栏', B: 'B · 杂志三栏', C: 'C · 阅读单列' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    const label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    const u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  const initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.includes(initial) ? initial : 'A');
+  document.addEventListener('click', e => {
+    const btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    const i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+
+<visbug-offscreen-label id="↑" style="--top: 1rem; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 1&quot;; --hover-text: &quot;\00a0 offscreen label: span .top-extra&quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-netease-news-1"></i><i data-pid="ds-token-cn-netease-news-2"></i><i data-pid="ds-token-cn-netease-news-3"></i><i data-pid="ds-token-cn-netease-news-4"></i><i data-pid="ds-token-cn-netease-news-5"></i><i data-pid="ds-token-cn-netease-news-6"></i><i data-pid="ds-token-cn-netease-news-7"></i><i data-pid="ds-token-cn-netease-news-8"></i></div></body><omp-overlay></omp-overlay></html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美团商家后台 · 离线原型</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; line-height:1.5; color:#16333a; background:#f4f7f5; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.shell { min-height:100vh; display:grid; }
+.sidebar { background:#16333a; padding:var(--s3); }
+.sidebar-title { color:#ffffff; font-weight:700; padding:var(--s2) var(--s3); }
+.nav-item { display:flex; align-items:center; gap:var(--s2); padding:10px var(--s3); border-radius:6px; color:#d9e3df; margin-bottom:2px; cursor:pointer; }
+.nav-item[data-current] { background:#16333a; color:#ffffff; font-weight:600; }
+.nav-ico { width:18px; height:18px; border-radius:4px; background:#5c757b; display:grid; place-items:center; font-size:10px; }
+.workspace { min-width:0; }
+.topbar { display:flex; align-items:center; gap:var(--s3); border-bottom:1px solid #e3f2ef; background:#ffffff; padding:var(--s3) var(--s4); }
+.page-title { font-size:22px; font-weight:700; margin:0; }
+.spacer { margin-left:auto; }
+.input, .select { border:1px solid #d9e3df; border-radius:6px; padding:6px 10px; background:#ffffff; font-size:12px; }
+.btn { border:1px solid #d9e3df; background:#ffffff; border-radius:6px; padding:6px 12px; font-size:12px; }
+.btn.primary { background:#e07a4f; border-color:#e07a4f; color:#ffffff; }
+.content { padding:var(--s4); display:grid; gap:var(--s4); align-content:start; }
+.panel { border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; min-width:0; }
+.panel-head { display:flex; align-items:center; gap:var(--s2); border-bottom:1px solid #f4f7f5; }
+.panel-head h2 { font-size:15px; margin:0; }
+.toolbar { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.kpi { border:1px solid #d9e3df; border-radius:var(--radius); }
+.kpi span { color:#5c757b; font-size:11px; display:block; }
+.kpi b { font-size:22px; color:#e07a4f; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #f4f7f5; }
+th button { border:0; background:transparent; font-weight:600; padding:0; }
+.sort-ind { color:#5c757b; font-size:10px; margin-left:3px; }
+.pill { display:inline-block; background:#f4f7f5; color:#5c757b; border-radius:999px; padding:2px 8px; font-size:11px; }
+.pill.ok { background:#e3f2ef; color:#0b6e75; }
+.pill.warn { background:#f4f7f5; color:#e07a4f; }
+.tabs { display:flex; gap:var(--s2); flex-wrap:wrap; }
+.tab { border:1px solid transparent; background:transparent; padding:6px 12px; border-radius:6px; font-size:12px; color:#5c757b; }
+.tab.on { border-color:#e07a4f; color:#e07a4f; background:#f4f7f5; }
+.dish-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.dish-card { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; }
+.dish-card.selected { border-color:#e07a4f; background-color:#f4f7f5; }
+.dish-thumb { height:90px; }
+.dish-thumb svg { width:100%; height:100%; }
+.review-row { display:flex; gap:var(--s2); border-bottom:1px solid #f4f7f5; padding:10px 4px; font-size:12px; }
+.stars { color:#e07a4f; letter-spacing:1px; }
+.promo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+.promo-card { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; }
+.promo-card.selected { border-color:#e07a4f; background-color:#f4f7f5; }
+.chart { height:180px; }
+.chart svg { width:100%; height:100%; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+.form-row { display:flex; flex-direction:column; gap:5px; font-size:12px; }
+.form-row .input, .form-row .select { width:100%; }
+.modal-layer { display:none; position:fixed; inset:0; z-index:80; background:#16333a; }
+.modal-layer.open { display:grid; place-items:center; }
+.modal-box { width:min(460px,90vw); border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; }
+.modal-foot { display:flex; justify-content:flex-end; gap:var(--s2); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:#ffffff; border:1px solid #d9e3df; border-radius:999px; padding:5px; display:flex; align-items:center; gap:var(--s3); box-shadow:0 6px 24px #16333a; }
+.variant-switcher button { border:0; background:#f4f7f5; color:#e07a4f; border-radius:999px; padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="A"] .shell { grid-template-columns:220px minmax(0,1fr); }
+html[data-variant="A"] .content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-variant="B"] .shell { grid-template-columns:64px minmax(0,1fr); }
+html[data-variant="B"] .nav-label, html[data-variant="B"] .sidebar-title span { display:none; }
+html[data-variant="B"] .nav-item { justify-content:center; }
+html[data-variant="B"] .content { grid-template-columns:repeat(3,minmax(0,1fr)); }
+html[data-variant="C"] .shell { display:flex; flex-direction:column; }
+html[data-variant="C"] .sidebar { display:flex; gap:var(--s2); overflow-x:auto; }
+html[data-variant="C"] .sidebar-title { display:none; }
+html[data-variant="C"] .nav-item { white-space:nowrap; margin:0; }
+html[data-variant="C"] .content { grid-template-columns:minmax(0,1fr); }
+html[data-variant="C"] .kpi-grid { grid-template-columns:1fr 1fr; }
+html[data-variant="C"] .dish-grid { grid-template-columns:1fr 1fr; }
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="shell" data-pid="mtm-shell">
+  <aside class="sidebar" data-pid="mtm-sidebar">
+    <div class="sidebar-title" data-pid="mtm-sidebar-title"><span>商家经营平台</span></div>
+    <div class="nav-item" data-pid="mtm-nav-store" data-action="nav" data-current="true"><span class="nav-ico">店</span><span class="nav-label">门店概览</span></div>
+    <div class="nav-item" data-pid="mtm-nav-orders" data-action="nav"><span class="nav-ico">单</span><span class="nav-label">订单管理</span></div>
+    <div class="nav-item" data-pid="mtm-nav-dishes" data-action="nav"><span class="nav-ico">菜</span><span class="nav-label">菜品管理</span></div>
+    <div class="nav-item" data-pid="mtm-nav-reviews" data-action="nav"><span class="nav-ico">评</span><span class="nav-label">评价管理</span></div>
+    <div class="nav-item" data-pid="mtm-nav-promo" data-action="nav"><span class="nav-ico">营</span><span class="nav-label">营销活动</span></div>
+    <div class="nav-item" data-pid="mtm-nav-reports" data-action="nav"><span class="nav-ico">报</span><span class="nav-label">经营报表</span></div>
+  </aside>
+  <div class="workspace" data-pid="mtm-workspace">
+    <header class="topbar" data-pid="mtm-topbar">
+      <h1 class="page-title" data-pid="mtm-page-title" style="font-weight: 800; position: relative; top: 1px;">美团商家后台</h1>
+      <select class="select" data-pid="mtm-store-select" style="border-color: #0b6e75;"><option>星海路店 · 营业中</option><option>滨江路店 · 营业中</option></select>
+      <span class="spacer"></span>
+      <select class="select" data-pid="mtm-top-range"><option>今日</option><option>近 7 天</option></select>
+      <button class="btn" data-pid="mtm-top-export" style="font-weight: 500;">导出的对账单 ·</button>
+      <button class="btn primary" data-pid="mtm-top-new" data-action="modal-open">发布活动</button>
+      <span class="pill" data-pid="mtm-top-avatar">商</span>
+    </header>
+    <main class="content" data-pid="mtm-main">
+      <section class="panel" id="mtm-store" data-pid="mtm-store">
+        <div class="panel-head" data-pid="mtm-store-head"><h2>门店概览</h2><span class="spacer"></span><span class="pill ok" data-pid="mtm-store-state">营业中</span></div>
+        <div class="kpi-grid" data-pid="mtm-store-kpis"><div class="kpi" data-pid="mtm-kpi-1"><span>今日营业额</span><b data-pid="mtm-kpi-value-1">¥12,860</b></div><div class="kpi" data-pid="mtm-kpi-2"><span>有效订单</span><b data-pid="mtm-kpi-value-2">386</b></div><div class="kpi" data-pid="mtm-kpi-3"><span>客单价</span><b data-pid="mtm-kpi-value-3">¥33.3</b></div><div class="kpi" data-pid="mtm-kpi-4"><span>评分</span><b data-pid="mtm-kpi-value-4">4.8</b></div></div>
+        <div class="toolbar" data-pid="mtm-store-detail"><span class="pill" data-pid="mtm-store-detail-1">曝光 8,420 次</span><span class="pill" data-pid="mtm-store-detail-2">进店转化率 12.4%</span><span class="pill" data-pid="mtm-store-detail-3">复购率 21.8%</span></div>
+      </section>
+      <section class="panel" id="mtm-orders" data-pid="mtm-orders">
+        <div class="panel-head" data-pid="mtm-orders-head"><h2>订单管理</h2><span class="spacer"></span><button class="btn" data-pid="mtm-order-print">批量打印</button></div>
+        <div class="tabs" data-pid="mtm-order-tabs"><button class="tab on" data-pid="mtm-order-tab-all" data-action="tab" data-group="ord">全部订单</button><button class="tab" data-pid="mtm-order-tab-new" data-action="tab" data-group="ord">待接单</button><button class="tab" data-pid="mtm-order-tab-done" data-action="tab" data-group="ord">已完成</button><button class="tab" data-pid="mtm-order-tab-refund" data-action="tab" data-group="ord">退款中</button></div>
+        <div class="toolbar" data-pid="mtm-order-toolbar"><input class="input" data-pid="mtm-order-filter" placeholder="搜索订单号或手机号" aria-label="搜索订单"><select class="select" data-pid="mtm-order-status"><option>全部状态</option><option>待接单</option><option>已完成</option></select><input class="input" data-pid="mtm-order-date" value="2026-11-27" aria-label="下单日期"></div>
+        <table data-pid="mtm-orders-table"><thead><tr><th><button data-pid="mtm-ord-th-id" data-action="sort">订单号 <span class="sort-ind">↕</span></button></th><th><button data-pid="mtm-ord-th-amount" data-action="sort">金额 <span class="sort-ind">↕</span></button></th><th><button data-pid="mtm-ord-th-time" data-action="sort">下单时间 <span class="sort-ind">↕</span></button></th><th>状态</th></tr></thead><tbody>
+          <tr data-pid="mtm-order-1"><td>MT20261127001</td><td>¥48.00</td><td>11:24</td><td><span class="pill warn" data-pid="mtm-order-status-1">待接单</span></td></tr>
+          <tr data-pid="mtm-order-2"><td>MT20261127002</td><td>¥32.50</td><td>11:18</td><td><span class="pill ok" data-pid="mtm-order-status-2">已完成</span></td></tr>
+          <tr data-pid="mtm-order-3"><td>MT20261127003</td><td>¥76.00</td><td>11:06</td><td><span class="pill ok" data-pid="mtm-order-status-3">已完成</span></td></tr>
+          <tr data-pid="mtm-order-4"><td>MT20261127004</td><td>¥25.00</td><td>10:52</td><td><span class="pill" data-pid="mtm-order-status-4">退款中</span></td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="mtm-dishes" data-pid="mtm-dishes">
+        <div class="panel-head" data-pid="mtm-dishes-head"><h2>菜品管理</h2><span class="spacer"></span><button class="btn primary" data-pid="mtm-dish-add" data-action="modal-open">新增菜品</button></div>
+        <div class="toolbar" data-pid="mtm-dish-toolbar"><input class="input" data-pid="mtm-dish-filter" placeholder="搜索菜品名称" aria-label="搜索菜品"><select class="select" data-pid="mtm-dish-category"><option>全部分类</option><option>热菜</option><option>饮品</option></select></div>
+        <div class="dish-grid" data-pid="mtm-dish-grid">
+          <div class="dish-card selected" data-pid="mtm-dish-1" data-action="select"><div class="dish-thumb" style="background:linear-gradient(135deg,#d9e3df,#e07a4f)" data-pid="mtm-dish-thumb-1"><svg viewBox="0 0 160 90" preserveAspectRatio="none"><circle cx="80" cy="45" r="30" fill="#ffffff" opacity=".35"/></svg></div><div data-pid="mtm-dish-name-1">招牌红烧肉</div><span class="pill ok" data-pid="mtm-dish-status-1">在售</span></div>
+          <div class="dish-card" data-pid="mtm-dish-2" data-action="select"><div class="dish-thumb" style="background:linear-gradient(135deg,#d9e3df,#d9e3df)" data-pid="mtm-dish-thumb-2"><svg viewBox="0 0 160 90" preserveAspectRatio="none"><rect x="35" y="18" width="90" height="54" rx="8" fill="#ffffff" opacity=".3"/></svg></div><div data-pid="mtm-dish-name-2">清炒时蔬</div><span class="pill ok" data-pid="mtm-dish-status-2">在售</span></div>
+          <div class="dish-card" data-pid="mtm-dish-3" data-action="select"><div class="dish-thumb" style="background:linear-gradient(135deg,#d9e3df,#d9e3df)" data-pid="mtm-dish-thumb-3"><svg viewBox="0 0 160 90" preserveAspectRatio="none"><circle cx="50" cy="45" r="26" fill="#ffffff" opacity=".3"/><circle cx="110" cy="45" r="26" fill="#ffffff" opacity=".22"/></svg></div><div data-pid="mtm-dish-name-3">手作果饮</div><span class="pill" data-pid="mtm-dish-status-3">已下架</span></div>
+          <div class="dish-card" data-pid="mtm-dish-4" data-action="select"><div class="dish-thumb" style="background:linear-gradient(135deg,#d9e3df,#d9e3df)" data-pid="mtm-dish-thumb-4"><svg viewBox="0 0 160 90" preserveAspectRatio="none"><path d="M0 90L50 25l40 40 70-55v80z" fill="#ffffff" opacity=".3"/></svg></div><div data-pid="mtm-dish-name-4">甜品拼盘</div><span class="pill ok" data-pid="mtm-dish-status-4">在售</span></div>
+        </div>
+      </section>
+      <section class="panel" id="mtm-reviews" data-pid="mtm-reviews">
+        <div class="panel-head" data-pid="mtm-reviews-head"><h2>评价管理</h2><span class="spacer"></span><select class="select" data-pid="mtm-review-filter"><option>全部评价</option><option>五星好评</option><option>待回复</option></select></div>
+        <div class="review-row" data-pid="mtm-review-1"><span class="stars" data-pid="mtm-review-stars-1">★★★★★</span><b data-pid="mtm-review-user-1">匿名用户</b><span data-pid="mtm-review-text-1">菜品口味很好，配送也及时，包装很用心。</span><span class="spacer"></span><button class="btn" data-pid="mtm-review-reply-1">回复</button></div>
+        <div class="review-row" data-pid="mtm-review-2"><span class="stars" data-pid="mtm-review-stars-2">★★★★☆</span><b data-pid="mtm-review-user-2">用户 B</b><span data-pid="mtm-review-text-2">整体不错，希望可以增加更多菜品选择。</span><span class="spacer"></span><button class="btn" data-pid="mtm-review-reply-2">回复</button></div>
+        <div class="review-row" data-pid="mtm-review-3"><span class="stars" data-pid="mtm-review-stars-3">★★★★★</span><b data-pid="mtm-review-user-3">用户 C</b><span data-pid="mtm-review-text-3">性价比很高，已经收藏店铺了。</span><span class="spacer"></span><button class="btn" data-pid="mtm-review-reply-3">回复</button></div>
+      </section>
+      <section class="panel" id="mtm-promo" data-pid="mtm-promo">
+        <div class="panel-head" data-pid="mtm-promo-head"><h2>营销活动</h2><span class="spacer"></span><button class="btn" data-pid="mtm-promo-template">活动模板</button></div>
+        <div class="promo-grid" data-pid="mtm-promo-grid"><div class="promo-card selected" data-pid="mtm-promo-1" data-action="select"><b data-pid="mtm-promo-name-1">新客立减 15 元</b><span class="pill ok" data-pid="mtm-promo-status-1">进行中</span><div data-pid="mtm-promo-meta-1">已领取 1,284 张</div></div><div class="promo-card" data-pid="mtm-promo-2" data-action="select"><b data-pid="mtm-promo-name-2">满 60 减 12</b><span class="pill ok" data-pid="mtm-promo-status-2">进行中</span><div data-pid="mtm-promo-meta-2">已使用 642 单</div></div><div class="promo-card" data-pid="mtm-promo-3" data-action="select"><b data-pid="mtm-promo-name-3">周末双人套餐</b><span class="pill" data-pid="mtm-promo-status-3">待开始</span><div data-pid="mtm-promo-meta-3">预约 218 份</div></div></div>
+      </section>
+      <section class="panel" id="mtm-reports" data-pid="mtm-reports">
+        <div class="panel-head" data-pid="mtm-reports-head"><h2>经营报表</h2><span class="spacer"></span><select class="select" data-pid="mtm-report-range"><option>近 7 天</option><option>近 30 天</option></select><button class="btn" data-pid="mtm-report-export" data-action="modal-open">导出报表</button></div>
+        <div class="chart" data-pid="mtm-report-chart"><svg viewBox="0 0 600 180" preserveAspectRatio="none" data-pid="mtm-report-chart-svg"><path d="M0 30H600M0 72H600M0 114H600M0 156H600" stroke="#f4f7f5"/><polyline points="0,150 75,120 150,132 225,80 300,96 375,54 450,70 525,34 600,48" fill="none" stroke="#e07a4f" stroke-width="3"/><circle cx="225" cy="80" r="5" fill="#e07a4f"/><circle cx="525" cy="34" r="5" fill="#e07a4f"/></svg></div>
+        <div class="toolbar" data-pid="mtm-report-legend"><span class="pill" data-pid="mtm-report-legend-1">11-21</span><span class="pill" data-pid="mtm-report-legend-2">11-23</span><span class="pill" data-pid="mtm-report-legend-3">11-25</span><span class="pill" data-pid="mtm-report-legend-4">11-27</span></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal-layer" data-pid="mtm-modal-layer">
+  <div class="modal-box" data-pid="mtm-modal-box">
+    <div class="panel-head" data-pid="mtm-modal-head"><h2>发布营销活动</h2><span class="spacer"></span><button class="btn" data-pid="mtm-modal-close" data-action="modal-close">关闭</button></div>
+    <div data-pid="mtm-modal-body"><p data-pid="mtm-modal-desc">填写活动名称、优惠金额与有效期后发布。</p><div class="form-grid" data-pid="mtm-modal-form"><div class="form-row" data-pid="mtm-modal-field-1"><span>活动名称</span><input class="input" data-pid="mtm-modal-input" placeholder="请输入活动名称"></div><div class="form-row" data-pid="mtm-modal-field-2"><span>优惠金额</span><input class="input" data-pid="mtm-modal-amount" value="15"></div></div></div>
+    <div class="modal-foot" data-pid="mtm-modal-foot"><button class="btn" data-pid="mtm-modal-cancel" data-action="modal-close">取消</button><button class="btn primary" data-pid="mtm-modal-confirm" data-action="modal-close">发布</button></div>
+  </div>
+</div>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="mtm-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="mtm-switch-label">A · 标准后台</span>
+  <button type="button" data-step="1" data-pid="mtm-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · 标准后台', B: 'B · 紧凑导航', C: 'C · 单列堆叠' };
+  function apply(v) {
+    root.dataset.variant = v;
+    var label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    var u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  var initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var step = t.closest('.variant-switcher button[data-step]');
+    if (step) {
+      var i = order.indexOf(root.dataset.variant);
+      apply(order[(i + Number(step.dataset.step) + order.length) % order.length]);
+      e.stopPropagation();
+      return;
+    }
+    var el = t.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    if (act === 'nav') {
+      var navs = document.querySelectorAll('[data-current]');
+      for (var n = 0; n < navs.length; n++) navs[n].removeAttribute('data-current');
+      el.setAttribute('data-current', 'true');
+    } else if (act === 'tab') {
+      var tabs = document.querySelectorAll('[data-tab-group="' + el.dataset.group + '"]');
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+      el.classList.add('on');
+    } else if (act === 'sort') {
+      var ind = el.querySelector('.sort-ind');
+      var dir = el.dataset.dir === 'asc' ? 'desc' : 'asc';
+      el.dataset.dir = dir;
+      if (ind) ind.textContent = dir === 'asc' ? '▲' : '▼';
+    } else if (act === 'select') {
+      var parent = el.parentElement;
+      var peers = parent.querySelectorAll('.dish-card, .promo-card');
+      for (var k = 0; k < peers.length; k++) peers[k].classList.remove('selected');
+      el.classList.add('selected');
+    } else if (act === 'modal-open') {
+      var layer = document.querySelector('.modal-layer');
+      if (layer) layer.classList.add('open');
+    } else if (act === 'modal-close') {
+      var layer2 = document.querySelector('.modal-layer');
+      if (layer2) layer2.classList.remove('open');
+    }
+    e.preventDefault();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-meituan-merchant-1"></i><i data-pid="ds-token-cn-meituan-merchant-2"></i><i data-pid="ds-token-cn-meituan-merchant-3"></i><i data-pid="ds-token-cn-meituan-merchant-4"></i><i data-pid="ds-token-cn-meituan-merchant-5"></i><i data-pid="ds-token-cn-meituan-merchant-6"></i><i data-pid="ds-token-cn-meituan-merchant-7"></i><i data-pid="ds-token-cn-meituan-merchant-8"></i></div></body>
+</html>

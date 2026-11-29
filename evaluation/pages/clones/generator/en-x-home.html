@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home / Social Feed</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--font);color:var(--ink);background:var(--paper)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.sm{width:16px;height:16px}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.strong{font-weight:700}
+.row{display:flex;align-items:center;gap:var(--s2)}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.avatar{border-radius:50%;flex:none;display:grid;place-items:center;color:#ffffff;font-weight:700;font-size:12px;background:linear-gradient(135deg,#d9e3df,#0b6e75)}
+.avatar.b{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.avatar.c{background:linear-gradient(135deg,#d9e3df,#0b6e75)}
+.avatar.d{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.avatar.e{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.surface{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* shell */
+.x-shell{max-width:1260px;margin:0 auto;padding:var(--s4) var(--s5) 90px;display:grid;gap:var(--s4);align-items:start}
+html[data-variant="A"] .x-shell{grid-template-columns:230px minmax(0,600px) 320px;grid-template-areas:"nav timeline aside"}
+html[data-variant="B"] .x-shell{grid-template-columns:72px minmax(0,640px) 300px;grid-template-areas:"nav timeline aside"}
+html[data-variant="C"] .x-shell{grid-template-columns:minmax(0,700px);grid-template-areas:"nav" "timeline" "aside";justify-content:center}
+.x-navcol{grid-area:nav}
+.x-timeline{grid-area:timeline;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.x-aside{grid-area:aside;display:flex;flex-direction:column;gap:var(--s3)}
+
+/* left navigation */
+.x-nav{position:sticky;top:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.x-brand{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;background:var(--ink);color:#ffffff;margin-bottom:var(--s2)}
+.x-navitem{display:flex;align-items:center;gap:var(--s4);padding:11px var(--s3);border-radius:var(--radius-pill);font-size:17px;width:max-content;min-width:100%}
+.x-navitem:hover{background:var(--paper)}
+.x-navitem.on{font-weight:800;background:var(--primary-soft);color:var(--primary)}
+.x-navitem .badge{margin-left:auto;background:var(--primary);color:#ffffff;border-radius:var(--radius-pill);font-size:11px;padding:1px 7px;font-weight:700}
+.x-postnav{width:100%;height:46px;border:0;border-radius:var(--radius-pill);background:var(--primary);color:#ffffff;font-weight:700;margin-top:var(--s2)}
+.x-account{margin-top:auto;display:flex;align-items:center;gap:var(--s2);padding:var(--s3);border-radius:var(--radius-pill)}
+.x-account:hover{background:var(--paper)}
+.x-account .avatar{width:36px;height:36px}
+.x-account .who{flex:1;min-width:0}
+.x-account .who b{display:block;font-size:13px}
+html[data-variant="B"] .x-navcol{position:sticky;top:0}
+html[data-variant="B"] .x-navitem{justify-content:center;min-width:0;width:46px;height:46px;padding:0}
+html[data-variant="B"] .x-navitem span,html[data-variant="B"] .x-navitem .badge,html[data-variant="B"] .x-account .who,html[data-variant="B"] .x-account .dots{display:none}
+html[data-variant="B"] .x-postnav{width:46px;height:46px;border-radius:50%;font-size:0;position:relative}
+html[data-variant="B"] .x-postnav:after{content:"+";font-size:26px;position:absolute;inset:0;display:grid;place-items:center}
+html[data-variant="B"] .x-account{justify-content:center;padding:var(--s2)}
+html[data-variant="C"] .x-nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+html[data-variant="C"] .x-brand{margin:0 8px 0 0;width:36px;height:36px;font-size:20px}
+html[data-variant="C"] .x-navitem{min-width:0;padding:8px 12px;font-size:13px}
+html[data-variant="C"] .x-navitem .badge{margin-left:6px}
+html[data-variant="C"] .x-postnav{width:auto;padding:0 18px;margin:0 0 0 auto}
+html[data-variant="C"] .x-account{margin:0;padding:4px}
+html[data-variant="C"] .x-aside{display:grid;grid-template-columns:1fr 1fr}
+
+/* timeline header + tabs */
+.x-tlhead{position:sticky;top:0;z-index:10;background:#f4f7f5;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.x-tlhead h1{margin:0;padding:var(--s3) var(--s4);font-size:18px}
+.x-tabs{display:flex}
+.x-tabs button{flex:1;background:none;border:0;padding:12px;color:var(--muted);font-weight:600}
+.x-tabs button.on{color:var(--ink);border-bottom:3px solid var(--primary)}
+html[data-variant="B"] .x-timeline{flex-direction:column}
+html[data-variant="B"] .x-tlhead{order:-1}
+html[data-variant="B"] .x-composer{order:-2}
+
+/* composer */
+.x-composer{padding:var(--s3) var(--s4)}
+.x-compose-top{display:flex;gap:var(--s3)}
+.x-compose-top .avatar{width:42px;height:42px}
+.x-compose-top textarea{flex:1;border:0;outline:none;resize:none;min-height:54px;background:transparent;color:var(--ink);font-size:18px;line-height:1.4}
+.x-compose-top textarea::placeholder{color:var(--muted)}
+.x-replyscope{display:flex;align-items:center;gap:6px;color:var(--primary);font-size:13px;font-weight:600;padding:var(--s2) 0 var(--s3) 54px}
+.x-compose-foot{display:flex;align-items:center;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3)}
+.x-compose-tools{display:flex;gap:var(--s1);flex:1}
+.x-compose-tools button{width:32px;height:32px;display:grid;place-items:center;border:0;background:none;color:var(--primary);border-radius:50%}
+.x-compose-tools button:hover{background:var(--primary-soft)}
+.x-compose-submit{border:0;background:var(--primary);color:#ffffff;border-radius:var(--radius-pill);padding:7px 18px;font-weight:700}
+.x-compose-submit:disabled{opacity:.5;cursor:not-allowed}
+
+/* posts */
+.x-post{padding:var(--s3) var(--s4);display:flex;gap:var(--s3);border-bottom:1px solid var(--line)}
+.x-post:hover{background:#ffffff}
+.x-post .avatar{width:42px;height:42px}
+.x-post-body{flex:1;min-width:0}
+.x-post-head{display:flex;align-items:center;gap:5px;font-size:13px}
+.x-post-head b{font-weight:700}
+.x-post-head span{color:var(--muted)}
+.x-post-text{margin:var(--s2) 0;line-height:1.55}
+.x-post-text a{color:var(--primary)}
+.x-media{margin:var(--s2) 0;border-radius:12px;border:1px solid var(--line);height:190px;display:grid;place-items:center;color:#ffffff;font-weight:600;letter-spacing:.5px;text-shadow:0 1px 4px #16333a;background:linear-gradient(135deg,#d9e3df,#e3f2ef)}
+.x-media.warm{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.x-media.cool{background:linear-gradient(135deg,#d9e3df,#d9e3df);color:#16333a;text-shadow:none}
+.x-quote{border:1px solid var(--line);border-radius:12px;padding:var(--s3);margin:var(--s2) 0;font-size:13px}
+.x-quote b{font-weight:700}
+.x-stats{display:flex;flex-wrap:wrap;gap:var(--s4);padding:var(--s2) 0;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.x-stats b{color:var(--ink)}
+.x-actions{display:flex;justify-content:space-between;padding-top:var(--s2)}
+.x-actions button{display:flex;align-items:center;gap:5px;border:0;background:none;color:var(--muted);font-size:12px;padding:4px 6px;border-radius:var(--radius-pill)}
+.x-actions button:hover{color:var(--primary);background:var(--primary-soft)}
+.x-showmore{padding:var(--s3) var(--s4);color:var(--primary)}
+
+/* engagement panel */
+.x-engagement{padding:var(--s4)}
+.x-engagement h3{margin:0 0 var(--s3);font-size:15px}
+.x-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.x-metric{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);text-align:center}
+.x-metric b{display:block;font-size:18px;color:var(--primary)}
+.x-metric span{font-size:11px;color:var(--muted)}
+.x-bars{display:flex;align-items:flex-end;gap:var(--s2);height:70px;margin-top:var(--s4)}
+.x-bar{flex:1;background:var(--primary-soft);border-radius:4px 4px 0 0;position:relative}
+.x-bar i{position:absolute;left:0;right:0;bottom:0;background:var(--primary);border-radius:4px 4px 0 0}
+.x-barlabels{display:flex;gap:var(--s2);margin-top:5px}
+.x-barlabels span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+
+/* aside */
+.x-search{position:relative}
+.x-search input{width:100%;height:42px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);padding:0 14px 0 38px;outline:none}
+.x-search .icon{position:absolute;left:12px;top:11px;color:var(--muted)}
+.x-card h2{margin:0;padding:var(--s3) var(--s4);font-size:17px;border-bottom:1px solid var(--line)}
+.x-trend{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+.x-trend:last-child{border-bottom:0}
+.x-trend .cat{font-size:11px;color:var(--muted)}
+.x-trend b{display:block;font-size:14px;margin:2px 0}
+.x-followrow{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4)}
+.x-followrow .avatar{width:38px;height:38px}
+.x-followrow .info{flex:1;min-width:0}
+.x-followrow button{border:0;background:var(--ink);color:#ffffff;border-radius:var(--radius-pill);padding:6px 14px;font-size:12px;font-weight:700}
+.x-footer{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);padding:0 var(--s2);font-size:11px;color:var(--muted)}
+.x-footer a:hover{text-decoration:underline}
+
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-pill);box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:var(--paper);border-radius:var(--radius-pill);padding:5px 12px;font-size:12px}
+.variant-switcher button:hover{background:var(--primary-soft);color:var(--primary)}
+.variant-switcher span{font-size:12px;min-width:140px;text-align:center;font-weight:700}
+@media(max-width:1100px){html[data-variant="A"] .x-shell,html[data-variant="B"] .x-shell{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"nav timeline" "nav aside"}}
+@media(max-width:720px){.x-shell{grid-template-columns:1fr;grid-template-areas:"nav" "timeline" "aside"}}
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<main class="x-shell" data-pid="x-shell">
+  <aside class="x-navcol" data-pid="x-left-navigation">
+    <nav class="x-nav" aria-label="Primary" data-pid="x-nav-list">
+      <div class="x-brand" data-pid="x-brand">X</div>
+      <a href="#" class="x-navitem on" data-pid="x-nav-home"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/></svg><span>Home</span></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-explore"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Explore</span></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-notifications"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><span>Notifications</span><b class="badge">6</b></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-messages"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Messages</span><b class="badge">2</b></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-bookmarks"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Bookmarks</span></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-lists"><svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Lists</span></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-profile"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></a>
+      <a href="#" class="x-navitem" data-pid="x-nav-more"><svg class="icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></a>
+      <button type="button" class="x-postnav" data-pid="x-nav-post">Post</button>
+    </nav>
+    <div class="x-account" data-pid="x-account-chip">
+      <div class="avatar a" data-pid="x-account-avatar">ME</div>
+      <div class="who"><b data-pid="x-account-name">Alex Morgan</b><span class="tiny muted" data-pid="x-account-handle">@alexmorgan</span></div>
+      <span class="dots muted" data-pid="x-account-menu">···</span>
+    </div>
+  </aside>
+
+  <section class="x-timeline" data-pid="x-middle-timeline">
+    <header class="x-tlhead" data-pid="x-timeline-header">
+      <h1 data-pid="x-timeline-title">Home</h1>
+      <div class="x-tabs" role="tablist" data-pid="x-timeline-tabs">
+        <button type="button" class="on" data-pid="x-tab-foryou">For you</button>
+        <button type="button" data-pid="x-tab-following">Following</button>
+      </div>
+    </header>
+
+    <section class="x-composer surface" data-pid="x-composer">
+      <div class="x-compose-top" data-pid="x-compose-top">
+        <div class="avatar" data-pid="x-compose-avatar">ME</div>
+        <textarea rows="2" placeholder="What is happening?!" aria-label="Write a post" data-pid="x-compose-text"></textarea>
+      </div>
+      <div class="x-replyscope" data-pid="x-reply-scope"><svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Everyone can reply</div>
+      <div class="x-compose-foot" data-pid="x-compose-foot">
+        <div class="x-compose-tools" data-pid="x-compose-tools">
+          <button type="button" title="Media" data-pid="x-tool-media"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></button>
+          <button type="button" title="GIF" data-pid="x-tool-gif"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10h4v4h-4z"/></svg></button>
+          <button type="button" title="Poll" data-pid="x-tool-poll"><svg class="icon sm" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
+          <button type="button" title="Emoji" data-pid="x-tool-emoji"><svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 7 2 8 0M9 9h.01M15 9h.01"/></svg></button>
+          <button type="button" title="Schedule" data-pid="x-tool-schedule"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
+          <button type="button" title="Location" data-pid="x-tool-location"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/></svg></button>
+        </div>
+        <button type="button" class="x-compose-submit" disabled data-pid="x-compose-submit">Post</button>
+      </div>
+    </section>
+
+    <article class="x-post surface" data-pid="x-post-1">
+      <div class="avatar b" data-pid="x-post1-avatar">JS</div>
+      <div class="x-post-body" data-pid="x-post1-body">
+        <div class="x-post-head" data-pid="x-post1-head"><b data-pid="x-post1-name">Jordan Silva</b><span data-pid="x-post1-handle">@jordansilva · 2h</span></div>
+        <div class="x-post-text" data-pid="x-post1-text">Spent the weekend rebuilding a small reading nook. Natural light, a low shelf, and one comfortable chair made all the difference. Sharing the process notes below. <a href="#">#interiordesign</a></div>
+        <div class="x-media" data-pid="x-post1-media">Reading nook · before and after</div>
+        <div class="x-stats" data-pid="x-post1-stats"><span><b>243</b> replies</span><span><b>1.2K</b> reposts</span><span><b>8.4K</b> likes</span><span><b>92K</b> views</span></div>
+        <div class="x-actions" data-pid="x-post1-actions">
+          <button type="button" data-pid="x-post1-reply"><svg class="icon sm" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 10-10z"/></svg>243</button>
+          <button type="button" data-pid="x-post1-repost"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>1.2K</button>
+          <button type="button" data-pid="x-post1-like"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>8.4K</button>
+          <button type="button" data-pid="x-post1-views"><svg class="icon sm" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>92K</button>
+          <button type="button" data-pid="x-post1-share"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 16V3m0 0L8 7m4-4 4 4M5 14v6h14v-6"/></svg></button>
+        </div>
+      </div>
+    </article>
+
+    <section class="x-engagement surface" data-pid="x-engagement-section">
+      <h3 data-pid="x-engagement-title">Engagement snapshot</h3>
+      <div class="x-metrics" data-pid="x-metrics-grid">
+        <div class="x-metric" data-pid="x-metric-replies"><b>243</b><span>Replies</span></div>
+        <div class="x-metric" data-pid="x-metric-reposts"><b>1.2K</b><span>Reposts</span></div>
+        <div class="x-metric" data-pid="x-metric-likes"><b>8.4K</b><span>Likes</span></div>
+        <div class="x-metric" data-pid="x-metric-views"><b>92K</b><span>Views</span></div>
+      </div>
+      <div class="x-bars" data-pid="x-engagement-bars">
+        <div class="x-bar" data-pid="x-bar-1"><i style="height:38%"></i></div>
+        <div class="x-bar" data-pid="x-bar-2"><i style="height:62%"></i></div>
+        <div class="x-bar" data-pid="x-bar-3"><i style="height:48%"></i></div>
+        <div class="x-bar" data-pid="x-bar-4"><i style="height:84%"></i></div>
+        <div class="x-bar" data-pid="x-bar-5"><i style="height:70%"></i></div>
+        <div class="x-bar" data-pid="x-bar-6"><i style="height:56%"></i></div>
+        <div class="x-bar" data-pid="x-bar-7"><i style="height:92%"></i></div>
+      </div>
+      <div class="x-barlabels" data-pid="x-bar-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </section>
+
+    <article class="x-post surface" data-pid="x-post-2">
+      <div class="avatar c" data-pid="x-post2-avatar">MP</div>
+      <div class="x-post-body" data-pid="x-post2-body">
+        <div class="x-post-head" data-pid="x-post2-head"><b data-pid="x-post2-name">Maya Patel</b><span data-pid="x-post2-handle">@mayap · 4h</span></div>
+        <div class="x-post-text" data-pid="x-post2-text">Three small habits that improved my focus: a single-task timer, a clear desk at the end of the day, and a short walk before the first meeting.</div>
+        <div class="x-stats" data-pid="x-post2-stats"><span><b>91</b> replies</span><span><b>406</b> reposts</span><span><b>3.1K</b> likes</span><span><b>27K</b> views</span></div>
+        <div class="x-actions" data-pid="x-post2-actions">
+          <button type="button" data-pid="x-post2-reply"><svg class="icon sm" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 10-10z"/></svg>91</button>
+          <button type="button" data-pid="x-post2-repost"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>406</button>
+          <button type="button" data-pid="x-post2-like"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>3.1K</button>
+          <button type="button" data-pid="x-post2-views"><svg class="icon sm" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>27K</button>
+          <button type="button" data-pid="x-post2-share"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 16V3m0 0L8 7m4-4 4 4M5 14v6h14v-6"/></svg></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="x-post surface" data-pid="x-post-3">
+      <div class="avatar d" data-pid="x-post3-avatar">TK</div>
+      <div class="x-post-body" data-pid="x-post3-body">
+        <div class="x-post-head" data-pid="x-post3-head"><b data-pid="x-post3-name">Theo Kim</b><span data-pid="x-post3-handle">@theokim · 6h</span></div>
+        <div class="x-post-text" data-pid="x-post3-text">A quiet morning at the river, captured on a slow walk. The color changes over twenty minutes are worth pausing for.</div>
+        <div class="x-media cool" data-pid="x-post3-media">River light · early morning</div>
+        <div class="x-quote" data-pid="x-post3-quote"><b>@fieldnotes</b> · 8h<br>We asked readers to send in their favorite light studies. This one made our week.</div>
+        <div class="x-stats" data-pid="x-post3-stats"><span><b>54</b> replies</span><span><b>188</b> reposts</span><span><b>2.6K</b> likes</span><span><b>41K</b> views</span></div>
+        <div class="x-actions" data-pid="x-post3-actions">
+          <button type="button" data-pid="x-post3-reply"><svg class="icon sm" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 10-10z"/></svg>54</button>
+          <button type="button" data-pid="x-post3-repost"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>188</button>
+          <button type="button" data-pid="x-post3-like"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>2.6K</button>
+          <button type="button" data-pid="x-post3-views"><svg class="icon sm" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>41K</button>
+          <button type="button" data-pid="x-post3-share"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 16V3m0 0L8 7m4-4 4 4M5 14v6h14v-6"/></svg></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="x-post surface" data-pid="x-post-4">
+      <div class="avatar e" data-pid="x-post4-avatar">NR</div>
+      <div class="x-post-body" data-pid="x-post4-body">
+        <div class="x-post-head" data-pid="x-post4-head"><b data-pid="x-post4-name">Nora Reed</b><span data-pid="x-post4-handle">@norareed · 9h</span></div>
+        <div class="x-post-text" data-pid="x-post4-text">Drafted a one-page guide to better meeting notes: decisions first, owners second, open questions last. Working well for our small team.</div>
+        <div class="x-stats" data-pid="x-post4-stats"><span><b>32</b> replies</span><span><b>97</b> reposts</span><span><b>1.4K</b> likes</span><span><b>18K</b> views</span></div>
+        <div class="x-actions" data-pid="x-post4-actions">
+          <button type="button" data-pid="x-post4-reply"><svg class="icon sm" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 10-10z"/></svg>32</button>
+          <button type="button" data-pid="x-post4-repost"><svg class="icon sm" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>97</button>
+          <button type="button" data-pid="x-post4-like"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>1.4K</button>
+          <button type="button" data-pid="x-post4-views"><svg class="icon sm" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>18K</button>
+          <button type="button" data-pid="x-post4-share"><svg class="icon sm" viewBox="0 0 24 24"><path d="M12 16V3m0 0L8 7m4-4 4 4M5 14v6h14v-6"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <div class="x-showmore" data-pid="x-show-more">Show more posts</div>
+  </section>
+
+  <aside class="x-aside" data-pid="x-right-trends-follow">
+    <div class="x-search" data-pid="x-search-box">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="search" placeholder="Search" aria-label="Search">
+    </div>
+    <section class="x-card surface" data-pid="x-trends-card">
+      <h2 data-pid="x-trends-title">Trends for you</h2>
+      <div class="x-trend" data-pid="x-trend-1"><span class="cat">Technology · Trending</span><b>Design systems</b><span class="tiny muted">18.2K posts</span></div>
+      <div class="x-trend" data-pid="x-trend-2"><span class="cat">Trending in Lifestyle</span><b>Slow mornings</b><span class="tiny muted">9,845 posts</span></div>
+      <div class="x-trend" data-pid="x-trend-3"><span class="cat">Photography · Trending</span><b>#GoldenHour</b><span class="tiny muted">42.1K posts</span></div>
+      <div class="x-trend" data-pid="x-trend-4"><span class="cat">Business &amp; finance</span><b>Weekly recap</b><span class="tiny muted">6,210 posts</span></div>
+      <div class="x-trend" data-pid="x-trend-5"><span class="cat">Entertainment · Trending</span><b>Film festival</b><span class="tiny muted">31.7K posts</span></div>
+      <div class="x-trend" data-pid="x-trend-more"><span class="cat" style="color:var(--primary)">Show more</span></div>
+    </section>
+    <section class="x-card surface" data-pid="x-follow-card">
+      <h2 data-pid="x-follow-title">Who to follow</h2>
+      <div class="x-followrow" data-pid="x-follow-row-1"><div class="avatar c" data-pid="x-follow1-avatar">CR</div><div class="info"><b data-pid="x-follow1-name">City Reporter</b><span class="tiny muted" data-pid="x-follow1-handle">@cityreporter</span></div><button type="button" data-pid="x-follow1-btn">Follow</button></div>
+      <div class="x-followrow" data-pid="x-follow-row-2"><div class="avatar b" data-pid="x-follow2-avatar">FS</div><div class="info"><b data-pid="x-follow2-name">Field Notes</b><span class="tiny muted" data-pid="x-follow2-handle">@fieldnotes</span></div><button type="button" data-pid="x-follow2-btn">Follow</button></div>
+      <div class="x-followrow" data-pid="x-follow-row-3"><div class="avatar d" data-pid="x-follow3-avatar">DW</div><div class="info"><b data-pid="x-follow3-name">Design Weekly</b><span class="tiny muted" data-pid="x-follow3-handle">@designweekly</span></div><button type="button" data-pid="x-follow3-btn">Follow</button></div>
+      <div class="x-trend" data-pid="x-follow-more"><span class="cat" style="color:var(--primary)">Show more</span></div>
+    </section>
+    <nav class="x-footer" data-pid="x-footer-links"><a href="#" data-pid="x-footer-terms">Terms of Service</a><a href="#" data-pid="x-footer-privacy">Privacy Policy</a><a href="#" data-pid="x-footer-cookies">Cookie Policy</a><a href="#" data-pid="x-footer-accessibility">Accessibility</a><a href="#" data-pid="x-footer-more">More</a><span data-pid="x-footer-copy">Prototype demo · placeholder content</span></nav>
+  </aside>
+</main>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="x-vswitch">
+  <button type="button" data-step="-1" data-pid="x-vprev">上一个</button>
+  <span id="variant-label">A · Three columns</span>
+  <button type="button" data-step="1" data-pid="x-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Three columns',B:'B · Icon rail',C:'C · Stacked feed'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-x-home-1"></i><i data-pid="ds-token-en-x-home-2"></i><i data-pid="ds-token-en-x-home-3"></i><i data-pid="ds-token-en-x-home-4"></i><i data-pid="ds-token-en-x-home-5"></i><i data-pid="ds-token-en-x-home-6"></i><i data-pid="ds-token-en-x-home-7"></i><i data-pid="ds-token-en-x-home-8"></i></div></body>
+</html>

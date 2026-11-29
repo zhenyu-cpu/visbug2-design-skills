@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频社区首页 - 原型演示</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:13px/1.55 var(--font);color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1400px,calc(100% - 32px));margin:0 auto}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* 顶栏 */
+.topbar{height:64px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.topbar .wrap{height:100%;display:flex;align-items:center;gap:var(--s4)}
+.bl-logo{font-size:25px;font-weight:900;color:var(--primary);letter-spacing:-1px;white-space:nowrap;display:flex;align-items:center;gap:var(--s2)}
+.bl-logo svg{width:30px;height:30px}
+.topnav{display:flex;align-items:center;gap:var(--s4);white-space:nowrap;font-size:13px}
+.topnav a:hover{color:var(--primary)}
+.topnav .act{color:var(--primary);font-weight:700}
+.searchform{flex:1;max-width:400px;display:flex;height:38px;border:1px solid var(--line);border-radius:var(--radius-pill);overflow:hidden;background:#f4f7f5;margin-left:auto}
+.searchform input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 var(--s3);font-size:13px}
+.searchform button{border:0;background:transparent;width:44px;display:grid;place-items:center;color:var(--muted)}
+.searchform button:hover{color:var(--primary)}
+.searchform svg{width:18px;height:18px}
+.toptools{display:flex;align-items:center;gap:var(--s4);font-size:12px;color:var(--muted);white-space:nowrap}
+.toptools a{display:flex;flex-direction:column;align-items:center;gap:1px}
+.toptools a:hover{color:var(--primary)}
+.toptools svg{width:20px;height:20px}
+.bl-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#e07a4f);display:grid;place-items:center;color:#ffffff;font-weight:800}
+.uploadbtn{border:0;background:var(--primary);color:#ffffff;border-radius:var(--radius-pill);padding:8px 18px;font-weight:700;flex:none}
+
+/* 频道导航 */
+.channels{background:var(--surface);border-bottom:1px solid var(--line)}
+.channels .wrap{display:flex;align-items:center;gap:var(--s2);height:56px;overflow-x:auto;white-space:nowrap}
+.channels a{padding:6px 12px;border-radius:var(--radius-pill);color:var(--muted);font-size:13px}
+.channels a:hover,.channels a.on{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.channels .more{margin-left:auto;color:var(--muted)}
+
+/* 轮播 */
+.carousel-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"banner promos";gap:var(--s3);margin-top:var(--s4)}
+.carousel{grid-area:banner;min-height:330px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(120deg,#f4f7f5,#d9e3df 55%,#e07a4f)}
+.carousel-art{position:absolute;inset:0}
+.carousel-art svg{width:100%;height:100%}
+.carousel-copy{position:relative;z-index:2;padding:var(--s6);max-width:70%}
+.carousel-copy h2{margin:var(--s2) 0;font-size:34px;color:#e07a4f;line-height:1.25}
+.carousel-copy p{margin:0 0 var(--s4);color:#e07a4f;font-size:14px}
+.carousel-copy button{border:0;border-radius:var(--radius-pill);background:var(--primary);color:#ffffff;padding:8px 22px;font-weight:700}
+.carousel-dots{position:absolute;bottom:var(--s3);left:50%;transform:translateX(-50%);display:flex;gap:var(--s2);z-index:3}
+.carousel-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#ffffff;padding:0}
+.carousel-dots button.on{width:26px;border-radius:var(--radius-pill);background:var(--primary)}
+.carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:56px;border:0;background:#16333a;color:#ffffff;font-size:22px;z-index:3}
+.car-prev{left:0;border-radius:0 var(--radius-pill) var(--radius-pill) 0}
+.car-next{right:0;border-radius:var(--radius-pill) 0 0 var(--radius-pill)}
+.promos{grid-area:promos;display:flex;flex-direction:column;gap:var(--s3)}
+.promo{border-radius:10px;padding:var(--s4);flex:1;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.promo-1{background:linear-gradient(135deg,#5c757b,#d9e3df)}
+.promo-2{background:linear-gradient(135deg,#e07a4f,#e07a4f)}
+.promo h4{margin:0;font-size:17px}
+.promo p{margin:4px 0 var(--s3);font-size:12px;opacity:.86}
+.promo button{align-self:flex-start;border:0;background:#ffffff;color:var(--ink);border-radius:var(--radius-pill);padding:5px 12px;font-size:12px;font-weight:700}
+.promo svg{position:absolute;right:-12px;bottom:-12px;width:110px;height:110px;opacity:.18}
+
+/* 视频网格 */
+.video-section{margin-top:var(--s5)}
+.section-head{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s3)}
+.section-head h2{margin:0;font-size:20px}
+.section-head nav{display:flex;gap:var(--s2)}
+.section-head nav a{padding:4px 12px;border-radius:var(--radius-pill);color:var(--muted)}
+.section-head nav a.on{background:var(--surface);color:var(--primary);font-weight:700}
+.section-head .tail{margin-left:auto;color:var(--muted);font-size:12px}
+.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4) var(--s3)}
+.vcard{min-width:0}
+.vthumb{aspect-ratio:16/9;border-radius:var(--radius);position:relative;overflow:hidden;display:grid;place-items:center;color:#ffffff;background:linear-gradient(135deg,#e07a4f,#e07a4f)}
+.vthumb svg{width:52%;height:52%;opacity:.9}
+.vthumb .dur{position:absolute;right:6px;bottom:6px;background:#16333a;color:#ffffff;border-radius:3px;padding:1px 5px;font-size:11px}
+.vthumb .views{position:absolute;left:6px;bottom:6px;color:#ffffff;font-size:11px;text-shadow:0 1px 3px #16333a}
+.ta{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.tb{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.tc{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.td{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.te{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.vtitle{font-size:13px;font-weight:600;line-height:1.45;height:38px;margin-top:var(--s2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vmeta{display:flex;align-items:center;gap:var(--s2);color:var(--muted);font-size:11px;margin-top:var(--s1)}
+.vmeta .up{display:flex;align-items:center;gap:3px;overflow:hidden;white-space:nowrap}
+.vmeta .up i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#e07a4f);flex:none}
+.vmeta .stat{margin-left:auto;white-space:nowrap}
+
+/* 分区推荐 */
+.zones{margin-top:var(--s5);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:var(--s4)}
+.zgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3)}
+.zcard{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#ffffff}
+.zcover{height:88px;display:grid;place-items:center;color:#ffffff;background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.zcover svg{width:42px;height:42px}
+.zcard:nth-child(2n) .zcover{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.zcard:nth-child(3n) .zcover{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.zcard:nth-child(5n) .zcover{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+.zname{padding:var(--s2);font-size:12px}
+.zname span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+
+/* 直播入口 */
+.live{margin-top:var(--s5)}
+.lgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3)}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.lcover{aspect-ratio:16/9;display:grid;place-items:center;color:#ffffff;background:linear-gradient(135deg,#d9e3df,#e07a4f);position:relative}
+.lcover svg{width:46px;height:46px}
+.lbadge{position:absolute;left:var(--s2);top:var(--s2);background:var(--primary);color:#ffffff;border-radius:3px;padding:1px 6px;font-size:10px}
+.lpeople{position:absolute;right:var(--s2);top:var(--s2);background:#16333a;color:#ffffff;border-radius:3px;padding:1px 6px;font-size:10px}
+.linfo{padding:var(--s2)}
+.linfo b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linfo span{color:var(--muted);font-size:11px}
+
+/* 页脚 */
+.footer{background:var(--surface);border-top:1px solid var(--line);margin-top:var(--s6);padding:var(--s5) 0}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+.fcol h5{margin:0 0 var(--s2);font-size:14px}
+.fcol a{display:block;color:var(--muted);font-size:12px;padding:2px 0}
+.fcopy{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:var(--s5);padding-top:var(--s4)}
+
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:var(--s2);background:#16333a;color:#ffffff;padding:var(--s2) var(--s3);border-radius:var(--radius-pill);box-shadow:0 8px 24px #16333a;font-size:12px}
+.variant-switcher button{border:0;background:#ffffff;color:#ffffff;border-radius:var(--radius-pill);padding:5px 12px}
+.variant-switcher button:hover{background:var(--primary)}
+.variant-switcher span{min-width:120px;text-align:center;white-space:nowrap}
+
+/* 结构变体 */
+html[data-variant="A"] .carousel-wrap{grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"banner promos"}
+html[data-variant="B"] .carousel-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "promos"}
+html[data-variant="B"] .promos{flex-direction:row}
+html[data-variant="B"] .vgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s4)}
+html[data-variant="B"] .vthumb svg{width:42%;height:42%}
+html[data-variant="B"] .zgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-variant="B"] .lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-variant="B"] .channels .wrap{flex-wrap:wrap;height:auto;padding:var(--s2) 0}
+html[data-variant="C"] .carousel-wrap{grid-template-columns:260px minmax(0,1fr);grid-template-areas:"promos banner"}
+html[data-variant="C"] .carousel{min-height:380px}
+html[data-variant="C"] .carousel-copy h2{font-size:42px}
+html[data-variant="C"] .vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-variant="C"] .zgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2)}
+html[data-variant="C"] .zcover{height:64px}
+html[data-variant="C"] .zname span{display:none}
+html[data-variant="C"] .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="C"] .topbar .topnav{display:none}
+html[data-variant="C"] .footer .fcols{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1000px){
+ .carousel-wrap,.carousel-wrap[style]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"banner" "promos"!important}
+ .vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lgrid,.zgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .topnav{display:none}
+}
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="bl-tv" viewBox="0 0 100 100"><rect x="12" y="26" width="76" height="54" rx="8" fill="currentColor"></rect><path d="M36 16 50 26 64 16" fill="none" stroke="currentColor" stroke-width="7"></path><circle cx="50" cy="52" r="14" fill="#ffffff" opacity=".4"></circle></symbol><symbol id="bl-search" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="currentColor" stroke-width="8"></circle><path d="m62 62 24 24" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path></symbol><symbol id="bl-bell" viewBox="0 0 100 100"><path d="M28 68h44l-6-10V44a16 16 0 0 0-32 0v14z" fill="currentColor"></path><path d="M44 76a6 6 0 0 0 12 0" fill="none" stroke="currentColor" stroke-width="6"></path></symbol><symbol id="bl-star" viewBox="0 0 100 100"><path d="m50 12 11 26 28 3-21 19 6 28-24-14-24 14 6-28L11 41l28-3z" fill="currentColor"></path></symbol><symbol id="bl-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="7"></circle><path d="M50 28v24l16 10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path></symbol><symbol id="bl-play" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="currentColor" opacity=".9"></circle><path d="m42 32 28 18-28 18z" fill="#ffffff"></path></symbol><symbol id="bl-live" viewBox="0 0 100 100"><circle cx="50" cy="50" r="12" fill="#ffffff"></circle><path d="M32 32a26 26 0 0 0 0 36M68 32a26 26 0 0 1 0 36M20 20a44 44 0 0 0 0 60M80 20a44 44 0 0 1 0 60" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"></path></symbol><symbol id="bl-music" viewBox="0 0 100 100"><circle cx="32" cy="72" r="14" fill="currentColor"></circle><circle cx="72" cy="64" r="14" fill="currentColor"></circle><path d="M46 72V26l40-8v46" fill="none" stroke="currentColor" stroke-width="7"></path></symbol><symbol id="bl-game" viewBox="0 0 100 100"><rect x="14" y="34" width="72" height="42" rx="14" fill="currentColor"></rect><path d="M32 48v16M24 56h16M64 52h4M72 60h4" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path></symbol><symbol id="bl-book" viewBox="0 0 100 100"><path d="M20 22h30a10 10 0 0 1 10 10v50a10 10 0 0 0-10-10H20z" fill="currentColor"></path><path d="M80 22H50a10 10 0 0 0-10 10v50a10 10 0 0 1 10-10h30z" fill="currentColor" opacity=".7"></path></symbol><symbol id="bl-heart" viewBox="0 0 100 100"><path d="M50 82C22 64 12 50 12 38a20 20 0 0 1 38-10 20 20 0 0 1 38 10c0 12-10 26-38 44z" fill="currentColor"></path></symbol></svg>
+
+<header class="topbar" data-pid="bl-topbar"><div class="wrap">
+  <a href="#" class="bl-logo" data-pid="bl-logo"><svg aria-hidden="true"><use href="#bl-tv"></use></svg>视频站</a>
+  <nav class="topnav" data-pid="bl-topnav"><a href="#" class="act" data-pid="bl-nav-1" style="font-weight: 800; position: relative; top: 1px;">首页</a><a href="#" data-pid="bl-nav-2" style="font-weight: 500;">番剧 ·</a><a href="#" data-pid="bl-nav-3">直播</a><a href="#" data-pid="bl-nav-4">游戏中心</a><a href="#" data-pid="bl-nav-5">会员购</a><a href="#" data-pid="bl-nav-6">社区中心</a></nav>
+  <form class="searchform" data-pid="bl-search-form" onsubmit="return false" style="border-color: #0b6e75;"><input type="text" value="夏日旅行 vlog" aria-label="搜索视频" data-pid="bl-search-input"><button type="submit" aria-label="搜索" data-pid="bl-search-btn"><svg aria-hidden="true"><use href="#bl-search"></use></svg></button></form>
+  <div class="toptools" data-pid="bl-toptools">
+    <a href="#" data-pid="bl-tool-message"><svg aria-hidden="true"><use href="#bl-bell"></use></svg>消息</a>
+    <a href="#" data-pid="bl-tool-fav"><svg aria-hidden="true"><use href="#bl-star"></use></svg>收藏</a>
+    <a href="#" data-pid="bl-tool-history"><svg aria-hidden="true"><use href="#bl-clock"></use></svg>历史</a>
+    <a href="#" data-pid="bl-tool-profile"><span class="bl-avatar" data-pid="bl-avatar">UP</span></a>
+  </div>
+  <button type="button" class="uploadbtn" data-pid="bl-upload">投稿</button>
+</div></header>
+
+<nav class="channels" data-pid="bl-channels"><div class="wrap">
+  <a href="#" class="on" data-pid="bl-channel-1">推荐</a><a href="#" data-pid="bl-channel-2">热门</a><a href="#" data-pid="bl-channel-3">动画</a><a href="#" data-pid="bl-channel-4">番剧</a><a href="#" data-pid="bl-channel-5">国创</a><a href="#" data-pid="bl-channel-6">音乐</a><a href="#" data-pid="bl-channel-7">舞蹈</a><a href="#" data-pid="bl-channel-8">游戏</a><a href="#" data-pid="bl-channel-9">知识</a><a href="#" data-pid="bl-channel-10">科技</a><a href="#" data-pid="bl-channel-11">运动</a><a href="#" data-pid="bl-channel-12">汽车</a><a href="#" data-pid="bl-channel-13">生活</a><a href="#" data-pid="bl-channel-14">美食</a><a href="#" data-pid="bl-channel-15">影视</a><a href="#" class="more" data-pid="bl-channel-more">更多 ▾</a>
+</div></nav>
+
+<div class="wrap">
+  <section class="carousel-wrap" data-pid="bl-carousel-wrap">
+    <div class="carousel" data-pid="bl-carousel">
+      <div class="carousel-art" data-pid="bl-carousel-art"><svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="830" cy="70" r="180" fill="#ffffff" opacity=".26"></circle><circle cx="760" cy="320" r="140" fill="#ffffff" opacity=".2"></circle><path d="M620 320 730 110l150 210z" fill="#ffffff" opacity=".2"></path><rect x="700" y="150" width="190" height="130" rx="18" fill="#ffffff" opacity=".26"></rect></svg></div>
+      <button type="button" class="carousel-nav car-prev" aria-label="上一张" data-pid="bl-car-prev">‹</button>
+      <div class="carousel-copy" data-pid="bl-carousel-copy"><span data-pid="bl-carousel-kicker">每周精选 · 第 24 期</span><h2 data-pid="bl-carousel-title">发现好内容 从这里开始</h2><p data-pid="bl-carousel-desc">动画、游戏、知识与生活，为你精选本周热门作品</p><button type="button" data-pid="bl-carousel-cta">立即查看</button></div>
+      <button type="button" class="carousel-nav car-next" aria-label="下一张" data-pid="bl-car-next">›</button>
+      <div class="carousel-dots" data-pid="bl-carousel-dots"><button type="button" class="on" aria-label="第1张" data-pid="bl-dot-1"></button><button type="button" aria-label="第2张" data-pid="bl-dot-2"></button><button type="button" aria-label="第3张" data-pid="bl-dot-3"></button><button type="button" aria-label="第4张" data-pid="bl-dot-4"></button></div>
+    </div>
+    <div class="promos" data-pid="bl-promos">
+      <div class="promo promo-1" data-pid="bl-promo-1"><div><h4>会员专属福利</h4><p>每月精选片单 · 抢先看</p><button type="button" data-pid="bl-promo-btn-1">查看详情</button></div><svg aria-hidden="true"><use href="#bl-star"></use></svg></div>
+      <div class="promo promo-2" data-pid="bl-promo-2"><div><h4>创作者激励计划</h4><p>发布作品参与活动赢奖励</p><button type="button" data-pid="bl-promo-btn-2">立即参与</button></div><svg aria-hidden="true"><use href="#bl-heart"></use></svg></div>
+    </div>
+  </section>
+
+  <section class="video-section" data-pid="bl-videos">
+    <div class="section-head" data-pid="bl-video-head"><h2 data-pid="bl-video-title">为你推荐</h2><nav data-pid="bl-video-tabs"><a href="#" class="on" data-pid="bl-vtab-1">推荐</a><a href="#" data-pid="bl-vtab-2">热门</a><a href="#" data-pid="bl-vtab-3">追更</a></nav><a href="#" class="tail" data-pid="bl-video-refresh">换一换 ↻</a></div>
+    <div class="vgrid" data-pid="bl-vgrid">
+      <article class="vcard" data-pid="bl-video-1"><div class="vthumb ta" data-pid="bl-vthumb-1"><svg aria-hidden="true"><use href="#bl-play"></use></svg><span class="dur">12:36</span><span class="views">▶ 32.1万</span></div><div class="vtitle" data-pid="bl-vtitle-1">一个人去海边旅行是什么体验？三日vlog完整记录</div><div class="vmeta" data-pid="bl-vmeta-1"><span class="up"><i></i>旅行的阿文</span><span class="stat">💬 2,318</span></div></article>
+      <article class="vcard" data-pid="bl-video-2"><div class="vthumb tb" data-pid="bl-vthumb-2"><svg aria-hidden="true"><use href="#bl-music"></use></svg><span class="dur">04:18</span><span class="views">▶ 18.6万</span></div><div class="vtitle" data-pid="bl-vtitle-2">夏日歌单 | 适合傍晚散步的十首轻音乐</div><div class="vmeta" data-pid="bl-vmeta-2"><span class="up"><i></i>声音收藏家</span><span class="stat">💬 1,024</span></div></article>
+      <article class="vcard" data-pid="bl-video-3"><div class="vthumb tc" data-pid="bl-vthumb-3"><svg aria-hidden="true"><use href="#bl-game"></use></svg><span class="dur">21:05</span><span class="views">▶ 56.3万</span></div><div class="vtitle" data-pid="bl-vtitle-3">新手也能看懂的独立游戏通关流程解说</div><div class="vmeta" data-pid="bl-vmeta-3"><span class="up"><i></i>游戏小课堂</span><span class="stat">💬 4,107</span></div></article>
+      <article class="vcard" data-pid="bl-video-4"><div class="vthumb td" data-pid="bl-vthumb-4"><svg aria-hidden="true"><use href="#bl-book"></use></svg><span class="dur">09:42</span><span class="views">▶ 9.8万</span></div><div class="vtitle" data-pid="bl-vtitle-4">十分钟搞懂基础物理：从力学到能量守恒</div><div class="vmeta" data-pid="bl-vmeta-4"><span class="up"><i></i>知识放大镜</span><span class="stat">💬 876</span></div></article>
+      <article class="vcard" data-pid="bl-video-5"><div class="vthumb te" data-pid="bl-vthumb-5"><svg aria-hidden="true"><use href="#bl-heart"></use></svg><span class="dur">07:56</span><span class="views">▶ 12.4万</span></div><div class="vtitle" data-pid="bl-vtitle-5">周末在家做一顿简单又好吃的夏日晚餐</div><div class="vmeta" data-pid="bl-vmeta-5"><span class="up"><i></i>厨房日记</span><span class="stat">💬 1,562</span></div></article>
+      <article class="vcard" data-pid="bl-video-6"><div class="vthumb ta" data-pid="bl-vthumb-6"><svg aria-hidden="true"><use href="#bl-tv"></use></svg><span class="dur">15:20</span><span class="views">▶ 24.7万</span></div><div class="vtitle" data-pid="bl-vtitle-6">动画短片赏析：那些藏在细节里的温柔表达</div><div class="vmeta" data-pid="bl-vmeta-6"><span class="up"><i></i>影像笔记</span><span class="stat">💬 2,015</span></div></article>
+      <article class="vcard" data-pid="bl-video-7"><div class="vthumb tb" data-pid="bl-vthumb-7"><svg aria-hidden="true"><use href="#bl-play"></use></svg><span class="dur">06:33</span><span class="views">▶ 41.2万</span></div><div class="vtitle" data-pid="bl-vtitle-7">城市骑行路线分享：沿河一路到郊外公园</div><div class="vmeta" data-pid="bl-vmeta-7"><span class="up"><i></i>骑行日常</span><span class="stat">💬 3,486</span></div></article>
+      <article class="vcard" data-pid="bl-video-8"><div class="vthumb tc" data-pid="bl-vthumb-8"><svg aria-hidden="true"><use href="#bl-game"></use></svg><span class="dur">28:14</span><span class="views">▶ 73.5万</span></div><div class="vtitle" data-pid="bl-vtitle-8">经典关卡回顾：十年前的游戏为什么还好玩</div><div class="vmeta" data-pid="bl-vmeta-8"><span class="up"><i></i>复古玩家</span><span class="stat">💬 5,902</span></div></article>
+      <article class="vcard" data-pid="bl-video-9"><div class="vthumb td" data-pid="bl-vthumb-9"><svg aria-hidden="true"><use href="#bl-music"></use></svg><span class="dur">03:48</span><span class="views">▶ 6.3万</span></div><div class="vtitle" data-pid="bl-vtitle-9">用简易乐器翻奏一首夏日主题曲</div><div class="vmeta" data-pid="bl-vmeta-9"><span class="up"><i></i>音乐角落</span><span class="stat">💬 642</span></div></article>
+      <article class="vcard" data-pid="bl-video-10"><div class="vthumb te" data-pid="bl-vthumb-10"><svg aria-hidden="true"><use href="#bl-book"></use></svg><span class="dur">11:27</span><span class="views">▶ 15.9万</span></div><div class="vtitle" data-pid="bl-vtitle-10">摄影入门：手机也能拍出电影感画面</div><div class="vmeta" data-pid="bl-vmeta-10"><span class="up"><i></i>光影实验室</span><span class="stat">💬 1,338</span></div></article>
+    </div>
+  </section>
+
+  <section class="zones" data-pid="bl-zones">
+    <div class="section-head" data-pid="bl-zone-head"><h2 data-pid="bl-zone-title">分区推荐</h2><a href="#" class="tail" data-pid="bl-zone-change">换一换 ↻</a></div>
+    <div class="zgrid" data-pid="bl-zgrid">
+      <a href="#" class="zcard" data-pid="bl-zone-1"><div class="zcover"><svg aria-hidden="true"><use href="#bl-tv"></use></svg></div><div class="zname">动画<span>新番连载中</span></div></a>
+      <a href="#" class="zcard" data-pid="bl-zone-2"><div class="zcover"><svg aria-hidden="true"><use href="#bl-music"></use></svg></div><div class="zname">音乐<span>原创热门</span></div></a>
+      <a href="#" class="zcard" data-pid="bl-zone-3"><div class="zcover"><svg aria-hidden="true"><use href="#bl-game"></use></svg></div><div class="zname">游戏<span>赛事直播</span></div></a>
+      <a href="#" class="zcard" data-pid="bl-zone-4"><div class="zcover"><svg aria-hidden="true"><use href="#bl-book"></use></svg></div><div class="zname">知识<span>科普课堂</span></div></a>
+      <a href="#" class="zcard" data-pid="bl-zone-5"><div class="zcover"><svg aria-hidden="true"><use href="#bl-heart"></use></svg></div><div class="zname">生活<span>日常分享</span></div></a>
+      <a href="#" class="zcard" data-pid="bl-zone-6"><div class="zcover"><svg aria-hidden="true"><use href="#bl-play"></use></svg></div><div class="zname">影视<span>解说剪辑</span></div></a>
+    </div>
+  </section>
+
+  <section class="live" data-pid="bl-live">
+    <div class="section-head" data-pid="bl-live-head"><h2 data-pid="bl-live-title">直播中</h2><nav data-pid="bl-live-tabs"><a href="#" class="on" data-pid="bl-ltab-1">全部</a><a href="#" data-pid="bl-ltab-2">网游</a><a href="#" data-pid="bl-ltab-3">手游</a><a href="#" data-pid="bl-ltab-4">娱乐</a></nav><a href="#" class="tail" data-pid="bl-live-more">查看全部直播 ›</a></div>
+    <div class="lgrid" data-pid="bl-lgrid">
+      <a href="#" class="lcard" data-pid="bl-live-1"><div class="lcover" data-pid="bl-lcover-1"><svg aria-hidden="true"><use href="#bl-live"></use></svg><span class="lbadge">直播中</span><span class="lpeople">1.2万</span></div><div class="linfo" data-pid="bl-liveinfo-1"><b>晚间聊天室 · 聊聊今天</b><span>主播：小满</span></div></a>
+      <a href="#" class="lcard" data-pid="bl-live-2"><div class="lcover" data-pid="bl-lcover-2"><svg aria-hidden="true"><use href="#bl-game"></use></svg><span class="lbadge">直播中</span><span class="lpeople">8,436</span></div><div class="linfo" data-pid="bl-liveinfo-2"><b>休闲游戏夜 · 一起上分</b><span>主播：阿泽</span></div></a>
+      <a href="#" class="lcard" data-pid="bl-live-3"><div class="lcover" data-pid="bl-lcover-3"><svg aria-hidden="true"><use href="#bl-music"></use></svg><span class="lbadge">直播中</span><span class="lpeople">6,105</span></div><div class="linfo" data-pid="bl-liveinfo-3"><b>点歌时间 · 安静听歌</b><span>主播：声控台</span></div></a>
+      <a href="#" class="lcard" data-pid="bl-live-4"><div class="lcover" data-pid="bl-lcover-4"><svg aria-hidden="true"><use href="#bl-heart"></use></svg><span class="lbadge">直播中</span><span class="lpeople">3,218</span></div><div class="linfo" data-pid="bl-liveinfo-4"><b>手作日常 · 一起做小手工</b><span>主播：木木</span></div></a>
+      <a href="#" class="lcard" data-pid="bl-live-5"><div class="lcover" data-pid="bl-lcover-5"><svg aria-hidden="true"><use href="#bl-book"></use></svg><span class="lbadge">直播中</span><span class="lpeople">2,907</span></div><div class="linfo" data-pid="bl-liveinfo-5"><b>自习陪伴 · 专注一小时</b><span>主播：学习搭子</span></div></a>
+    </div>
+  </section>
+</div>
+
+<footer class="footer" data-pid="bl-footer"><div class="wrap">
+  <div class="fcols">
+    <div class="fcol" data-pid="bl-fcol-1"><h5>关于我们</h5><a href="#">关于站点</a><a href="#">加入我们</a><a href="#">联系方式</a><a href="#">用户协议</a></div>
+    <div class="fcol" data-pid="bl-fcol-2"><h5>创作中心</h5><a href="#">投稿指南</a><a href="#">创作激励</a><a href="#">版权声明</a><a href="#">帮助中心</a></div>
+    <div class="fcol" data-pid="bl-fcol-3"><h5>社区规范</h5><a href="#">社区公约</a><a href="#">举报指南</a><a href="#">未成年人保护</a><a href="#">隐私政策</a></div>
+    <div class="fcol" data-pid="bl-fcol-4"><h5>友情链接</h5><a href="#">合作伙伴</a><a href="#">开发者平台</a><a href="#">周边商城</a><a href="#">网站地图</a></div>
+  </div>
+  <div class="fcopy" data-pid="bl-copyright">原型演示页面 · 占位内容 · 仅用于界面结构验证</div>
+</div></footer>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · 五列视频</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · 五列视频',B:'B · 三列大卡',C:'C · 轮播反置'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var label=document.getElementById('variant-label');
+    if(label) label.textContent=labels[v]||v;
+    var p=new URLSearchParams(location.search);
+    p.set('variant',v);
+    history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);
+  }
+  var initial=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial)>=0?initial:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+})();
+</script>
+
+
+<visbug-offscreen-label id="↑" style="--top: 1rem; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 3&quot;; --hover-text: &quot;\00a0 offscreen label: a&quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-bilibili-home-1"></i><i data-pid="ds-token-cn-bilibili-home-2"></i><i data-pid="ds-token-cn-bilibili-home-3"></i><i data-pid="ds-token-cn-bilibili-home-4"></i><i data-pid="ds-token-cn-bilibili-home-5"></i><i data-pid="ds-token-cn-bilibili-home-6"></i><i data-pid="ds-token-cn-bilibili-home-7"></i><i data-pid="ds-token-cn-bilibili-home-8"></i></div></body><omp-overlay></omp-overlay></html>

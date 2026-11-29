@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product detail · offline prototype</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--paper); }
+button, input, select { font: inherit; }
+button { cursor: pointer; border: 0; background: none; color: inherit; }
+.icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--muted); }
+.tiny { font-size: 12px; }
+.stars { color: #e07a4f; letter-spacing: 1px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* Top bar + search */
+.amz-topbar { background: #16333a; color: #ffffff; display: flex; align-items: center; gap: var(--s4); padding: var(--s2) var(--s5); min-height: 54px; }
+.amz-logo { font-size: 22px; font-weight: 800; letter-spacing: -.5px; white-space: nowrap; }
+.amz-logo span { color: #e07a4f; }
+.amz-deliver { display: flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; }
+.amz-deliver strong { font-size: 13px; }
+.amz-top-links { margin-left: auto; display: flex; gap: var(--s4); font-size: 13px; }
+.amz-top-link { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.amz-searchrow { background: var(--surface); border-bottom: 1px solid var(--line); padding: var(--s3) var(--s5); display: flex; gap: var(--s4); align-items: center; }
+.amz-search { display: flex; flex: 1; max-width: 760px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.amz-category { border: 0; border-right: 1px solid var(--line); background: var(--paper); padding: 0 var(--s2); color: var(--muted); font-size: 13px; }
+.amz-search input { flex: 1; min-width: 0; border: 0; outline: none; padding: 0 var(--s3); }
+.amz-search-btn { background: #e07a4f; color: #16333a; padding: 0 var(--s4); font-weight: 700; }
+.amz-mini-links { display: flex; gap: var(--s4); font-size: 13px; color: var(--muted); }
+
+/* Breadcrumb */
+.amz-breadcrumb { max-width: 1240px; margin: 0 auto; padding: var(--s3) var(--s5); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.amz-breadcrumb a { color: var(--primary); text-decoration: none; }
+.amz-nav-strip { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.amz-nav-strip-inner { max-width: 1240px; margin: 0 auto; padding: 0 var(--s5); display: flex; gap: var(--s5); font-size: 13px; }
+.amz-nav-link { padding: var(--s3) 0; border-bottom: 2px solid transparent; }
+.amz-nav-link.active { border-color: #e07a4f; font-weight: 700; }
+
+/* Main layout */
+.amz-layout { max-width: 1240px; margin: var(--s4) auto; padding: 0 var(--s5); display: grid; grid-template-columns: minmax(0,1fr) 320px; grid-template-areas: "gallery buy" "details buy" "reviews reviews" "recs recs"; gap: var(--s4); align-items: start; }
+.amz-gallery { grid-area: gallery; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.amz-buy { grid-area: buy; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.amz-details { grid-area: details; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.amz-reviews { grid-area: reviews; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.amz-recs { grid-area: recs; }
+.amz-section-title { font-size: 20px; font-weight: 700; margin: 0 0 var(--s4); }
+
+/* Gallery */
+.amz-main-image { aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+.amz-main-image svg { display: block; width: 100%; height: 100%; }
+.amz-thumbs { display: flex; gap: var(--s2); margin-top: var(--s3); }
+.amz-thumb { width: 62px; height: 62px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; padding: 2px; background: var(--surface); }
+.amz-thumb.active { border: 2px solid #e07a4f; }
+.amz-thumb svg { width: 100%; height: 100%; display: block; }
+
+/* Buy box */
+.amz-title { font-size: 22px; line-height: 1.3; margin: 0 0 var(--s2); }
+.amz-rating { display: flex; align-items: center; gap: var(--s2); font-size: 13px; margin-bottom: var(--s3); }
+.amz-price { font-size: 28px; font-weight: 600; margin: var(--s3) 0 2px; }
+.amz-tax { color: var(--muted); font-size: 12px; }
+.amz-bullets { margin: var(--s3) 0; padding-left: 18px; line-height: 1.8; }
+.amz-option-label { font-weight: 700; margin-top: var(--s4); margin-bottom: var(--s2); }
+.amz-options { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.amz-option { border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 12px; background: var(--surface); font-size: 13px; }
+.amz-option.active { border: 2px solid #e07a4f; background: #f4f7f5; }
+.amz-qty { border: 1px solid var(--line); border-radius: var(--radius); display: inline-flex; align-items: center; height: 36px; }
+.amz-qty button { padding: 6px 12px; }
+.amz-qty span { min-width: 28px; text-align: center; }
+.amz-add { width: 100%; background: #e07a4f; border-radius: var(--radius-pill); padding: 10px; font-weight: 700; margin-top: var(--s3); }
+.amz-buy-now { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 10px; font-weight: 600; margin-top: var(--s2); background: var(--surface); }
+.amz-delivery { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); font-size: 13px; line-height: 1.9; }
+
+/* Detail table */
+.amz-spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.amz-spec-table td { padding: 9px var(--s2); border-bottom: 1px solid var(--line); }
+.amz-spec-table td:first-child { width: 38%; color: var(--muted); font-weight: 600; }
+.amz-spec-table tr:last-child td { border-bottom: 0; }
+
+/* Reviews */
+.amz-review-summary { display: flex; gap: var(--s5); align-items: center; border-bottom: 1px solid var(--line); padding-bottom: var(--s4); margin-bottom: var(--s4); }
+.amz-big-rating { font-size: 40px; font-weight: 700; }
+.amz-bars { flex: 1; max-width: 320px; }
+.amz-bar-row { display: flex; align-items: center; gap: var(--s2); font-size: 12px; color: var(--muted); }
+.amz-bar-track { height: 8px; background: var(--paper); border-radius: var(--radius-pill); flex: 1; overflow: hidden; }
+.amz-bar-fill { height: 100%; background: #e07a4f; }
+.amz-review { border-bottom: 1px solid var(--line); padding: var(--s3) 0; }
+.amz-review:last-child { border-bottom: 0; }
+.amz-review-head { display: flex; gap: var(--s2); align-items: center; font-size: 13px; }
+.amz-review-body { margin-top: var(--s2); }
+.amz-review-actions { display: flex; gap: var(--s4); color: var(--muted); font-size: 12px; margin-top: var(--s2); }
+
+/* Recommendations */
+.amz-rec-heading { font-size: 20px; font-weight: 700; margin: var(--s5) 0 var(--s3); }
+.amz-rec-row { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: var(--s3); }
+.amz-rec-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
+.amz-rec-thumb { aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
+.amz-rec-thumb svg { width: 100%; height: 100%; display: block; }
+.amz-rec-name { font-size: 13px; font-weight: 600; margin-top: var(--s2); line-height: 1.3; }
+.amz-rec-price { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+/* Variant switcher */
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: var(--s2); background: var(--ink); color: #ffffff; padding: 6px 10px; border-radius: var(--radius-pill); box-shadow: 0 6px 20px #16333a; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: var(--radius-pill); }
+.variant-switcher span { padding: 0 var(--s2); white-space: nowrap; }
+
+html[data-variant="A"] .amz-layout { grid-template-columns: minmax(0,1fr) 320px; grid-template-areas: "gallery buy" "details buy" "reviews reviews" "recs recs"; }
+/* Variant B: gallery becomes horizontal filmstrip; details beside sticky buy box */
+html[data-variant="B"] .amz-layout { grid-template-columns: minmax(0,1fr) 300px; grid-template-areas: "gallery gallery" "details buy" "reviews reviews" "recs recs"; }
+html[data-variant="B"] .amz-gallery { display: flex; align-items: center; gap: var(--s4); }
+html[data-variant="B"] .amz-main-image { width: 60%; aspect-ratio: 16/9; flex: none; }
+html[data-variant="B"] .amz-thumbs { flex: 1; margin-top: 0; display: grid; grid-template-columns: repeat(2,1fr); }
+html[data-variant="B"] .amz-thumb { width: 100%; height: 70px; }
+html[data-variant="B"] .amz-buy { position: sticky; top: var(--s4); }
+html[data-variant="B"] .amz-review-summary { flex-direction: column; align-items: flex-start; gap: var(--s3); }
+html[data-variant="B"] .amz-rec-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+html[data-variant="B"] .amz-searchrow { padding: var(--s2) var(--s4); }
+
+/* Variant C: single column with two-column spec/review band and grid recommendations */
+html[data-variant="C"] .amz-layout { grid-template-columns: 1fr; grid-template-areas: "gallery" "buy" "details" "reviews" "recs"; max-width: 900px; }
+html[data-variant="C"] .amz-gallery { display: grid; grid-template-columns: 1fr 120px; gap: var(--s3); }
+html[data-variant="C"] .amz-thumbs { flex-direction: column; margin-top: 0; }
+html[data-variant="C"] .amz-thumb { width: 100%; height: 80px; }
+html[data-variant="C"] .amz-buy { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+html[data-variant="C"] .amz-buy > .amz-buy-head { grid-column: 1 / -1; }
+html[data-variant="C"] .amz-add, html[data-variant="C"] .amz-buy-now { grid-column: 1 / -1; }
+html[data-variant="C"] .amz-spec-table { font-size: 14px; }
+html[data-variant="C"] .amz-rec-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .amz-topbar { flex-wrap: wrap; }
+html[data-variant="C"] .amz-search { order: 3; flex-basis: 100%; max-width: none; }
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="amz-topbar" data-pid="amz-topbar">
+  <div class="amz-logo" data-pid="amz-logo">Shop<span>Zone</span></div>
+  <button class="amz-deliver" data-pid="amz-deliver" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 1114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><span class="tiny muted">Deliver to</span><br><strong>Demo City 10001</strong></span></button>
+  <nav class="amz-top-links" data-pid="amz-top-links">
+    <button class="amz-top-link" data-pid="amz-account" type="button">Hello, sign in<br><strong>Account &amp; Lists</strong></button>
+    <button class="amz-top-link" data-pid="amz-orders" type="button"><span class="tiny muted">Returns</span><br><strong>&amp; Orders</strong></button>
+    <button class="amz-top-link" data-pid="amz-cart" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4h2l3 12h11l2-8H6"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><strong>Cart 2</strong></button>
+  </nav>
+</header>
+
+<div class="amz-searchrow" data-pid="amz-search-row">
+  <form class="amz-search" data-pid="amz-search" onsubmit="return false" style="border-color: #0b6e75;">
+    <select class="amz-category" data-pid="amz-search-category" aria-label="Category"><option>All</option><option>Home</option><option>Lighting</option><option>Electronics</option></select>
+    <input type="text" value="modular desk lamp" aria-label="Search products">
+    <button class="amz-search-btn" data-pid="amz-search-submit" type="submit"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+  </form>
+  <div class="amz-mini-links" data-pid="amz-mini-links"><button data-pid="amz-mini-today" type="button" style="font-weight: 500; position: relative; top: 1px;">Today's deals</button><button data-pid="amz-mini-support" type="button" style="font-weight: 500;">Support·</button><button data-pid="amz-mini-sell" type="button">Sell</button></div>
+</div>
+
+<nav class="amz-breadcrumb" data-pid="amz-breadcrumb"><a href="#">Home</a><span>›</span><a href="#">Home &amp; Kitchen</a><span>›</span><a href="#">Lighting</a><span>›</span><span>Desk Lamps</span></nav>
+<nav class="amz-nav-strip" data-pid="amz-nav-strip"><div class="amz-nav-strip-inner"><button class="amz-nav-link active" data-pid="amz-nav-detail" type="button">Product detail</button><button class="amz-nav-link" data-pid="amz-nav-specs" type="button">Specifications</button><button class="amz-nav-link" data-pid="amz-nav-reviews" type="button">Reviews</button><button class="amz-nav-link" data-pid="amz-nav-related" type="button">Related items</button></div></nav>
+
+<div class="amz-layout" data-pid="amz-layout">
+  <section class="amz-gallery" data-pid="amz-gallery">
+    <div class="amz-main-image" data-pid="amz-main-image"><svg viewBox="0 0 400 320"><rect width="400" height="320" fill="#f4f7f5"></rect><ellipse cx="200" cy="285" rx="120" ry="18" fill="#d9e3df"></ellipse><path d="M190 280V150h20v130" fill="#16333a"></path><ellipse cx="200" cy="278" rx="70" ry="14" fill="#5c757b"></ellipse><path d="M145 150h110l-22-70h-66z" fill="#e07a4f"></path><ellipse cx="200" cy="80" rx="26" ry="9" fill="#f4f7f5"></ellipse><path d="M175 150h50" stroke="#16333a" stroke-width="4"></path></svg></div>
+    <div class="amz-thumbs" data-pid="amz-thumbs">
+      <button class="amz-thumb active" data-pid="amz-thumb-1" type="button"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#f4f7f5"></rect><path d="M25 55V25h10v30M18 25h24l-6-14H24z" fill="#e07a4f"></path></svg></button>
+      <button class="amz-thumb" data-pid="amz-thumb-2" type="button"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#e3f2ef"></rect><circle cx="30" cy="30" r="16" fill="#d9e3df"></circle><path d="M20 30h20" stroke="#ffffff" stroke-width="4"></path></svg></button>
+      <button class="amz-thumb" data-pid="amz-thumb-3" type="button"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#e3f2ef"></rect><rect x="16" y="20" width="28" height="24" rx="4" fill="#5c757b"></rect><path d="M22 30h16" stroke="#ffffff" stroke-width="4"></path></svg></button>
+      <button class="amz-thumb" data-pid="amz-thumb-4" type="button"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#f4f7f5"></rect><rect x="14" y="24" width="32" height="20" rx="3" fill="#e07a4f"></rect><circle cx="30" cy="34" r="5" fill="#ffffff"></circle></svg></button>
+    </div>
+  </section>
+
+  <section class="amz-buy" data-pid="amz-buy-box">
+    <div class="amz-buy-head" data-pid="amz-buy-head">
+      <h1 class="amz-title">Everyday Modular Desk Lamp — Dimmable LED with Adjustable Arm</h1>
+      <div class="amz-rating"><span class="stars">★★★★☆</span><span>4.6</span><a class="link" href="#" style="color:var(--primary)">1,248 ratings</a></div>
+      <div class="amz-price">$49.90</div>
+      <div class="amz-tax">Free delivery on eligible orders ·tax included</div>
+      <ul class="amz-bullets"><li>Three color temperatures and five brightness levels</li><li>Foldable arm with 180-degree adjustment</li><li>USB-C powered, compatible with most laptop chargers</li><li>Matte finish that resists fingerprints</li></ul>
+    </div>
+    <div class="amz-option-label">Color</div>
+    <div class="amz-options" data-pid="amz-color-options"><button class="amz-option active" data-pid="amz-color-warm" type="button">Warm white</button><button class="amz-option" data-pid="amz-color-black" type="button">Charcoal</button><button class="amz-option" data-pid="amz-color-silver" type="button">Silver</button></div>
+    <div class="amz-option-label">Size</div>
+    <div class="amz-options" data-pid="amz-size-options"><button class="amz-option" data-pid="amz-size-compact" type="button">Compact</button><button class="amz-option active" data-pid="amz-size-standard" type="button">Standard</button><button class="amz-option" data-pid="amz-size-wide" type="button">Wide</button></div>
+    <div class="amz-option-label">Quantity</div>
+    <div class="amz-qty" data-pid="amz-quantity"><button data-pid="amz-qty-minus" type="button">−</button><span>1</span><button data-pid="amz-qty-plus" type="button">+</button></div>
+    <button class="amz-add" data-pid="amz-add-to-cart" type="button">Add to Cart</button>
+    <button class="amz-buy-now" data-pid="amz-buy-now" type="button">Buy Now</button>
+    <div class="amz-delivery" data-pid="amz-delivery-info"><div><strong>Free delivery</strong> · Arrives in 3–5 days</div><div><strong>Return policy</strong> · 30-day returns accepted</div><div><strong>Sold by</strong> DemoHome Official Store</div></div>
+  </section>
+
+  <section class="amz-details" data-pid="amz-details">
+    <h2 class="amz-section-title">Product details</h2>
+    <table class="amz-spec-table" data-pid="amz-spec-table"><tbody>
+      <tr><td>Brand</td><td>DemoHome</td></tr>
+      <tr><td>Model</td><td>ML-204 Standard</td></tr>
+      <tr><td>Material</td><td>Aluminium alloy, matte ABS</td></tr>
+      <tr><td>Light source</td><td>LED, 8 W, 2700–6500 K</td></tr>
+      <tr><td>Power</td><td>USB-C 5 V / 2 A</td></tr>
+      <tr><td>Adjustment</td><td>180° arm, 90° head tilt</td></tr>
+      <tr><td>Dimensions</td><td>42 × 18 × 46 cm</td></tr>
+      <tr><td>Warranty</td><td>2-year limited warranty</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="amz-reviews" data-pid="amz-reviews">
+    <h2 class="amz-section-title">Customer reviews</h2>
+    <div class="amz-review-summary" data-pid="amz-review-summary">
+      <div class="amz-big-rating">4.6<span class="tiny muted"> / 5</span><div class="stars tiny">★★★★☆</div></div>
+      <div class="amz-bars" data-pid="amz-rating-bars">
+        <div class="amz-bar-row"><span>5 star</span><div class="amz-bar-track"><div class="amz-bar-fill" style="width:72%"></div></div><span>72%</span></div>
+        <div class="amz-bar-row"><span>4 star</span><div class="amz-bar-track"><div class="amz-bar-fill" style="width:19%"></div></div><span>19%</span></div>
+        <div class="amz-bar-row"><span>3 star</span><div class="amz-bar-track"><div class="amz-bar-fill" style="width:6%"></div></div><span>6%</span></div>
+        <div class="amz-bar-row"><span>2 star</span><div class="amz-bar-track"><div class="amz-bar-fill" style="width:2%"></div></div><span>2%</span></div>
+        <div class="amz-bar-row"><span>1 star</span><div class="amz-bar-track"><div class="amz-bar-fill" style="width:1%"></div></div><span>1%</span></div>
+      </div>
+      <button class="card" data-pid="amz-write-review" type="button" style="padding:10px 16px">Write a review</button>
+    </div>
+    <div class="amz-review" data-pid="amz-review-1"><div class="amz-review-head"><span class="stars">★★★★★</span><strong>Excellent for late-night work</strong><span class="muted tiny">· Alex R. · verified purchase</span></div><div class="amz-review-body">The adjustable arm is sturdy and the warm setting is comfortable for reading. Assembly took less than five minutes.</div><div class="amz-review-actions"><button data-pid="amz-review-1-helpful" type="button">Helpful (24)</button><button data-pid="amz-review-1-comment" type="button">Comment</button></div></div>
+    <div class="amz-review" data-pid="amz-review-2"><div class="amz-review-head"><span class="stars">★★★★☆</span><strong>Good value, compact footprint</strong><span class="muted tiny">· Mia T. · verified purchase</span></div><div class="amz-review-body">Fits neatly on a small desk. I would prefer a slightly longer cable, but the light output is great for the price.</div><div class="amz-review-actions"><button data-pid="amz-review-2-helpful" type="button">Helpful (12)</button><button data-pid="amz-review-2-comment" type="button">Comment</button></div></div>
+    <div class="amz-review" data-pid="amz-review-3"><div class="amz-review-head"><span class="stars">★★★★☆</span><strong>Simple and reliable</strong><span class="muted tiny">· Jordan K.</span></div><div class="amz-review-body">Been using it for two months as a bedside lamp. The touch control responds quickly and the finish still looks new.</div><div class="amz-review-actions"><button data-pid="amz-review-3-helpful" type="button">Helpful (8)</button><button data-pid="amz-review-3-comment" type="button">Comment</button></div></div>
+  </section>
+
+  <section class="amz-recs" data-pid="amz-recommendations">
+    <div class="amz-rec-heading">Customers also viewed</div>
+    <div class="amz-rec-row" data-pid="amz-rec-row">
+      <article class="amz-rec-card" data-pid="amz-rec-1"><div class="amz-rec-thumb"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e3f2ef"></rect><rect x="25" y="30" width="50" height="45" rx="6" fill="#5c757b"></rect><path d="M35 50h30" stroke="#ffffff" stroke-width="5"></path></svg></div><div class="amz-rec-name">Compact wireless charging pad</div><div class="amz-rec-price">$24.90</div></article>
+      <article class="amz-rec-card" data-pid="amz-rec-2"><div class="amz-rec-thumb"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e3f2ef"></rect><path d="M30 70V35l20-12 20 12v35" fill="none" stroke="#5c757b" stroke-width="6"></path></svg></div><div class="amz-rec-name">Wooden desk organiser</div><div class="amz-rec-price">$18.50</div></article>
+      <article class="amz-rec-card" data-pid="amz-rec-3"><div class="amz-rec-thumb"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f4f7f5"></rect><circle cx="50" cy="50" r="24" fill="#e07a4f"></circle><path d="M40 50h20M50 40v20" stroke="#ffffff" stroke-width="5"></path></svg></div><div class="amz-rec-name">Cable management kit</div><div class="amz-rec-price">$12.00</div></article>
+      <article class="amz-rec-card" data-pid="amz-rec-4"><div class="amz-rec-thumb"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f4f7f5"></rect><rect x="20" y="25" width="60" height="50" rx="5" fill="#5c757b"></rect><circle cx="50" cy="50" r="12" fill="#ffffff"></circle></svg></div><div class="amz-rec-name">Portable Bluetooth speaker</div><div class="amz-rec-price">$39.90</div></article>
+      <article class="amz-rec-card" data-pid="amz-rec-5"><div class="amz-rec-thumb"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f4f7f5"></rect><path d="M30 70h40M35 70V40h30v30" fill="none" stroke="#e07a4f" stroke-width="6"></path></svg></div><div class="amz-rec-name">Adjustable laptop stand</div><div class="amz-rec-price">$32.00</div></article>
+    </div>
+  </section>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Classic detail</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · Classic detail', B: 'B · Filmstrip gallery', C: 'C · Single column' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    document.getElementById('variant-label').textContent = labels[v];
+    var u = new URL(location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u);
+  }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    var i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-amazon-product-1"></i><i data-pid="ds-token-en-amazon-product-2"></i><i data-pid="ds-token-en-amazon-product-3"></i><i data-pid="ds-token-en-amazon-product-4"></i><i data-pid="ds-token-en-amazon-product-5"></i><i data-pid="ds-token-en-amazon-product-6"></i><i data-pid="ds-token-en-amazon-product-7"></i><i data-pid="ds-token-en-amazon-product-8"></i></div></body><omp-overlay></omp-overlay></html>

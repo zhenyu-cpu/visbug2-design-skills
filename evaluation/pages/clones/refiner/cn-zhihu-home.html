@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识社区首页 - 原型演示</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:14px/1.6 var(--font);color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* 顶栏 */
+.topbar{height:60px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
+.topbar .wrap{height:100%;display:flex;align-items:center;gap:var(--s5)}
+.zh-logo{font-size:27px;font-weight:900;color:var(--accent);letter-spacing:-1px;white-space:nowrap}
+.zh-logo small{font-size:10px;color:var(--muted);letter-spacing:2px;margin-left:var(--s1);font-weight:600}
+.topnav{display:flex;gap:var(--s5);font-size:14px;white-space:nowrap}
+.topnav a:hover{color:var(--accent)}
+.topnav a.on{color:var(--accent);font-weight:700}
+.searchform{flex:1;max-width:360px;height:36px;background:#f4f7f5;border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;overflow:hidden;margin-left:auto}
+.searchform input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 var(--s3);font-size:13px}
+.searchform button{border:0;background:transparent;width:42px;display:grid;place-items:center;color:var(--muted)}
+.searchform svg{width:17px;height:17px}
+.toptools{display:flex;align-items:center;gap:var(--s4);color:var(--muted);font-size:12px;white-space:nowrap}
+.toptools a{display:flex;flex-direction:column;align-items:center;gap:1px}
+.toptools a:hover{color:var(--accent)}
+.toptools svg{width:19px;height:19px}
+.zh-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:#ffffff;font-size:12px;font-weight:800}
+.askbtn{border:0;background:var(--accent);color:#ffffff;border-radius:var(--radius);padding:8px 16px;font-weight:700;flex:none}
+
+/* 标签 */
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{height:52px;display:flex;align-items:center;gap:var(--s6)}
+.tabs a{height:100%;display:flex;align-items:center;border-bottom:3px solid transparent;font-size:15px;color:var(--muted)}
+.tabs a.on{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.tabs .feed-setting{margin-left:auto;color:var(--muted);font-size:12px}
+
+/* 主体布局 */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-areas:"feed side";gap:var(--s4);padding:var(--s4) 0 var(--s6);align-items:start}
+.feed{grid-area:feed;min-width:0}
+.side{grid-area:side;display:flex;flex-direction:column;gap:var(--s3)}
+
+/* 问题卡片 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);margin-bottom:var(--s3)}
+.card-head{display:flex;align-items:center;gap:var(--s2);font-size:12px;color:var(--muted);margin-bottom:var(--s2)}
+.card-head .topic{color:var(--accent);background:#f4f7f5;border-radius:var(--radius-pill);padding:1px 8px}
+.card-head .follow{margin-left:auto;border:1px solid var(--line);border-radius:var(--radius-pill);padding:2px 10px;background:#ffffff;color:var(--accent)}
+.ctitle{font-size:17px;font-weight:700;line-height:1.45;margin:0 0 var(--s2);color:var(--ink)}
+.ctitle:hover{color:var(--accent)}
+.cexcerpt{font-size:13px;color:#5c757b;line-height:1.75;margin:0 0 var(--s3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmedia{height:120px;border-radius:var(--radius);background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:#5c757b;margin-bottom:var(--s3)}
+.cmedia svg{width:52px;height:52px}
+.cmedia.b{background:linear-gradient(135deg,#d9e3df,#d9e3df);color:#e07a4f}
+.cmedia.c{background:linear-gradient(135deg,#e3f2ef,#d9e3df);color:#5c757b}
+.cfooter{display:flex;align-items:center;gap:var(--s2);font-size:12px;color:var(--muted)}
+.cavatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#e07a4f);display:grid;place-items:center;color:#ffffff;font-size:10px;font-weight:800;flex:none}
+.cauthor b{color:var(--ink);font-weight:600}
+.cstats{margin-left:auto;display:flex;gap:var(--s4)}
+.cstats button{border:0;background:#f4f7f5;border-radius:var(--radius-pill);padding:4px 10px;color:var(--muted);font-size:12px}
+.cstats button:hover{background:var(--primary-soft);color:var(--primary)}
+
+/* 侧栏热榜 */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel-head{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s2)}
+.panel-head h3{margin:0;font-size:15px}
+.panel-head span{color:var(--muted);font-size:11px}
+.panel-head a{margin-left:auto;color:var(--accent);font-size:12px}
+.hot-item{display:flex;gap:var(--s2);padding:var(--s2) var(--s4);align-items:flex-start}
+.hot-item:hover{background:#ffffff}
+.hot-rank{width:20px;flex:none;font-weight:800;font-size:14px;color:var(--muted);text-align:center}
+.hot-item:nth-child(2) .hot-rank,.hot-item:nth-child(3) .hot-rank,.hot-item:nth-child(4) .hot-rank{color:var(--primary)}
+.hot-title{font-size:13px;line-height:1.5;color:var(--ink)}
+.hot-title:hover{color:var(--accent)}
+.hot-value{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.panel-foot{padding:var(--s2) var(--s4);border-top:1px solid var(--line);text-align:center;color:var(--accent);font-size:12px}
+
+/* 创作入口 */
+.create{background:linear-gradient(135deg,#f4f7f5,#e3f2ef);border:1px solid #d9e3df;border-radius:var(--radius);padding:var(--s4)}
+.create h3{margin:0 0 var(--s2);font-size:16px;color:#0b6e75}
+.create p{margin:0 0 var(--s3);font-size:12px;color:#5c757b}
+.create-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.create-btns button{border:0;background:#ffffff;border-radius:6px;padding:var(--s2) 0;font-size:12px;color:#0b6e75;font-weight:600}
+.create-btns button:hover{background:var(--accent);color:#ffffff}
+.create-progress{margin-top:var(--s3);font-size:11px;color:#5c757b}
+.create-progress i{display:block;height:5px;background:#d9e3df;border-radius:var(--radius-pill);margin-top:var(--s1);overflow:hidden}
+.create-progress i::before{content:"";display:block;width:62%;height:100%;background:var(--accent)}
+
+/* 推荐关注 */
+.follow-item{display:flex;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4)}
+.follow-item .fav{border:1px solid var(--accent);background:#ffffff;color:var(--accent);border-radius:var(--radius-pill);padding:3px 10px;font-size:11px;margin-left:auto}
+.follow-item b{font-size:13px;display:block}
+.follow-item span{font-size:11px;color:var(--muted)}
+.side-foot{padding:var(--s3) var(--s4);color:var(--muted);font-size:11px;line-height:1.9}
+
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:var(--s2);background:#16333a;color:#ffffff;padding:var(--s2) var(--s3);border-radius:var(--radius-pill);box-shadow:0 8px 24px #16333a;font-size:12px}
+.variant-switcher button{border:0;background:#ffffff;color:#ffffff;border-radius:var(--radius-pill);padding:5px 12px}
+.variant-switcher button:hover{background:var(--accent)}
+.variant-switcher span{min-width:120px;text-align:center;white-space:nowrap}
+
+/* 结构变体 */
+html[data-variant="A"] .layout{grid-template-columns:minmax(0,1fr) 310px;grid-template-areas:"feed side"}
+html[data-variant="B"] .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "feed";gap:var(--s4)}
+html[data-variant="B"] .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+html[data-variant="B"] .hot-panel{grid-column:1/-1}
+html[data-variant="B"] .hotlist{display:grid;grid-template-columns:repeat(2,1fr)}
+html[data-variant="B"] .ctitle{font-size:19px}
+html[data-variant="B"] .cmedia{height:160px}
+html[data-variant="C"] .layout{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"side feed"}
+html[data-variant="C"] .card{display:grid;grid-template-columns:minmax(0,1fr) 120px;grid-template-areas:"head media" "title media" "excerpt media" "footer media";gap:0 var(--s3)}
+html[data-variant="C"] .card-head{grid-area:head}
+html[data-variant="C"] .ctitle{grid-area:title}
+html[data-variant="C"] .cexcerpt{grid-area:excerpt}
+html[data-variant="C"] .cfooter{grid-area:footer}
+html[data-variant="C"] .cmedia{grid-area:media;height:100%;margin:0}
+html[data-variant="C"] .card:not(:has(.cmedia)){grid-template-columns:1fr;grid-template-areas:"head" "title" "excerpt" "footer"}
+html[data-variant="C"] .hotlist{display:grid;grid-template-columns:1fr}
+html[data-variant="C"] .topnav{display:none}
+@media(max-width:940px){
+ .layout,.layout[style]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"feed" "side"!important}
+ .side{display:flex!important}
+ .topnav{display:none}
+}
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="zh-search" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="currentColor" stroke-width="8"></circle><path d="m62 62 24 24" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path></symbol><symbol id="zh-bell" viewBox="0 0 100 100"><path d="M28 68h44l-6-10V44a16 16 0 0 0-32 0v14z" fill="currentColor"></path><path d="M44 76a6 6 0 0 0 12 0" fill="none" stroke="currentColor" stroke-width="6"></path></symbol><symbol id="zh-chat" viewBox="0 0 100 100"><path d="M16 22h68v48H46L26 84V70H16z" fill="currentColor"></path></symbol><symbol id="zh-star" viewBox="0 0 100 100"><path d="m50 12 11 26 28 3-21 19 6 28-24-14-24 14 6-28L11 41l28-3z" fill="currentColor"></path></symbol><symbol id="zh-chart" viewBox="0 0 100 100"><rect x="18" y="54" width="16" height="32" fill="currentColor"></rect><rect x="42" y="34" width="16" height="52" fill="currentColor"></rect><rect x="66" y="18" width="16" height="68" fill="currentColor"></rect></symbol><symbol id="zh-book" viewBox="0 0 100 100"><path d="M20 20h30a10 10 0 0 1 10 10v54a10 10 0 0 0-10-10H20z" fill="currentColor"></path><path d="M80 20H50a10 10 0 0 0-10 10v54a10 10 0 0 1 10-10h30z" fill="currentColor" opacity=".7"></path></symbol></svg>
+
+<header class="topbar" data-pid="zh-topbar"><div class="wrap">
+  <a href="#" class="zh-logo" data-pid="zh-logo">知乎<small>ZHIHU</small></a>
+  <nav class="topnav" data-pid="zh-topnav"><a href="#" class="on" data-pid="zh-nav-1" style="font-weight: 800; position: relative; top: 1px;">首页</a><a href="#" data-pid="zh-nav-2" style="font-weight: 500;">会员 ·</a><a href="#" data-pid="zh-nav-3">发现</a><a href="#" data-pid="zh-nav-4">等你来答</a></nav>
+  <form class="searchform" data-pid="zh-search-form" onsubmit="return false" style="border-color: #0b6e75;"><input type="text" value="如何规划一次轻松的旅行" aria-label="搜索" data-pid="zh-search-input"><button type="submit" aria-label="搜索" data-pid="zh-search-btn"><svg aria-hidden="true"><use href="#zh-search"></use></svg></button></form>
+  <div class="toptools" data-pid="zh-toptools"><a href="#" data-pid="zh-tool-msg"><svg aria-hidden="true"><use href="#zh-chat"></use></svg>私信</a><a href="#" data-pid="zh-tool-notify"><svg aria-hidden="true"><use href="#zh-bell"></use></svg>通知</a><a href="#" data-pid="zh-tool-profile"><span class="zh-avatar" data-pid="zh-avatar">知</span></a></div>
+  <button type="button" class="askbtn" data-pid="zh-ask">提问</button>
+</div></header>
+
+<nav class="tabs" data-pid="zh-tabs"><div class="wrap">
+  <a href="#" data-pid="zh-tab-follow">关注</a><a href="#" class="on" data-pid="zh-tab-recommend">推荐</a><a href="#" data-pid="zh-tab-hot">热榜</a><a href="#" data-pid="zh-tab-video">视频</a><a href="#" data-pid="zh-tab-more">更多</a>
+  <span class="feed-setting" data-pid="zh-feed-setting">内容偏好设置 ⚙</span>
+</div></nav>
+
+<div class="wrap layout">
+  <main class="feed" data-pid="zh-feed">
+    <article class="card" data-pid="zh-card-1"><div class="card-head" data-pid="zh-chead-1"><span class="topic" data-pid="zh-topic-1">旅行</span><span>推荐</span><button type="button" class="follow" data-pid="zh-follow-1">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-1">有哪些适合第一次独自旅行、又不会太赶的目的地？</h2><p class="cexcerpt" data-pid="zh-excerpt-1">先选交通便利、住宿集中的城市，再把每天的行程控制在两到三个点。这样既有新鲜感，也不会因为赶路消耗掉旅行的乐趣。下面按城市规模整理了几类适合新手的路线……</p><div class="cfooter" data-pid="zh-cfooter-1"><span class="cavatar">旅</span><span class="cauthor"><b data-pid="zh-author-1">远行的背影</b> · 旅行爱好者</span><span class="cstats" data-pid="zh-stats-1"><button type="button" data-pid="zh-up-1">▲ 赞同 2.4 万</button><button type="button" data-pid="zh-comment-1">💬 1,386 条评论</button></span></div></article>
+
+    <article class="card" data-pid="zh-card-2"><div class="card-head" data-pid="zh-chead-2"><span class="topic" data-pid="zh-topic-2">生活</span><span>热门回答</span><button type="button" class="follow" data-pid="zh-follow-2">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-2">一个人生活时，哪些小习惯能明显提升生活质量？</h2><div class="cmedia b" data-pid="zh-thumb-2"><svg aria-hidden="true"><use href="#zh-chart"></use></svg></div><p class="cexcerpt" data-pid="zh-excerpt-2">把回家后的第一件事固定下来，比如换衣服、洗手、烧水，会让一天的节奏慢慢稳定。再给周末留一段没有安排的时间，用来整理房间或者做饭……</p><div class="cfooter" data-pid="zh-cfooter-2"><span class="cavatar">日</span><span class="cauthor"><b data-pid="zh-author-2">日常观察员</b> · 优质答主</span><span class="cstats" data-pid="zh-stats-2"><button type="button" data-pid="zh-up-2">▲ 赞同 8,921</button><button type="button" data-pid="zh-comment-2">💬 642 条评论</button></span></div></article>
+
+    <article class="card" data-pid="zh-card-3"><div class="card-head" data-pid="zh-chead-3"><span class="topic" data-pid="zh-topic-3">摄影</span><span>推荐</span><button type="button" class="follow" data-pid="zh-follow-3">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-3">手机摄影有哪些立竿见影的构图技巧？</h2><p class="cexcerpt" data-pid="zh-excerpt-3">先找到画面里的主体，再决定留白的位置。尝试把地平线放在三分线附近，靠近拍摄对象一步，往往比后期裁切更有效。下面用几组对比图说明……</p><div class="cfooter" data-pid="zh-cfooter-3"><span class="cavatar">光</span><span class="cauthor"><b data-pid="zh-author-3">光影实验室</b> · 摄影话题答主</span><span class="cstats" data-pid="zh-stats-3"><button type="button" data-pid="zh-up-3">▲ 赞同 1.6 万</button><button type="button" data-pid="zh-comment-3">💬 908 条评论</button></span></div></article>
+
+    <article class="card" data-pid="zh-card-4"><div class="card-head" data-pid="zh-chead-4"><span class="topic" data-pid="zh-topic-4">职场</span><span>关注的人回答了</span><button type="button" class="follow" data-pid="zh-follow-4">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-4">刚进入新团队，怎样快速熟悉业务又不显得过于急切？</h2><div class="cmedia" data-pid="zh-thumb-4"><svg aria-hidden="true"><use href="#zh-book"></use></svg></div><p class="cexcerpt" data-pid="zh-excerpt-4">前两周以听和记为主，先把团队常用的术语和流程弄清楚。主动认领一个小而明确的任务，比频繁提问更容易建立信任。沟通时给出背景和结论……</p><div class="cfooter" data-pid="zh-cfooter-4"><span class="cavatar">职</span><span class="cauthor"><b data-pid="zh-author-4">团队教练老周</b> · 组织发展</span><span class="cstats" data-pid="zh-stats-4"><button type="button" data-pid="zh-up-4">▲ 赞同 3.2 万</button><button type="button" data-pid="zh-comment-4">💬 2,105 条评论</button></span></div></article>
+
+    <article class="card" data-pid="zh-card-5"><div class="card-head" data-pid="zh-chead-5"><span class="topic" data-pid="zh-topic-5">美食</span><span>推荐</span><button type="button" class="follow" data-pid="zh-follow-5">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-5">夏天有哪些做法简单、成功率高的家常菜？</h2><p class="cexcerpt" data-pid="zh-excerpt-5">凉拌类和小炒类最适合炎热的天气，准备时间短，也不容易失败。选当季蔬菜，提前把调料备好，十分钟左右就能上桌……</p><div class="cfooter" data-pid="zh-cfooter-5"><span class="cavatar">食</span><span class="cauthor"><b data-pid="zh-author-5">厨房日记</b> · 美食答主</span><span class="cstats" data-pid="zh-stats-5"><button type="button" data-pid="zh-up-5">▲ 赞同 5,730</button><button type="button" data-pid="zh-comment-5">💬 418 条评论</button></span></div></article>
+
+    <article class="card" data-pid="zh-card-6"><div class="card-head" data-pid="zh-chead-6"><span class="topic" data-pid="zh-topic-6">科技</span><span>热门回答</span><button type="button" class="follow" data-pid="zh-follow-6">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-6">如何判断一篇技术文章是否值得花时间读？</h2><div class="cmedia c" data-pid="zh-thumb-6"><svg aria-hidden="true"><use href="#zh-chart"></use></svg></div><p class="cexcerpt" data-pid="zh-excerpt-6">先看它有没有明确的问题定义，再看论据是否可验证。如果一篇文章只给结论不给过程，通常适合当作线索而不是依据……</p><div class="cfooter" data-pid="zh-cfooter-6"><span class="cavatar">科</span><span class="cauthor"><b data-pid="zh-author-6">码农笔记</b> · 软件开发</span><span class="cstats" data-pid="zh-stats-6"><button type="button" data-pid="zh-up-6">▲ 赞同 1.1 万</button><button type="button" data-pid="zh-comment-6">💬 736 条评论</button></span></div></article>
+
+    <article class="card" data-pid="zh-card-7"><div class="card-head" data-pid="zh-chead-7"><span class="topic" data-pid="zh-topic-7">心理</span><span>推荐</span><button type="button" class="follow" data-pid="zh-follow-7">+ 关注问题</button></div><h2 class="ctitle" data-pid="zh-title-7">怎样在忙碌的工作日里保持稳定的情绪？</h2><p class="cexcerpt" data-pid="zh-excerpt-7">把情绪当成信号而不是敌人。给自己设置几个低成本的恢复动作，比如短暂离开工位、喝水、写下正在担心的事情，往往比硬撑更有效……</p><div class="cfooter" data-pid="zh-cfooter-7"><span class="cavatar">心</span><span class="cauthor"><b data-pid="zh-author-7">心理小课堂</b> · 心理咨询师</span><span class="cstats" data-pid="zh-stats-7"><button type="button" data-pid="zh-up-7">▲ 赞同 4.6 万</button><button type="button" data-pid="zh-comment-7">💬 3,012 条评论</button></span></div></article>
+  </main>
+
+  <aside class="side" data-pid="zh-side">
+    <section class="panel hot-panel" data-pid="zh-hot-card">
+      <div class="panel-head" data-pid="zh-hot-head"><h3 data-pid="zh-hot-title">知乎热榜</h3><span data-pid="zh-hot-time">刚刚更新</span><a href="#" data-pid="zh-hot-more">查看全部 ›</a></div>
+      <div class="hotlist" data-pid="zh-hotlist">
+        <div class="hot-item" data-pid="zh-hot-1"><span class="hot-rank">1</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-1">如何看待今年夏季旅游市场的新变化？</a><span class="hot-value" data-pid="zh-hotvalue-1">482 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-2"><span class="hot-rank">2</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-2">有哪些被低估的生活小技巧？</a><span class="hot-value" data-pid="zh-hotvalue-2">356 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-3"><span class="hot-rank">3</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-3">为什么越来越多人选择短途旅行？</a><span class="hot-value" data-pid="zh-hotvalue-3">298 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-4"><span class="hot-rank">4</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-4">新手如何开始一项长期的运动习惯？</a><span class="hot-value" data-pid="zh-hotvalue-4">251 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-5"><span class="hot-rank">5</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-5">手机摄影和相机摄影的差距在哪？</a><span class="hot-value" data-pid="zh-hotvalue-5">226 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-6"><span class="hot-rank">6</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-6">工作日如何安排高效的休息时间？</a><span class="hot-value" data-pid="zh-hotvalue-6">198 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-7"><span class="hot-rank">7</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-7">有哪些值得反复阅读的经典书籍？</a><span class="hot-value" data-pid="zh-hotvalue-7">176 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-8"><span class="hot-rank">8</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-8">夏季饮食清淡怎么做才好吃？</a><span class="hot-value" data-pid="zh-hotvalue-8">154 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-9"><span class="hot-rank">9</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-9">如何看待远程办公的长期影响？</a><span class="hot-value" data-pid="zh-hotvalue-9">131 万热度</span></div></div>
+        <div class="hot-item" data-pid="zh-hot-10"><span class="hot-rank">10</span><div><a href="#" class="hot-title" data-pid="zh-hottitle-10">有什么一看就懂的经济学常识？</a><span class="hot-value" data-pid="zh-hotvalue-10">118 万热度</span></div></div>
+      </div>
+      <div class="panel-foot" data-pid="zh-hot-refresh">🔄 换一换热榜</div>
+    </section>
+
+    <section class="create" data-pid="zh-create">
+      <h3 data-pid="zh-create-title">创作中心</h3>
+      <p data-pid="zh-create-desc">分享你的知识与经验，从回答一个问题开始。</p>
+      <div class="create-btns" data-pid="zh-create-btns"><button type="button" data-pid="zh-create-1">✎ 写文章</button><button type="button" data-pid="zh-create-2">▶ 发视频</button><button type="button" data-pid="zh-create-3">？ 提问题</button></div>
+      <div class="create-progress" data-pid="zh-create-progress">本月创作成长值 620 / 1000<i></i></div>
+    </section>
+
+    <section class="panel" data-pid="zh-follow-card"><div class="panel-head" data-pid="zh-follow-head"><h3 data-pid="zh-follow-title">推荐关注</h3><a href="#" data-pid="zh-follow-more">更多 ›</a></div>
+      <div class="follow-item" data-pid="zh-reco-1"><span class="cavatar">旅</span><div><b>远行的背影</b><span>旅行 · 12.4 万关注者</span></div><button type="button" class="fav" data-pid="zh-reco-btn-1">关注</button></div>
+      <div class="follow-item" data-pid="zh-reco-2"><span class="cavatar">科</span><div><b>码农笔记</b><span>科技 · 8.6 万关注者</span></div><button type="button" class="fav" data-pid="zh-reco-btn-2">关注</button></div>
+      <div class="follow-item" data-pid="zh-reco-3"><span class="cavatar">心</span><div><b>心理小课堂</b><span>心理 · 21.3 万关注者</span></div><button type="button" class="fav" data-pid="zh-reco-btn-3">关注</button></div>
+    </section>
+
+    <section class="panel side-foot" data-pid="zh-sidefoot">原型演示页面 · 占位内容 · 仅用于界面结构验证<br>关于我们 · 用户协议 · 隐私政策 · 帮助中心 · 联系我们</section>
+  </aside>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · 标准双栏</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · 标准双栏',B:'B · 热榜横排',C:'C · 侧栏左置'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var label=document.getElementById('variant-label');
+    if(label) label.textContent=labels[v]||v;
+    var p=new URLSearchParams(location.search);
+    p.set('variant',v);
+    history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);
+  }
+  var initial=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial)>=0?initial:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+})();
+</script>
+
+
+<visbug-offscreen-label id="↑" style="--top: 1rem; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 3&quot;; --hover-text: &quot;\00a0 offscreen label: a&quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-zhihu-home-1"></i><i data-pid="ds-token-cn-zhihu-home-2"></i><i data-pid="ds-token-cn-zhihu-home-3"></i><i data-pid="ds-token-cn-zhihu-home-4"></i><i data-pid="ds-token-cn-zhihu-home-5"></i><i data-pid="ds-token-cn-zhihu-home-6"></i><i data-pid="ds-token-cn-zhihu-home-7"></i><i data-pid="ds-token-cn-zhihu-home-8"></i></div></body><omp-overlay></omp-overlay></html>

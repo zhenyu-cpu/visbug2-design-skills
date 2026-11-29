@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业微信管理后台 · 离线原型</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; line-height:1.5; color:#16333a; background:#f4f7f5; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.shell { min-height:100vh; display:grid; }
+.sidebar { background:#16333a; padding:var(--s3); }
+.sidebar-title { color:#ffffff; font-weight:700; padding:var(--s2) var(--s3); }
+.nav-item { display:flex; align-items:center; gap:var(--s2); padding:10px var(--s3); border-radius:6px; color:#d9e3df; margin-bottom:2px; cursor:pointer; }
+.nav-item[data-current] { background:#16333a; color:#ffffff; font-weight:600; }
+.nav-ico { width:18px; height:18px; border-radius:4px; background:#5c757b; display:grid; place-items:center; font-size:10px; }
+.workspace { min-width:0; }
+.topbar { display:flex; align-items:center; gap:var(--s3); border-bottom:1px solid #e3f2ef; background:#ffffff; padding:var(--s3) var(--s4); }
+.page-title { font-size:22px; font-weight:700; margin:0; }
+.spacer { margin-left:auto; }
+.input, .select { border:1px solid #d9e3df; border-radius:6px; padding:6px 10px; background:#ffffff; font-size:12px; }
+.btn { border:1px solid #d9e3df; background:#ffffff; border-radius:6px; padding:6px 12px; font-size:12px; }
+.btn.primary { background:#e07a4f; border-color:#e07a4f; color:#ffffff; }
+.content { padding:var(--s4); display:grid; gap:var(--s4); align-content:start; }
+.panel { border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; min-width:0; }
+.panel-head { display:flex; align-items:center; gap:var(--s2); border-bottom:1px solid #f4f7f5; }
+.panel-head h2 { font-size:15px; margin:0; }
+.toolbar { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #f4f7f5; }
+th button { border:0; background:transparent; font-weight:600; padding:0; }
+.sort-ind { color:#5c757b; font-size:10px; margin-left:3px; }
+.pill { display:inline-block; background:#f4f7f5; color:#5c757b; border-radius:999px; padding:2px 8px; font-size:11px; }
+.pill.ok { background:#e3f2ef; color:#0b6e75; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.kpi { border:1px solid #d9e3df; border-radius:var(--radius); }
+.kpi span { color:#5c757b; font-size:11px; display:block; }
+.kpi b { font-size:22px; color:#e07a4f; }
+.chart { height:170px; }
+.chart svg { width:100%; height:100%; }
+.tabs { display:flex; gap:var(--s2); flex-wrap:wrap; }
+.tab { border:1px solid transparent; background:transparent; padding:6px 12px; border-radius:6px; font-size:12px; color:#5c757b; }
+.tab.on { border-color:#e07a4f; color:#e07a4f; background:#f4f7f5; }
+.card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+.app-card { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; }
+.app-card.selected { border-color:#e07a4f; background-color:#f4f7f5; }
+.app-ico { width:36px; height:36px; border-radius:9px; background:#e3f2ef; display:grid; place-items:center; font-weight:700; color:#5c757b; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+.form-row { display:flex; flex-direction:column; gap:5px; font-size:12px; }
+.form-row .input, .form-row .select { width:100%; }
+.toggle { border:1px solid #d9e3df; border-radius:999px; padding:4px 12px; background:#ffffff; font-size:11px; color:#5c757b; }
+.toggle.on { border-color:#e07a4f; color:#e07a4f; background:#f4f7f5; }
+.modal-layer { display:none; position:fixed; inset:0; z-index:80; background:#16333a; }
+.modal-layer.open { display:grid; place-items:center; }
+.modal-box { width:min(460px,90vw); border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; }
+.modal-foot { display:flex; justify-content:flex-end; gap:var(--s2); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:#ffffff; border:1px solid #d9e3df; border-radius:999px; padding:5px; display:flex; align-items:center; gap:var(--s3); box-shadow:0 6px 24px #16333a; }
+.variant-switcher button { border:0; background:#f4f7f5; color:#e07a4f; border-radius:999px; padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="A"] .shell { grid-template-columns:224px minmax(0,1fr); }
+html[data-variant="A"] .content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-variant="B"] .shell { grid-template-columns:64px minmax(0,1fr); }
+html[data-variant="B"] .nav-label, html[data-variant="B"] .sidebar-title span { display:none; }
+html[data-variant="B"] .nav-item { justify-content:center; }
+html[data-variant="B"] .content { grid-template-columns:repeat(3,minmax(0,1fr)); }
+html[data-variant="C"] .shell { display:flex; flex-direction:column; }
+html[data-variant="C"] .sidebar { display:flex; gap:var(--s2); overflow-x:auto; }
+html[data-variant="C"] .sidebar-title { display:none; }
+html[data-variant="C"] .nav-item { white-space:nowrap; margin:0; }
+html[data-variant="C"] .content { grid-template-columns:minmax(0,1fr); }
+html[data-variant="C"] .kpi-grid { grid-template-columns:1fr 1fr; }
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="shell" data-pid="wc-shell">
+  <aside class="sidebar" data-pid="wc-sidebar">
+    <div class="sidebar-title" data-pid="wc-sidebar-title"><span>企业管理后台</span></div>
+    <div class="nav-item" data-pid="wc-nav-overview" data-action="nav" data-current="true"><span class="nav-ico">概</span><span class="nav-label">概览</span></div>
+    <div class="nav-item" data-pid="wc-nav-members" data-action="nav"><span class="nav-ico">成</span><span class="nav-label">成员与部门</span></div>
+    <div class="nav-item" data-pid="wc-nav-customers" data-action="nav"><span class="nav-ico">客</span><span class="nav-label">客户联系</span></div>
+    <div class="nav-item" data-pid="wc-nav-archive" data-action="nav"><span class="nav-ico">档</span><span class="nav-label">会话存档</span></div>
+    <div class="nav-item" data-pid="wc-nav-apps" data-action="nav"><span class="nav-ico">用</span><span class="nav-label">应用管理</span></div>
+    <div class="nav-item" data-pid="wc-nav-permission" data-action="nav"><span class="nav-ico">权</span><span class="nav-label">权限设置</span></div>
+  </aside>
+  <div class="workspace" data-pid="wc-workspace">
+    <header class="topbar" data-pid="wc-topbar">
+      <h1 class="page-title" data-pid="wc-page-title" style="font-weight: 800; position: relative; top: 1px;">企业微信管理后台</h1>
+      <span class="pill ok" data-pid="wc-top-verified" style="font-weight: 500;">已认证企业 ·</span>
+      <span class="spacer"></span>
+      <input class="input" data-pid="wc-top-search" style="border-color: #0b6e75;" placeholder="搜索成员或客户" aria-label="搜索">
+      <button class="btn" data-pid="wc-top-export" data-action="modal-open">导出数据</button>
+      <button class="btn primary" data-pid="wc-top-add" data-action="modal-open">添加成员</button>
+      <span class="pill" data-pid="wc-top-avatar">管</span>
+    </header>
+    <main class="content" data-pid="wc-main">
+      <section class="panel" id="wc-overview" data-pid="wc-overview">
+        <div class="panel-head" data-pid="wc-overview-head"><h2>概览</h2><span class="spacer"></span><select class="select" data-pid="wc-overview-range"><option>近 7 天</option><option>近 30 天</option></select></div>
+        <div class="kpi-grid" data-pid="wc-overview-kpis"><div class="kpi" data-pid="wc-kpi-1"><span>企业成员</span><b data-pid="wc-kpi-value-1">246</b></div><div class="kpi" data-pid="wc-kpi-2"><span>活跃客户</span><b data-pid="wc-kpi-value-2">1,820</b></div><div class="kpi" data-pid="wc-kpi-3"><span>今日会话</span><b data-pid="wc-kpi-value-3">3,406</b></div><div class="kpi" data-pid="wc-kpi-4"><span>应用启用</span><b data-pid="wc-kpi-value-4">12</b></div></div>
+        <div class="chart" data-pid="wc-overview-chart"><svg viewBox="0 0 600 170" preserveAspectRatio="none" data-pid="wc-overview-chart-svg"><path d="M0 170H600" stroke="#d9e3df"/><path d="M0 42H600M0 84H600M0 126H600" stroke="#f4f7f5"/><polyline points="0,130 80,96 160,112 240,58 320,74 400,38 480,64 560,30 600,48" fill="none" stroke="#e07a4f" stroke-width="3"/><circle cx="240" cy="58" r="5" fill="#e07a4f"/><circle cx="400" cy="38" r="5" fill="#e07a4f"/></svg></div>
+      </section>
+      <section class="panel" id="wc-members" data-pid="wc-members">
+        <div class="panel-head" data-pid="wc-members-head"><h2>成员与部门</h2><span class="spacer"></span><button class="btn" data-pid="wc-member-import">批量导入</button></div>
+        <div class="toolbar" data-pid="wc-member-toolbar"><input class="input" data-pid="wc-member-filter" placeholder="搜索姓名或账号" aria-label="搜索成员"><select class="select" data-pid="wc-member-dept"><option>全部部门</option><option>销售部</option><option>客服部</option></select><button class="btn" data-pid="wc-member-reset">重置</button></div>
+        <table data-pid="wc-members-table"><thead><tr><th><button data-pid="wc-th-name" data-action="sort">姓名 <span class="sort-ind">↕</span></button></th><th><button data-pid="wc-th-dept" data-action="sort">部门 <span class="sort-ind">↕</span></button></th><th><button data-pid="wc-th-role" data-action="sort">角色 <span class="sort-ind">↕</span></button></th><th>状态</th></tr></thead><tbody>
+          <tr data-pid="wc-member-1"><td>赵宁</td><td>销售部</td><td>管理员</td><td><span class="pill ok" data-pid="wc-member-status-1">已激活</span></td></tr>
+          <tr data-pid="wc-member-2"><td>孙悦</td><td>客服部</td><td>普通成员</td><td><span class="pill ok" data-pid="wc-member-status-2">已激活</span></td></tr>
+          <tr data-pid="wc-member-3"><td>周航</td><td>销售部</td><td>部门主管</td><td><span class="pill" data-pid="wc-member-status-3">待邀请</span></td></tr>
+          <tr data-pid="wc-member-4"><td>吴桐</td><td>技术部</td><td>普通成员</td><td><span class="pill ok" data-pid="wc-member-status-4">已激活</span></td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="wc-customers" data-pid="wc-customers">
+        <div class="panel-head" data-pid="wc-customers-head"><h2>客户联系</h2><span class="spacer"></span><button class="btn primary" data-pid="wc-customer-add" data-action="modal-open">新建标签</button></div>
+        <div class="tabs" data-pid="wc-customer-tabs"><button class="tab on" data-pid="wc-cus-tab-all" data-action="tab" data-group="cus">全部客户</button><button class="tab" data-pid="wc-cus-tab-active" data-action="tab" data-group="cus">近期活跃</button><button class="tab" data-pid="wc-cus-tab-new" data-action="tab" data-group="cus">新增客户</button></div>
+        <div class="toolbar" data-pid="wc-customer-toolbar"><input class="input" data-pid="wc-customer-search" placeholder="搜索客户名称" aria-label="搜索客户"><select class="select" data-pid="wc-customer-tag"><option>全部标签</option><option>重点客户</option><option>潜在客户</option></select></div>
+        <table data-pid="wc-customers-table"><thead><tr><th><button data-pid="wc-cus-th-name" data-action="sort">客户 <span class="sort-ind">↕</span></button></th><th>负责人</th><th>标签</th><th><button data-pid="wc-cus-th-time" data-action="sort">最近联系 <span class="sort-ind">↕</span></button></th></tr></thead><tbody>
+          <tr data-pid="wc-customer-1"><td>和风科技</td><td>赵宁</td><td><span class="pill" data-pid="wc-cus-tag-1">重点客户</span></td><td>今天 10:24</td></tr>
+          <tr data-pid="wc-customer-2"><td>青禾贸易</td><td>孙悦</td><td><span class="pill" data-pid="wc-cus-tag-2">潜在客户</span></td><td>昨天 16:08</td></tr>
+          <tr data-pid="wc-customer-3"><td>远山设计</td><td>周航</td><td><span class="pill" data-pid="wc-cus-tag-3">重点客户</span></td><td>11月25日</td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="wc-archive" data-pid="wc-archive">
+        <div class="panel-head" data-pid="wc-archive-head"><h2>会话存档</h2><span class="spacer"></span><span class="pill" data-pid="wc-archive-state">已开启</span></div>
+        <div class="toolbar" data-pid="wc-archive-toolbar"><input class="input" data-pid="wc-archive-date" value="2026-11-27" aria-label="存档日期"><select class="select" data-pid="wc-archive-dept"><option>全部部门</option><option>销售部</option></select><button class="btn" data-pid="wc-archive-query">查询记录</button></div>
+        <table data-pid="wc-archive-table"><thead><tr><th>会话 ID</th><th><button data-pid="wc-arc-th-time" data-action="sort">时间 <span class="sort-ind">↕</span></button></th><th>参与人</th><th>状态</th></tr></thead><tbody>
+          <tr data-pid="wc-archive-1"><td>CH-20481</td><td>10:32</td><td>赵宁 · 客户 A</td><td><span class="pill ok" data-pid="wc-arc-status-1">已存档</span></td></tr>
+          <tr data-pid="wc-archive-2"><td>CH-20482</td><td>11:05</td><td>孙悦 · 客户 B</td><td><span class="pill ok" data-pid="wc-arc-status-2">已存档</span></td></tr>
+          <tr data-pid="wc-archive-3"><td>CH-20483</td><td>11:48</td><td>周航 · 客户 C</td><td><span class="pill" data-pid="wc-arc-status-3">处理中</span></td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="wc-apps" data-pid="wc-apps">
+        <div class="panel-head" data-pid="wc-apps-head"><h2>应用管理</h2><span class="spacer"></span><input class="input" data-pid="wc-apps-search" placeholder="搜索应用" aria-label="搜索应用"></div>
+        <div class="card-grid" data-pid="wc-apps-grid"><div class="app-card selected" data-pid="wc-app-1" data-action="select"><span class="app-ico" data-pid="wc-app-ico-1">审</span><div data-pid="wc-app-name-1">审批应用</div><span class="pill ok" data-pid="wc-app-status-1">已启用</span></div><div class="app-card" data-pid="wc-app-2" data-action="select"><span class="app-ico" data-pid="wc-app-ico-2">汇</span><div data-pid="wc-app-name-2">汇报应用</div><span class="pill" data-pid="wc-app-status-2">未启用</span></div><div class="app-card" data-pid="wc-app-3" data-action="select"><span class="app-ico" data-pid="wc-app-ico-3">会</span><div data-pid="wc-app-name-3">会议助手</div><span class="pill ok" data-pid="wc-app-status-3">已启用</span></div><div class="app-card" data-pid="wc-app-4" data-action="select"><span class="app-ico" data-pid="wc-app-ico-4">盘</span><div data-pid="wc-app-name-4">云盘应用</div><span class="pill" data-pid="wc-app-status-4">未启用</span></div></div>
+      </section>
+      <section class="panel" id="wc-permission" data-pid="wc-permission">
+        <div class="panel-head" data-pid="wc-permission-head"><h2>权限设置</h2><span class="spacer"></span><button class="btn primary" data-pid="wc-permission-save">保存权限</button></div>
+        <div class="form-grid" data-pid="wc-permission-form">
+          <div class="form-row" data-pid="wc-perm-row-1"><span>管理员角色</span><select class="select" data-pid="wc-perm-role"><option>超级管理员</option><option>分级管理员</option></select></div>
+          <div class="form-row" data-pid="wc-perm-row-2"><span>可见范围</span><select class="select" data-pid="wc-perm-scope"><option>全企业</option><option>指定部门</option></select></div>
+          <div class="form-row" data-pid="wc-perm-row-3"><span>通讯录编辑</span><button class="toggle on" data-pid="wc-perm-toggle-1" data-action="toggle">已开启</button></div>
+          <div class="form-row" data-pid="wc-perm-row-4"><span>客户数据导出</span><button class="toggle" data-pid="wc-perm-toggle-2" data-action="toggle">已关闭</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal-layer" data-pid="wc-modal-layer">
+  <div class="modal-box" data-pid="wc-modal-box">
+    <div class="panel-head" data-pid="wc-modal-head"><h2>新增配置</h2><span class="spacer"></span><button class="btn" data-pid="wc-modal-close" data-action="modal-close">关闭</button></div>
+    <div data-pid="wc-modal-body"><p data-pid="wc-modal-desc">在此区域填写表单信息后提交。</p><div class="form-row" data-pid="wc-modal-field"><span>名称</span><input class="input" data-pid="wc-modal-input" placeholder="请输入名称"></div></div>
+    <div class="modal-foot" data-pid="wc-modal-foot"><button class="btn" data-pid="wc-modal-cancel" data-action="modal-close">取消</button><button class="btn primary" data-pid="wc-modal-confirm" data-action="modal-close">确定</button></div>
+  </div>
+</div>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="wc-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="wc-switch-label">A · 标准后台</span>
+  <button type="button" data-step="1" data-pid="wc-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · 标准后台', B: 'B · 紧凑导航', C: 'C · 单列堆叠' };
+  function apply(v) {
+    root.dataset.variant = v;
+    var label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    var u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  var initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var step = t.closest('.variant-switcher button[data-step]');
+    if (step) {
+      var i = order.indexOf(root.dataset.variant);
+      apply(order[(i + Number(step.dataset.step) + order.length) % order.length]);
+      e.stopPropagation();
+      return;
+    }
+    var el = t.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    if (act === 'nav') {
+      var navs = document.querySelectorAll('[data-current]');
+      for (var n = 0; n < navs.length; n++) navs[n].removeAttribute('data-current');
+      el.setAttribute('data-current', 'true');
+    } else if (act === 'tab') {
+      var tabs = document.querySelectorAll('[data-tab-group="' + el.dataset.group + '"]');
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+      el.classList.add('on');
+    } else if (act === 'sort') {
+      var ind = el.querySelector('.sort-ind');
+      var dir = el.dataset.dir === 'asc' ? 'desc' : 'asc';
+      el.dataset.dir = dir;
+      if (ind) ind.textContent = dir === 'asc' ? '▲' : '▼';
+    } else if (act === 'select') {
+      var peers = el.parentElement.querySelectorAll('.app-card');
+      for (var k = 0; k < peers.length; k++) peers[k].classList.remove('selected');
+      el.classList.add('selected');
+    } else if (act === 'toggle') {
+      el.classList.toggle('on');
+      el.textContent = el.classList.contains('on') ? '已开启' : '已关闭';
+    } else if (act === 'modal-open') {
+      var layer = document.querySelector('.modal-layer');
+      if (layer) layer.classList.add('open');
+    } else if (act === 'modal-close') {
+      var layer2 = document.querySelector('.modal-layer');
+      if (layer2) layer2.classList.remove('open');
+    }
+    e.preventDefault();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-wecom-admin-1"></i><i data-pid="ds-token-cn-wecom-admin-2"></i><i data-pid="ds-token-cn-wecom-admin-3"></i><i data-pid="ds-token-cn-wecom-admin-4"></i><i data-pid="ds-token-cn-wecom-admin-5"></i><i data-pid="ds-token-cn-wecom-admin-6"></i><i data-pid="ds-token-cn-wecom-admin-7"></i><i data-pid="ds-token-cn-wecom-admin-8"></i></div></body>
+</html>

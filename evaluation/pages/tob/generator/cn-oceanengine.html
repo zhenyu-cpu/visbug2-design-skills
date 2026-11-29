@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巨量引擎广告后台 · 离线原型</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; line-height:1.5; color:#16333a; background:#f4f7f5; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.shell { min-height:100vh; display:grid; }
+.sidebar { background:#16333a; padding:var(--s3); }
+.sidebar-title { color:#ffffff; font-weight:700; padding:var(--s2) var(--s3); }
+.nav-item { display:flex; align-items:center; gap:var(--s2); padding:10px var(--s3); border-radius:6px; color:#d9e3df; margin-bottom:2px; cursor:pointer; }
+.nav-item[data-current] { background:#16333a; color:#ffffff; font-weight:600; }
+.nav-ico { width:18px; height:18px; border-radius:4px; background:#5c757b; display:grid; place-items:center; font-size:10px; }
+.workspace { min-width:0; }
+.topbar { display:flex; align-items:center; gap:var(--s3); border-bottom:1px solid #e3f2ef; background:#ffffff; padding:var(--s3) var(--s4); }
+.page-title { font-size:22px; font-weight:700; margin:0; }
+.spacer { margin-left:auto; }
+.input, .select { border:1px solid #d9e3df; border-radius:6px; padding:6px 10px; background:#ffffff; font-size:12px; }
+.btn { border:1px solid #d9e3df; background:#ffffff; border-radius:6px; padding:6px 12px; font-size:12px; }
+.btn.primary { background:#e07a4f; border-color:#e07a4f; color:#ffffff; }
+.content { padding:var(--s4); display:grid; gap:var(--s4); align-content:start; }
+.panel { border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; min-width:0; }
+.panel-head { display:flex; align-items:center; gap:var(--s2); border-bottom:1px solid #f4f7f5; }
+.panel-head h2 { font-size:15px; margin:0; }
+.toolbar { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.kpi { border:1px solid #d9e3df; border-radius:var(--radius); }
+.kpi span { color:#5c757b; font-size:11px; display:block; }
+.kpi b { font-size:22px; color:#e07a4f; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #f4f7f5; }
+th button { border:0; background:transparent; font-weight:600; padding:0; }
+.sort-ind { color:#5c757b; font-size:10px; margin-left:3px; }
+.pill { display:inline-block; background:#f4f7f5; color:#5c757b; border-radius:999px; padding:2px 8px; font-size:11px; }
+.pill.ok { background:#e3f2ef; color:#0b6e75; }
+.pill.warn { background:#f4f7f5; color:#e07a4f; }
+.tabs { display:flex; gap:var(--s2); flex-wrap:wrap; }
+.tab { border:1px solid transparent; background:transparent; padding:6px 12px; border-radius:6px; font-size:12px; color:#5c757b; }
+.tab.on { border-color:#e07a4f; color:#e07a4f; background:#f4f7f5; }
+.group-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+.group-card { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; }
+.group-card.selected { border-color:#e07a4f; background-color:#f4f7f5; }
+.material-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.material { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; overflow:hidden; }
+.material.selected { border-color:#e07a4f; }
+.material-thumb { height:96px; }
+.material-thumb svg { width:100%; height:100%; }
+.chart { height:190px; }
+.chart svg { width:100%; height:100%; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+.form-row { display:flex; flex-direction:column; gap:5px; font-size:12px; }
+.form-row .input, .form-row .select { width:100%; }
+.range { width:100%; accent-color:#e07a4f; }
+.modal-layer { display:none; position:fixed; inset:0; z-index:80; background:#16333a; }
+.modal-layer.open { display:grid; place-items:center; }
+.modal-box { width:min(460px,90vw); border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; }
+.modal-foot { display:flex; justify-content:flex-end; gap:var(--s2); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:#ffffff; border:1px solid #d9e3df; border-radius:999px; padding:5px; display:flex; align-items:center; gap:var(--s3); box-shadow:0 6px 24px #16333a; }
+.variant-switcher button { border:0; background:#f4f7f5; color:#e07a4f; border-radius:999px; padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="A"] .shell { grid-template-columns:222px minmax(0,1fr); }
+html[data-variant="A"] .content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-variant="B"] .shell { grid-template-columns:64px minmax(0,1fr); }
+html[data-variant="B"] .nav-label, html[data-variant="B"] .sidebar-title span { display:none; }
+html[data-variant="B"] .nav-item { justify-content:center; }
+html[data-variant="B"] .content { grid-template-columns:repeat(3,minmax(0,1fr)); }
+html[data-variant="C"] .shell { display:flex; flex-direction:column; }
+html[data-variant="C"] .sidebar { display:flex; gap:var(--s2); overflow-x:auto; }
+html[data-variant="C"] .sidebar-title { display:none; }
+html[data-variant="C"] .nav-item { white-space:nowrap; margin:0; }
+html[data-variant="C"] .content { grid-template-columns:minmax(0,1fr); }
+html[data-variant="C"] .kpi-grid { grid-template-columns:1fr 1fr; }
+html[data-variant="C"] .material-grid { grid-template-columns:1fr 1fr; }
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="shell" data-pid="oe-shell">
+  <aside class="sidebar" data-pid="oe-sidebar">
+    <div class="sidebar-title" data-pid="oe-sidebar-title"><span>广告投放平台</span></div>
+    <div class="nav-item" data-pid="oe-nav-account" data-action="nav" data-current="true"><span class="nav-ico">账</span><span class="nav-label">账户概览</span></div>
+    <div class="nav-item" data-pid="oe-nav-campaign" data-action="nav"><span class="nav-ico">广</span><span class="nav-label">Campaign 列表</span></div>
+    <div class="nav-item" data-pid="oe-nav-groups" data-action="nav"><span class="nav-ico">组</span><span class="nav-label">广告组</span></div>
+    <div class="nav-item" data-pid="oe-nav-materials" data-action="nav"><span class="nav-ico">素</span><span class="nav-label">素材库</span></div>
+    <div class="nav-item" data-pid="oe-nav-chart" data-action="nav"><span class="nav-ico">图</span><span class="nav-label">投放数据图表</span></div>
+    <div class="nav-item" data-pid="oe-nav-budget" data-action="nav"><span class="nav-ico">预</span><span class="nav-label">预算设置</span></div>
+  </aside>
+  <div class="workspace" data-pid="oe-workspace">
+    <header class="topbar" data-pid="oe-topbar">
+      <h1 class="page-title" data-pid="oe-page-title">巨量引擎广告后台</h1>
+      <select class="select" data-pid="oe-account-select"><option>账户：星海科技 · 主账户</option><option>账户：星海科技 · 测试账户</option></select>
+      <span class="spacer"></span>
+      <select class="select" data-pid="oe-top-range"><option>近 7 天</option><option>近 30 天</option></select>
+      <button class="btn" data-pid="oe-top-export">导出数据</button>
+      <button class="btn primary" data-pid="oe-top-create" data-action="modal-open">新建计划</button>
+      <span class="pill" data-pid="oe-top-avatar">投</span>
+    </header>
+    <main class="content" data-pid="oe-main">
+      <section class="panel" id="oe-account" data-pid="oe-account">
+        <div class="panel-head" data-pid="oe-account-head"><h2>账户概览</h2><span class="spacer"></span><span class="pill ok" data-pid="oe-account-state">投放中</span></div>
+        <div class="kpi-grid" data-pid="oe-account-kpis"><div class="kpi" data-pid="oe-kpi-1"><span>总消耗</span><b data-pid="oe-kpi-value-1">¥86,420</b></div><div class="kpi" data-pid="oe-kpi-2"><span>展示量</span><b data-pid="oe-kpi-value-2">2,184,630</b></div><div class="kpi" data-pid="oe-kpi-3"><span>点击量</span><b data-pid="oe-kpi-value-3">64,208</b></div><div class="kpi" data-pid="oe-kpi-4"><span>转化数</span><b data-pid="oe-kpi-value-4">3,126</b></div></div>
+        <div class="toolbar" data-pid="oe-account-detail"><span class="pill" data-pid="oe-account-detail-1">平均点击成本 ¥1.35</span><span class="pill" data-pid="oe-account-detail-2">转化率 4.87%</span><span class="pill" data-pid="oe-account-detail-3">余额 ¥128,400</span></div>
+      </section>
+      <section class="panel" id="oe-campaign" data-pid="oe-campaign">
+        <div class="panel-head" data-pid="oe-campaign-head"><h2>Campaign 列表</h2><span class="spacer"></span><button class="btn" data-pid="oe-campaign-copy">批量复制</button></div>
+        <div class="toolbar" data-pid="oe-campaign-toolbar"><input class="input" data-pid="oe-campaign-filter" placeholder="搜索计划名称" aria-label="搜索计划"><select class="select" data-pid="oe-campaign-status"><option>全部状态</option><option>投放中</option><option>已暂停</option></select><select class="select" data-pid="oe-campaign-type"><option>全部类型</option><option>信息流</option><option>搜索广告</option></select><button class="btn" data-pid="oe-campaign-reset">重置</button></div>
+        <table data-pid="oe-campaign-table"><thead><tr><th><button data-pid="oe-camp-th-name" data-action="sort">计划名称 <span class="sort-ind">↕</span></button></th><th><button data-pid="oe-camp-th-cost" data-action="sort">消耗 <span class="sort-ind">↕</span></button></th><th><button data-pid="oe-camp-th-cvr" data-action="sort">转化率 <span class="sort-ind">↕</span></button></th><th>状态</th></tr></thead><tbody>
+          <tr data-pid="oe-campaign-1"><td>夏季新品推广</td><td>¥32,180</td><td>5.21%</td><td><span class="pill ok" data-pid="oe-camp-status-1">投放中</span></td></tr>
+          <tr data-pid="oe-campaign-2"><td>品牌词搜索计划</td><td>¥18,640</td><td>6.84%</td><td><span class="pill ok" data-pid="oe-camp-status-2">投放中</span></td></tr>
+          <tr data-pid="oe-campaign-3"><td>会员召回活动</td><td>¥21,408</td><td>3.12%</td><td><span class="pill warn" data-pid="oe-camp-status-3">已暂停</span></td></tr>
+          <tr data-pid="oe-campaign-4"><td>新品预热投放</td><td>¥14,192</td><td>4.06%</td><td><span class="pill ok" data-pid="oe-camp-status-4">投放中</span></td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="oe-groups" data-pid="oe-groups">
+        <div class="panel-head" data-pid="oe-groups-head"><h2>广告组</h2><span class="spacer"></span><button class="btn primary" data-pid="oe-group-add" data-action="modal-open">新建广告组</button></div>
+        <div class="tabs" data-pid="oe-groups-tabs"><button class="tab on" data-pid="oe-group-tab-all" data-action="tab" data-group="grp">全部广告组</button><button class="tab" data-pid="oe-group-tab-active" data-action="tab" data-group="grp">投放中</button><button class="tab" data-pid="oe-group-tab-pause" data-action="tab" data-group="grp">已暂停</button></div>
+        <div class="group-grid" data-pid="oe-groups-grid"><div class="group-card selected" data-pid="oe-group-1" data-action="select"><b data-pid="oe-group-name-1">信息流 · 新客组</b><span class="pill ok" data-pid="oe-group-status-1">投放中</span><div data-pid="oe-group-meta-1">日预算 ¥8,000 · 12 个创意</div></div><div class="group-card" data-pid="oe-group-2" data-action="select"><b data-pid="oe-group-name-2">搜索 · 品牌词组</b><span class="pill ok" data-pid="oe-group-status-2">投放中</span><div data-pid="oe-group-meta-2">日预算 ¥5,000 · 8 个创意</div></div><div class="group-card" data-pid="oe-group-3" data-action="select"><b data-pid="oe-group-name-3">视频 · 兴趣人群</b><span class="pill warn" data-pid="oe-group-status-3">已暂停</span><div data-pid="oe-group-meta-3">日预算 ¥3,000 · 6 个创意</div></div></div>
+      </section>
+      <section class="panel" id="oe-materials" data-pid="oe-materials">
+        <div class="panel-head" data-pid="oe-materials-head"><h2>素材库</h2><span class="spacer"></span><input class="input" data-pid="oe-material-filter" placeholder="按素材名称筛选" aria-label="筛选素材"></div>
+        <div class="material-grid" data-pid="oe-material-grid">
+          <div class="material selected" data-pid="oe-material-1" data-action="select"><div class="material-thumb" style="background:linear-gradient(135deg,#d9e3df,#e07a4f)" data-pid="oe-material-thumb-1"><svg viewBox="0 0 160 96" preserveAspectRatio="none"><circle cx="120" cy="24" r="22" fill="#ffffff" opacity=".35"/></svg></div><div data-pid="oe-material-name-1">海报素材 A</div></div>
+          <div class="material" data-pid="oe-material-2" data-action="select"><div class="material-thumb" style="background:linear-gradient(135deg,#d9e3df,#e3f2ef)" data-pid="oe-material-thumb-2"><svg viewBox="0 0 160 96" preserveAspectRatio="none"><path d="M0 80L50 30l40 35 70-50v81H0z" fill="#ffffff" opacity=".3"/></svg></div><div data-pid="oe-material-name-2">短视频素材 B</div></div>
+          <div class="material" data-pid="oe-material-3" data-action="select"><div class="material-thumb" style="background:linear-gradient(135deg,#d9e3df,#d9e3df)" data-pid="oe-material-thumb-3"><svg viewBox="0 0 160 96" preserveAspectRatio="none"><rect x="35" y="18" width="90" height="60" rx="8" fill="#ffffff" opacity=".3"/></svg></div><div data-pid="oe-material-name-3">轮播图素材 C</div></div>
+          <div class="material" data-pid="oe-material-4" data-action="select"><div class="material-thumb" style="background:linear-gradient(135deg,#d9e3df,#d9e3df)" data-pid="oe-material-thumb-4"><svg viewBox="0 0 160 96" preserveAspectRatio="none"><circle cx="80" cy="48" r="32" fill="#ffffff" opacity=".35"/></svg></div><div data-pid="oe-material-name-4">竖版素材 D</div></div>
+        </div>
+      </section>
+      <section class="panel" id="oe-chart" data-pid="oe-chart">
+        <div class="panel-head" data-pid="oe-chart-head"><h2>投放数据图表</h2><span class="spacer"></span><select class="select" data-pid="oe-chart-metric"><option>消耗趋势</option><option>转化趋势</option></select></div>
+        <div class="tabs" data-pid="oe-chart-tabs"><button class="tab on" data-pid="oe-chart-tab-day" data-action="tab" data-group="cht">按天</button><button class="tab" data-pid="oe-chart-tab-hour" data-action="tab" data-group="cht">按时段</button></div>
+        <div class="chart" data-pid="oe-chart-panel"><svg viewBox="0 0 600 190" preserveAspectRatio="none" data-pid="oe-chart-svg"><path d="M0 42H600M0 84H600M0 126H600M0 168H600" stroke="#f4f7f5"/><rect x="30" y="120" width="46" height="70" fill="#e07a4f" opacity=".65"/><rect x="110" y="84" width="46" height="106" fill="#e07a4f" opacity=".8"/><rect x="190" y="102" width="46" height="88" fill="#e07a4f" opacity=".7"/><rect x="270" y="50" width="46" height="140" fill="#e07a4f" opacity=".9"/><rect x="350" y="76" width="46" height="114" fill="#e07a4f" opacity=".75"/><rect x="430" y="112" width="46" height="78" fill="#e07a4f" opacity=".65"/><rect x="510" y="62" width="46" height="128" fill="#e07a4f" opacity=".85"/></svg></div>
+        <div class="toolbar" data-pid="oe-chart-legend"><span class="pill" data-pid="oe-chart-legend-1">11-21</span><span class="pill" data-pid="oe-chart-legend-2">11-23</span><span class="pill" data-pid="oe-chart-legend-3">11-25</span><span class="pill" data-pid="oe-chart-legend-4">11-27</span></div>
+      </section>
+      <section class="panel" id="oe-budget" data-pid="oe-budget">
+        <div class="panel-head" data-pid="oe-budget-head"><h2>预算设置</h2><span class="spacer"></span><button class="btn primary" data-pid="oe-budget-save">保存预算</button></div>
+        <div class="form-grid" data-pid="oe-budget-form">
+          <div class="form-row" data-pid="oe-budget-row-1"><span>账户日预算</span><input class="input" data-pid="oe-budget-daily" value="20000"></div>
+          <div class="form-row" data-pid="oe-budget-row-2"><span>账户总预算</span><input class="input" data-pid="oe-budget-total" value="500000"></div>
+          <div class="form-row" data-pid="oe-budget-row-3"><span>消耗预警阈值</span><input class="range" type="range" data-pid="oe-budget-alert" value="80" aria-label="预警阈值"></div>
+          <div class="form-row" data-pid="oe-budget-row-4"><span>预算自动分配</span><select class="select" data-pid="oe-budget-auto"><option>开启</option><option>关闭</option></select></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal-layer" data-pid="oe-modal-layer">
+  <div class="modal-box" data-pid="oe-modal-box">
+    <div class="panel-head" data-pid="oe-modal-head"><h2>新建投放计划</h2><span class="spacer"></span><button class="btn" data-pid="oe-modal-close" data-action="modal-close">关闭</button></div>
+    <div data-pid="oe-modal-body"><p data-pid="oe-modal-desc">填写计划名称与投放目标后提交审核。</p><div class="form-row" data-pid="oe-modal-field"><span>计划名称</span><input class="input" data-pid="oe-modal-input" placeholder="请输入计划名称"></div></div>
+    <div class="modal-foot" data-pid="oe-modal-foot"><button class="btn" data-pid="oe-modal-cancel" data-action="modal-close">取消</button><button class="btn primary" data-pid="oe-modal-confirm" data-action="modal-close">创建</button></div>
+  </div>
+</div>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="oe-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="oe-switch-label">A · 标准后台</span>
+  <button type="button" data-step="1" data-pid="oe-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · 标准后台', B: 'B · 紧凑导航', C: 'C · 单列堆叠' };
+  function apply(v) {
+    root.dataset.variant = v;
+    var label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    var u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  var initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var step = t.closest('.variant-switcher button[data-step]');
+    if (step) {
+      var i = order.indexOf(root.dataset.variant);
+      apply(order[(i + Number(step.dataset.step) + order.length) % order.length]);
+      e.stopPropagation();
+      return;
+    }
+    var el = t.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    if (act === 'nav') {
+      var navs = document.querySelectorAll('[data-current]');
+      for (var n = 0; n < navs.length; n++) navs[n].removeAttribute('data-current');
+      el.setAttribute('data-current', 'true');
+    } else if (act === 'tab') {
+      var tabs = document.querySelectorAll('[data-tab-group="' + el.dataset.group + '"]');
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+      el.classList.add('on');
+    } else if (act === 'sort') {
+      var ind = el.querySelector('.sort-ind');
+      var dir = el.dataset.dir === 'asc' ? 'desc' : 'asc';
+      el.dataset.dir = dir;
+      if (ind) ind.textContent = dir === 'asc' ? '▲' : '▼';
+    } else if (act === 'select') {
+      var parent = el.parentElement;
+      var peers = parent.querySelectorAll('.group-card, .material');
+      for (var k = 0; k < peers.length; k++) peers[k].classList.remove('selected');
+      el.classList.add('selected');
+    } else if (act === 'modal-open') {
+      var layer = document.querySelector('.modal-layer');
+      if (layer) layer.classList.add('open');
+    } else if (act === 'modal-close') {
+      var layer2 = document.querySelector('.modal-layer');
+      if (layer2) layer2.classList.remove('open');
+    }
+    e.preventDefault();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-oceanengine-1"></i><i data-pid="ds-token-cn-oceanengine-2"></i><i data-pid="ds-token-cn-oceanengine-3"></i><i data-pid="ds-token-cn-oceanengine-4"></i><i data-pid="ds-token-cn-oceanengine-5"></i><i data-pid="ds-token-cn-oceanengine-6"></i><i data-pid="ds-token-cn-oceanengine-7"></i><i data-pid="ds-token-cn-oceanengine-8"></i></div></body>
+</html>

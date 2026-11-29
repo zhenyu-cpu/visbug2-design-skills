@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微博首页 · 离线原型</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--font); font-size:14px; line-height:1.5; color:var(--ink); background:var(--paper); }
+button, input, textarea { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.topbar { height:58px; background:var(--surface); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:var(--s4); padding:0 var(--s5); position:sticky; top:0; z-index:20; }
+.logo { width:34px; height:34px; border-radius:10px; background:var(--primary); color:#ffffff; display:grid; place-items:center; font-weight:700; font-size:18px; flex:none; }
+.search { display:flex; align-items:center; gap:var(--s2); background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-pill); padding:7px var(--s3); width:260px; }
+.search input { border:0; outline:0; background:transparent; flex:1; min-width:0; font-size:13px; }
+.search svg { color:var(--muted); flex:none; }
+.top-links { display:flex; gap:var(--s4); margin-left:auto; align-items:center; color:var(--muted); font-size:13px; }
+.avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,#d9e3df,#e07a4f); color:#ffffff; display:grid; place-items:center; font-size:12px; flex:none; }
+.layout { max-width:1180px; margin:var(--s5) auto; display:grid; grid-template-columns:190px minmax(0,600px) 300px; gap:var(--s4); align-items:start; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
+.left { padding:var(--s3) var(--s2); }
+.nav-item { display:flex; align-items:center; gap:var(--s3); padding:10px var(--s3); border-radius:var(--radius); color:var(--muted); cursor:pointer; }
+.nav-item:hover { background:var(--paper); }
+.nav-item.on { background:var(--primary-soft); color:var(--primary); font-weight:600; }
+.nav-ico { width:20px; height:20px; flex:none; display:grid; place-items:center; }
+.nav-item svg { width:18px; height:18px; }
+.compose-nav { margin:var(--s3) var(--s2); width:calc(100% - var(--s4)); border:0; background:var(--primary); color:#ffffff; padding:10px; border-radius:var(--radius-pill); font-weight:600; }
+.mini-profile { margin:var(--s3) var(--s2) 0; padding:var(--s3); border-top:1px solid var(--line); display:flex; gap:var(--s2); align-items:center; font-size:12px; }
+.mini-profile .avatar { width:36px; height:36px; }
+.mini-profile strong { display:block; font-size:13px; }
+.mini-profile span { color:var(--muted); }
+.center { display:flex; flex-direction:column; gap:var(--s4); min-width:0; }
+.compose { padding:var(--s3); }
+.compose-input { width:100%; min-height:70px; resize:vertical; border:0; outline:0; background:transparent; line-height:1.6; }
+.compose-tools { display:flex; gap:var(--s2); align-items:center; border-top:1px solid var(--line); padding-top:var(--s3); flex-wrap:wrap; }
+.tool { border:0; background:transparent; color:var(--muted); padding:5px var(--s2); border-radius:6px; font-size:12px; display:flex; align-items:center; gap:5px; }
+.tool:hover { background:var(--paper); }
+.publish { margin-left:auto; background:var(--primary); color:#ffffff; border:0; border-radius:var(--radius-pill); padding:7px 20px; font-weight:600; }
+.tabs { display:flex; gap:var(--s5); border-bottom:1px solid var(--line); padding:0 var(--s3); }
+.tab { border:0; background:transparent; padding:12px 2px; color:var(--muted); position:relative; }
+.tab.on { color:var(--primary); font-weight:600; }
+.tab.on::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; border-radius:3px; background:var(--primary); }
+.post { padding:var(--s3); display:flex; gap:var(--s3); }
+.post-avatar { width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center; color:#ffffff; font-size:13px; font-weight:600; }
+.post-body { flex:1; min-width:0; }
+.post-head { display:flex; align-items:center; gap:var(--s2); font-size:13px; }
+.post-head time { color:var(--muted); font-weight:400; margin-left:auto; font-size:12px; }
+.post-text { margin:var(--s2) 0; line-height:1.75; }
+.post-text a { color:var(--accent); text-decoration:none; }
+.thumbs { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s1); margin:var(--s2) 0; }
+.thumb { height:100px; border-radius:6px; position:relative; overflow:hidden; color:#ffffff; display:flex; align-items:flex-end; padding:var(--s2); font-size:11px; }
+.thumb::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 40%,#16333a); }
+.thumb span { position:relative; z-index:1; }
+.post-actions { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:var(--s2); }
+.post-actions button { border:0; background:transparent; color:inherit; display:flex; align-items:center; gap:5px; padding:2px 6px; }
+.card-title { padding:var(--s3); font-weight:600; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.card-title small { color:var(--muted); font-weight:400; }
+.right { display:flex; flex-direction:column; gap:var(--s4); min-width:0; }
+.hot-row { display:flex; gap:var(--s2); padding:8px var(--s3); font-size:13px; align-items:center; }
+.hot-row:hover { background:var(--paper); }
+.hot-num { width:18px; text-align:center; font-weight:700; color:var(--muted); flex:none; }
+.hot-num.top { color:var(--primary); }
+.hot-text { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hot-count { color:var(--muted); font-size:11px; }
+.rec-item { display:flex; gap:var(--s2); align-items:center; padding:var(--s2) var(--s3); }
+.rec-item .avatar { width:34px; height:34px; }
+.rec-item span { flex:1; font-size:12px; }
+.rec-item button { border:1px solid var(--primary); color:var(--primary); background:transparent; border-radius:var(--radius-pill); padding:3px 10px; font-size:11px; }
+.right-footer { color:var(--muted); font-size:11px; padding:0 var(--s3) var(--s3); line-height:1.8; }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-pill); box-shadow:0 6px 24px #16333a; padding:5px; display:flex; align-items:center; gap:var(--s3); }
+.variant-switcher button { border:0; background:var(--primary-soft); color:var(--primary); border-radius:var(--radius-pill); padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="B"] .topbar { padding:0 var(--s4); }
+html[data-variant="B"] .layout { grid-template-columns:70px minmax(0,1fr); max-width:940px; }
+html[data-variant="B"] .nav-item { justify-content:center; padding:12px 0; }
+html[data-variant="B"] .nav-label, html[data-variant="B"] .mini-profile { display:none; }
+html[data-variant="B"] .compose-nav { width:44px; height:44px; margin:var(--s3) auto; padding:0; border-radius:50%; font-size:0; }
+html[data-variant="B"] .compose-nav::after { content:"+"; font-size:22px; }
+html[data-variant="B"] .right { grid-column:1 / -1; grid-row:2; display:grid; grid-template-columns:1fr 1fr 1fr; align-items:start; }
+html[data-variant="B"] .right-footer { grid-column:1 / -1; }
+html[data-variant="B"] .center { grid-column:2; grid-row:1; }
+html[data-variant="B"] .left { grid-column:1; grid-row:1; }
+html[data-variant="C"] .layout { display:flex; flex-direction:column; max-width:680px; margin:var(--s4) auto var(--s6); }
+html[data-variant="C"] .left { display:flex; gap:var(--s2); overflow-x:auto; padding:var(--s2); }
+html[data-variant="C"] .nav-item { padding:6px var(--s3); white-space:nowrap; }
+html[data-variant="C"] .compose-nav, html[data-variant="C"] .mini-profile { display:none; }
+html[data-variant="C"] .right { order:-1; display:grid; grid-template-columns:1fr 1fr; }
+html[data-variant="C"] .right .hot-panel { grid-column:1 / -1; }
+html[data-variant="C"] .center { width:100%; }
+html[data-variant="C"] .thumbs { grid-template-columns:repeat(2,1fr); }
+html[data-variant="C"] .thumb { height:140px; }
+html[data-variant="C"] .top-links .top-link { display:none; }
+html[data-variant="A"] .layout { grid-template-columns:190px minmax(0,600px) 300px; }
+html[data-variant="A"] .right { grid-column:3; }
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="topbar" data-pid="wb-topbar">
+  <div class="logo" data-pid="wb-logo">微</div>
+  <label class="search" data-pid="wb-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+    <input placeholder="搜索微博、找人" aria-label="搜索微博">
+  </label>
+  <nav class="top-links" data-pid="wb-top-links">
+    <span class="top-link" data-pid="wb-top-home">首页</span>
+    <span class="top-link" data-pid="wb-top-video">视频</span>
+    <span class="top-link" data-pid="wb-top-discover">发现</span>
+    <span class="top-link" data-pid="wb-top-game">游戏</span>
+    <span class="avatar" data-pid="wb-top-avatar">我</span>
+  </nav>
+</header>
+<main class="layout" data-pid="wb-layout">
+  <aside class="panel left" data-pid="wb-left-nav">
+    <div class="nav-item on" data-pid="wb-nav-home"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">首页</span></div>
+    <div class="nav-item" data-pid="wb-nav-hot"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 2 3 3 0-2 0-4 0-6z"/></svg></span><span class="nav-label">热门</span></div>
+    <div class="nav-item" data-pid="wb-nav-video"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="nav-label">视频</span></div>
+    <div class="nav-item" data-pid="wb-nav-msg"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v12H8l-4 3z"/></svg></span><span class="nav-label">消息</span></div>
+    <div class="nav-item" data-pid="wb-nav-fav"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 10l6-1z"/></svg></span><span class="nav-label">收藏</span></div>
+    <div class="nav-item" data-pid="wb-nav-me"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg></span><span class="nav-label">我的主页</span></div>
+    <button class="compose-nav" data-pid="wb-nav-compose">发微博</button>
+    <div class="mini-profile" data-pid="wb-nav-profile"><span class="avatar">林</span><div><strong>林间小筑</strong><span>关注 218 · 粉丝 1.2万</span></div></div>
+  </aside>
+
+  <section class="center" data-pid="wb-feed">
+    <div class="panel compose" data-pid="wb-compose">
+      <textarea class="compose-input" placeholder="有什么新鲜事想分享给大家？" data-pid="wb-compose-input"></textarea>
+      <div class="compose-tools" data-pid="wb-compose-tools">
+        <button class="tool" data-pid="wb-compose-emoji">表情</button>
+        <button class="tool" data-pid="wb-compose-image">图片</button>
+        <button class="tool" data-pid="wb-compose-video">视频</button>
+        <button class="tool" data-pid="wb-compose-topic">话题</button>
+        <button class="tool" data-pid="wb-compose-location">位置</button>
+        <button class="publish" data-pid="wb-compose-publish">发布</button>
+      </div>
+    </div>
+    <div class="panel" data-pid="wb-feed-panel">
+      <div class="tabs" data-pid="wb-feed-tabs">
+        <button class="tab on" data-pid="wb-tab-all">全部</button>
+        <button class="tab" data-pid="wb-tab-follow">关注</button>
+        <button class="tab" data-pid="wb-tab-hot">热门</button>
+        <button class="tab" data-pid="wb-tab-video">视频</button>
+      </div>
+      <article class="post" data-pid="wb-post-1">
+        <div class="post-avatar" style="background:#0b6e75" data-pid="wb-post-avatar-1">城</div>
+        <div class="post-body">
+          <div class="post-head"><b data-pid="wb-post-name-1">城市观察局</b><span style="color:var(--muted)">· 热门博主</span><time>12分钟前</time></div>
+          <div class="post-text" data-pid="wb-post-text-1">周末去河边走了走，城市漫游的路线又多了一条。傍晚的光线落在旧桥上，随手记录几张，希望你也喜欢这样的慢节奏。</div>
+          <div class="thumbs" data-pid="wb-post-thumbs-1">
+            <div class="thumb" style="background:linear-gradient(135deg,#d9e3df,#0b6e75)" data-pid="wb-thumb-1a"><span>旧桥 · 傍晚</span></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#d9e3df,#e07a4f)" data-pid="wb-thumb-1b"><span>河岸步道</span></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#d9e3df,#0b6e75)" data-pid="wb-thumb-1c"><span>公园一角</span></div>
+          </div>
+          <div class="post-actions" data-pid="wb-post-actions-1"><button data-pid="wb-act-repost-1">转发 128</button><button data-pid="wb-act-comment-1">评论 56</button><button data-pid="wb-act-like-1">赞 1,203</button></div>
+        </div>
+      </article>
+      <article class="post" data-pid="wb-post-2">
+        <div class="post-avatar" style="background:#5c757b" data-pid="wb-post-avatar-2">咖</div>
+        <div class="post-body">
+          <div class="post-head"><b data-pid="wb-post-name-2">咖啡日记</b><time>35分钟前</time></div>
+          <div class="post-text" data-pid="wb-post-text-2">今日份的手冲参数：15g 豆子，245g 水，水温 92℃。入口有柑橘和坚果的层次感。</div>
+          <div class="thumbs" data-pid="wb-post-thumbs-2">
+            <div class="thumb" style="background:linear-gradient(135deg,#e07a4f,#16333a)" data-pid="wb-thumb-2a"><span>手冲时刻</span></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#d9e3df,#e07a4f)" data-pid="wb-thumb-2b"><span>豆子特写</span></div>
+          </div>
+          <div class="post-actions" data-pid="wb-post-actions-2"><button data-pid="wb-act-repost-2">转发 24</button><button data-pid="wb-act-comment-2">评论 18</button><button data-pid="wb-act-like-2">赞 342</button></div>
+        </div>
+      </article>
+      <article class="post" data-pid="wb-post-3">
+        <div class="post-avatar" style="background:#0b6e75" data-pid="wb-post-avatar-3">科</div>
+        <div class="post-body">
+          <div class="post-head"><b data-pid="wb-post-name-3">科技小报</b><time>1小时前</time></div>
+          <div class="post-text" data-pid="wb-post-text-3">一份适合周末阅读的技术清单整理好了：从基础概念到实践项目，按顺序打卡即可。你有什么推荐？</div>
+          <div class="post-actions" data-pid="wb-post-actions-3"><button data-pid="wb-act-repost-3">转发 61</button><button data-pid="wb-act-comment-3">评论 89</button><button data-pid="wb-act-like-3">赞 527</button></div>
+        </div>
+      </article>
+      <article class="post" data-pid="wb-post-4">
+        <div class="post-avatar" style="background:#e07a4f" data-pid="wb-post-avatar-4">旅</div>
+        <div class="post-body">
+          <div class="post-head"><b data-pid="wb-post-name-4">旅行收藏夹</b><time>2小时前</time></div>
+          <div class="post-text" data-pid="wb-post-text-4">山海之间的小镇，早晨有雾，午后放晴。整理了一份三天两晚的散步路线，写在长文里了。</div>
+          <div class="post-actions" data-pid="wb-post-actions-4"><button data-pid="wb-act-repost-4">转发 92</button><button data-pid="wb-act-comment-4">评论 35</button><button data-pid="wb-act-like-4">赞 884</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <aside class="right" data-pid="wb-right">
+    <div class="panel hot-panel" data-pid="wb-hot-panel">
+      <div class="card-title" data-pid="wb-hot-title">微博热搜 <small>实时更新</small></div>
+      <div class="hot-row" data-pid="wb-hot-1"><span class="hot-num top">1</span><span class="hot-text">城市漫游成为周末新选择</span><span class="hot-count">289万</span></div>
+      <div class="hot-row" data-pid="wb-hot-2"><span class="hot-num top">2</span><span class="hot-text">秋季第一杯热饮你选了什么</span><span class="hot-count">176万</span></div>
+      <div class="hot-row" data-pid="wb-hot-3"><span class="hot-num top">3</span><span class="hot-text">这份作息调整指南请收好</span><span class="hot-count">143万</span></div>
+      <div class="hot-row" data-pid="wb-hot-4"><span class="hot-num">4</span><span class="hot-text">今日份天空美得像壁纸</span><span class="hot-count">98万</span></div>
+      <div class="hot-row" data-pid="wb-hot-5"><span class="hot-num">5</span><span class="hot-text">年轻人开始重新爱上逛书店</span><span class="hot-count">86万</span></div>
+      <div class="hot-row" data-pid="wb-hot-6"><span class="hot-num">6</span><span class="hot-text">周末去哪儿的小众目的地</span><span class="hot-count">74万</span></div>
+      <div class="hot-row" data-pid="wb-hot-7"><span class="hot-num">7</span><span class="hot-text">把阳台改造成小花园</span><span class="hot-count">61万</span></div>
+      <div class="hot-row" data-pid="wb-hot-8"><span class="hot-num">8</span><span class="hot-text">你最近单曲循环的歌</span><span class="hot-count">55万</span></div>
+    </div>
+    <div class="panel" data-pid="wb-rec-panel">
+      <div class="card-title" data-pid="wb-rec-title">你可能感兴趣 <small>换一换</small></div>
+      <div class="rec-item" data-pid="wb-rec-1"><span class="avatar" style="background:#e07a4f">摄</span><span>光影研究所</span><button data-pid="wb-rec-follow-1">关注</button></div>
+      <div class="rec-item" data-pid="wb-rec-2"><span class="avatar" style="background:#5c757b">读</span><span>每周一本书</span><button data-pid="wb-rec-follow-2">关注</button></div>
+      <div class="rec-item" data-pid="wb-rec-3"><span class="avatar" style="background:#5c757b">植</span><span>阳台种植日记</span><button data-pid="wb-rec-follow-3">关注</button></div>
+    </div>
+    <div class="panel" data-pid="wb-ad-panel">
+      <div class="card-title" data-pid="wb-ad-title">热门话题</div>
+      <div class="hot-row" data-pid="wb-topic-1"><span class="hot-text">慢生活提案</span><span class="hot-count">12.4亿阅读</span></div>
+      <div class="hot-row" data-pid="wb-topic-2"><span class="hot-text">周末去哪儿</span><span class="hot-count">9.8亿阅读</span></div>
+    </div>
+    <div class="right-footer" data-pid="wb-footer">关于我们 · 帮助中心 · 意见反馈 · 隐私政策<br>离线原型页面，仅用于界面结构演示</div>
+  </aside>
+</main>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="wb-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="wb-switch-label">A · 经典三栏</span>
+  <button type="button" data-step="1" data-pid="wb-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  const order = ['A', 'B', 'C'];
+  const labels = { A: 'A · 经典三栏', B: 'B · 双栏导航', C: 'C · 单列信息流' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    const label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    const u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  const initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.includes(initial) ? initial : 'A');
+  document.addEventListener('click', e => {
+    const btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    const i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-weibo-home-1"></i><i data-pid="ds-token-cn-weibo-home-2"></i><i data-pid="ds-token-cn-weibo-home-3"></i><i data-pid="ds-token-cn-weibo-home-4"></i><i data-pid="ds-token-cn-weibo-home-5"></i><i data-pid="ds-token-cn-weibo-home-6"></i><i data-pid="ds-token-cn-weibo-home-7"></i><i data-pid="ds-token-cn-weibo-home-8"></i></div></body>
+</html>

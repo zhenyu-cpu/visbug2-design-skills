@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service monitoring · Dashboards</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#16333a;background:#f4f7f5;font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:#5c757b}
+.tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:8px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{min-height:58px;border-bottom:1px solid #d9e3df;display:flex;align-items:center;gap:12px;padding:0 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
+.brandmark{width:26px;height:26px;border-radius:7px;background:#5c757b;color:#ffffff;display:grid;place-items:center;font-size:12px}
+.topsearch{position:relative;width:250px}
+.topsearch input{width:100%;height:32px;border:1px solid #d9e3df;border-radius:8px;background:#ffffff;padding:0 12px 0 32px;outline:none;font-size:12px}
+.topsearch .icon{position:absolute;left:9px;top:8px;color:#5c757b}
+.select{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 10px;font-size:12px}
+.primarybtn{border:0;background:#5c757b;color:#ffffff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700}
+.ghostbtn{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#5c757b);color:#ffffff;display:grid;place-items:center;font-size:10px;font-weight:700}
+.subnav{border-bottom:1px solid #d9e3df;display:flex;gap:2px;padding:0 20px;overflow:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:12px;color:#5c757b;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[data-current]{color:#5c757b;border-bottom-color:#5c757b;font-weight:700}
+.content{padding:20px;display:flex;flex-direction:column;gap:16px;max-width:1400px;width:100%;margin:0 auto}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pagehead h1{font-size:30px;letter-spacing:-.6px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dual{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.card{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:16px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cardhead h2{font-size:15px;margin:0}
+.cardhead h3{font-size:13px;margin:0}
+.kpi .klabel{font-size:11px;color:#5c757b}
+.kpi .kvalue{font-size:26px;font-weight:750;color:#5c757b;margin:4px 0}
+.kpi .kdelta{font-size:11px;color:#0b6e75}
+.kpi .kdelta.bad{color:#e07a4f}
+.dashcard{border:1px solid #d9e3df;border-radius:8px;padding:12px}
+.dashcard h4{margin:0 0 4px;font-size:13px}
+.dashcard p{margin:0 0 10px;font-size:11px;color:#5c757b}
+.dashcard .mini{height:36px;border-radius:4px;background:linear-gradient(90deg,#e3f2ef,#d9e3df);margin-bottom:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #d9e3df;margin-bottom:12px;overflow:auto}
+.filterrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid #d9e3df;background:#ffffff;border-radius:999px;padding:4px 10px;font-size:11px}
+.chip[data-current]{background:#f4f7f5;border-color:#5c757b;color:#5c757b;font-weight:700}
+.tblwrap{overflow:auto;border:1px solid #d9e3df;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e3f2ef;white-space:nowrap}
+th{background:#f4f7f5;color:#5c757b;font-weight:600;font-size:11px}
+th button{border:0;background:none;padding:0;font-weight:600;color:#5c757b;font-size:11px}
+th button:after{content:' ↕';font-size:10px}
+th button[data-sortdir="asc"]:after{content:' ↑'}
+th button[data-sortdir="desc"]:after{content:' ↓'}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4f7f5}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;background:#e3f2ef;color:#0b6e75}
+.pill.ok{background:#e3f2ef;color:#0b6e75}
+.pill.warn{background:#f4f7f5;color:#e07a4f}
+.pill.bad{background:#f4f7f5;color:#e07a4f}
+.linechart{width:100%;height:170px;border-bottom:1px solid #d9e3df}
+.bars{height:110px;display:flex;align-items:flex-end;gap:5px;border-bottom:1px solid #d9e3df}
+.bars i{flex:1;background:#d9e3df;border-radius:3px 3px 0 0;display:block;min-height:4px}
+.bars i:nth-child(5n){background:#5c757b}
+.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:10px}
+.heat i{aspect-ratio:1;background:#e3f2ef;border-radius:2px}
+.heat i:nth-child(3n){background:#d9e3df}
+.heat i:nth-child(7n){background:#5c757b}
+.servicemap{position:relative;height:250px;border:1px solid #d9e3df;border-radius:8px;background:#ffffff}
+.servicemap svg{width:100%;height:100%}
+.node-label{font-size:11px;fill:#16333a}
+.node-sub{font-size:9px;fill:#5c757b}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:0 0 14px;position:relative}
+.timeline li:before{content:'';position:absolute;left:6px;top:12px;bottom:0;width:1px;background:#d9e3df}
+.timeline li:last-child:before{display:none}
+.eventdot{width:13px;height:13px;border-radius:50%;background:#5c757b;margin-top:4px;box-shadow:0 0 0 3px #f4f7f5}
+.eventdot.warn{background:#e07a4f;box-shadow:0 0 0 3px #f4f7f5}
+.eventdot.ok{background:#0b6e75;box-shadow:0 0 0 3px #e3f2ef}
+.eventbody b{font-size:12px;display:block}
+.eventbody span{font-size:11px;color:#5c757b}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#5c757b}
+.field input,.field select,.field textarea{border:1px solid #d9e3df;border-radius:7px;padding:8px;background:#ffffff;font-size:12px;width:100%}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px}
+.toggle i{width:30px;height:16px;border-radius:999px;background:#d9e3df;position:relative;display:inline-block}
+.toggle i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff}
+.toggle[data-on] i{background:#5c757b}
+.toggle[data-on] i:after{left:16px}
+.pager{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.pager button{border:1px solid #d9e3df;background:#ffffff;border-radius:6px;padding:5px 10px;font-size:11px}
+.pager button[data-current]{background:#5c757b;color:#ffffff;border-color:#5c757b}
+.modal{display:none;position:fixed;inset:0;background:#16333a;z-index:120;place-items:center;padding:20px}
+.modal.is-open{display:grid}
+.modalbox{width:min(480px,100%);border:1px solid #d9e3df;background:#ffffff;border-radius:10px;padding:20px}
+.modalbox h2{margin:0 0 4px;font-size:18px}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #d9e3df;border-radius:999px;box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:#f4f7f5;border-radius:999px;padding:5px 12px;font-size:12px}
+.variant-switcher span{font-size:12px;min-width:150px;text-align:center;font-weight:700}
+html[data-variant="A"] .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-variant="A"] .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="B"] .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="B"] .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-variant="B"] .dual{grid-template-columns:1fr}
+html[data-variant="B"] .topbar{padding:8px 14px;gap:8px}
+html[data-variant="C"] .grid4,html[data-variant="C"] .grid2,html[data-variant="C"] .grid3,html[data-variant="C"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .topbar{padding:10px 14px}
+html[data-variant="C"] .servicemap{height:210px}
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="app" data-pid="dd-shell">
+  <header class="topbar" data-pid="dd-topbar">
+    <div class="brand" data-pid="dd-brand"><span class="brandmark" data-pid="dd-brandmark" style="font-weight: 900; position: relative; top: 1px;">DD</span><span data-pid="dd-brand-label" style="font-weight: 900;">Monitor Cloud ·</span></div>
+    <div class="topsearch" data-pid="dd-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" placeholder="Search metrics, hosts, monitors" aria-label="Search"></div>
+    <select class="select" aria-label="Organization" data-pid="dd-org-select" style="border-color: #0b6e75;"><option>Acme Studio</option><option>Northwind Co.</option></select>
+    <select class="select" aria-label="Environment" data-pid="dd-env-select"><option>prod</option><option>staging</option><option>dev</option></select>
+    <select class="select" aria-label="Time range" data-pid="dd-time-select"><option>Last 1 hour</option><option>Last 24 hours</option><option>Last 7 days</option></select>
+    <button type="button" class="ghostbtn" data-pid="dd-refresh-btn">Refresh</button>
+    <button type="button" class="primarybtn" data-modal-open="#dd-modal" data-pid="dd-new-monitor">New monitor</button>
+    <div class="avatar" data-pid="dd-user-avatar">AM</div>
+  </header>
+  <nav class="subnav" data-pid="dd-subnav" aria-label="Sections">
+    <button type="button" class="tab" data-current="true" data-tab-target="#dd-panel-overview" data-pid="dd-tab-overview">Overview</button>
+    <button type="button" class="tab" data-tab-target="#dd-panel-metrics" data-pid="dd-tab-metrics">Metrics</button>
+    <button type="button" class="tab" data-tab-target="#dd-panel-alerts" data-pid="dd-tab-alerts">Alerts</button>
+    <button type="button" class="tab" data-tab-target="#dd-panel-events" data-pid="dd-tab-events">Events</button>
+    <button type="button" class="tab" data-tab-target="#dd-panel-dashboards" data-pid="dd-tab-dashboards">Dashboards</button>
+  </nav>
+  <main class="content" data-pid="dd-content">
+    <div class="pagehead" data-pid="dd-page-head">
+      <div><h1 data-pid="dd-page-title">Service monitoring</h1><div class="muted tiny" data-pid="dd-page-sub">prod environment · updated 32 seconds ago</div></div>
+      <div class="row" data-pid="dd-head-actions"><button type="button" class="ghostbtn" data-pid="dd-share-btn">Share dashboard</button><button type="button" class="ghostbtn" data-pid="dd-edit-btn">Edit layout</button></div>
+    </div>
+
+    <section data-pid="dd-dashboard-list">
+      <div class="cardhead" data-pid="dd-dashlist-head"><h2 data-pid="dd-dashlist-title">Dashboards</h2><button type="button" class="ghostbtn" data-modal-open="#dd-modal" data-pid="dd-dashlist-new">Create dashboard</button></div>
+      <div class="grid4" data-pid="dd-dashboard-grid">
+        <article class="card dashcard" data-pid="dd-dash-1"><div class="mini" data-pid="dd-dash1-mini"></div><h4 data-pid="dd-dash1-name">Service overview</h4><p data-pid="dd-dash1-desc">12 widgets · viewed 2 hours ago</p><button type="button" class="ghostbtn" data-pid="dd-dash1-open">Open</button></article>
+        <article class="card dashcard" data-pid="dd-dash-2"><div class="mini" data-pid="dd-dash2-mini"></div><h4 data-pid="dd-dash2-name">API performance</h4><p data-pid="dd-dash2-desc">9 widgets · viewed yesterday</p><button type="button" class="ghostbtn" data-pid="dd-dash2-open">Open</button></article>
+        <article class="card dashcard" data-pid="dd-dash-3"><div class="mini" data-pid="dd-dash3-mini"></div><h4 data-pid="dd-dash3-name">Infrastructure</h4><p data-pid="dd-dash3-desc">18 widgets · viewed 3 days ago</p><button type="button" class="ghostbtn" data-pid="dd-dash3-open">Open</button></article>
+        <article class="card dashcard" data-pid="dd-dash-4"><div class="mini" data-pid="dd-dash4-mini"></div><h4 data-pid="dd-dash4-name">Frontend vitals</h4><p data-pid="dd-dash4-desc">7 widgets · viewed last week</p><button type="button" class="ghostbtn" data-pid="dd-dash4-open">Open</button></article>
+      </div>
+    </section>
+
+    <div class="dual">
+      <section class="card" data-pid="dd-service-map">
+        <div class="cardhead" data-pid="dd-map-head"><h2 data-pid="dd-map-title">Service map</h2><span class="pill ok" data-pid="dd-map-status">All services up</span></div>
+        <div class="servicemap" data-pid="dd-map-canvas">
+          <svg viewBox="0 0 600 250" role="img" aria-label="Service dependency map" data-pid="dd-map-svg">
+            <g stroke="#d9e3df" stroke-width="2" fill="none" data-pid="dd-map-links"><path d="M120 125H220M280 125H370M430 125H510M240 80L350 60M250 170L360 190"></path></g>
+            <g data-pid="dd-map-nodes">
+              <circle cx="90" cy="125" r="28" fill="#e3f2ef" stroke="#5c757b" stroke-width="2" data-pid="dd-node-gateway"></circle><text x="90" y="129" text-anchor="middle" class="node-label" data-pid="dd-node-gateway-label">Edge</text>
+              <circle cx="250" cy="125" r="30" fill="#e3f2ef" stroke="#5c757b" stroke-width="2" data-pid="dd-node-api"></circle><text x="250" y="129" text-anchor="middle" class="node-label" data-pid="dd-node-api-label">API</text>
+              <circle cx="400" cy="125" r="30" fill="#e3f2ef" stroke="#5c757b" stroke-width="2" data-pid="dd-node-worker"></circle><text x="400" y="129" text-anchor="middle" class="node-label" data-pid="dd-node-worker-label">Worker</text>
+              <circle cx="540" cy="125" r="28" fill="#e3f2ef" stroke="#0b6e75" stroke-width="2" data-pid="dd-node-db"></circle><text x="540" y="129" text-anchor="middle" class="node-label" data-pid="dd-node-db-label">Data</text>
+              <circle cx="300" cy="55" r="24" fill="#f4f7f5" stroke="#e07a4f" stroke-width="2" data-pid="dd-node-cache"></circle><text x="300" y="59" text-anchor="middle" class="node-label" data-pid="dd-node-cache-label">Cache</text>
+              <circle cx="305" cy="195" r="24" fill="#e3f2ef" stroke="#5c757b" stroke-width="2" data-pid="dd-node-queue"></circle><text x="305" y="199" text-anchor="middle" class="node-label" data-pid="dd-node-queue-label">Queue</text>
+            </g>
+            <g data-pid="dd-map-legends"><text x="20" y="25" class="node-sub" data-pid="dd-map-caption">prod · 6 services · 5 links</text><text x="470" y="235" class="node-sub" data-pid="dd-map-legend">green = healthy · amber = degraded</text></g>
+          </svg>
+        </div>
+      </section>
+      <section class="card" data-pid="dd-metric-summary">
+        <div class="cardhead" data-pid="dd-metrics-head"><h2 data-pid="dd-metrics-title">Key metrics</h2><select class="select" aria-label="Metric window" data-pid="dd-metrics-window"><option>Last hour</option><option>Last day</option></select></div>
+        <div class="grid2" data-pid="dd-metric-cards">
+          <article class="card kpi" data-pid="dd-metric-1"><div class="klabel" data-pid="dd-metric1-label">Request rate</div><div class="kvalue" data-pid="dd-metric1-value">4,218 req/s</div><div class="kdelta" data-pid="dd-metric1-delta">↑ 6.4%</div></article>
+          <article class="card kpi" data-pid="dd-metric-2"><div class="klabel" data-pid="dd-metric2-label">P95 latency</div><div class="kvalue" data-pid="dd-metric2-value">238 ms</div><div class="kdelta bad" data-pid="dd-metric2-delta">↑ 18 ms</div></article>
+          <article class="card kpi" data-pid="dd-metric-3"><div class="klabel" data-pid="dd-metric3-label">Error rate</div><div class="kvalue" data-pid="dd-metric3-value">0.42%</div><div class="kdelta" data-pid="dd-metric3-delta">↓ 0.08 pts</div></article>
+          <article class="card kpi" data-pid="dd-metric-4"><div class="klabel" data-pid="dd-metric4-label">Apdex</div><div class="kvalue" data-pid="dd-metric4-value">0.94</div><div class="kdelta" data-pid="dd-metric4-delta">steady</div></article>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" data-pid="dd-metrics-charts">
+      <div class="cardhead" data-pid="dd-charts-head"><h2 data-pid="dd-charts-title">Metric charts</h2><div class="filterrow" data-pid="dd-chart-filters"><button type="button" class="chip" data-current="true" data-pid="dd-chart-filter-latency">Latency</button><button type="button" class="chip" data-pid="dd-chart-filter-traffic">Traffic</button><button type="button" class="chip" data-pid="dd-chart-filter-errors">Errors</button></div></div>
+      <div class="grid2" data-pid="dd-chart-grid">
+        <article class="card" data-pid="dd-linechart-card"><h3 data-pid="dd-linechart-title">Response time by service</h3><svg class="linechart" viewBox="0 0 320 170" preserveAspectRatio="none" data-pid="dd-linechart-svg"><g stroke="#e3f2ef" data-pid="dd-linegrid"><path d="M0 35h320M0 85h320M0 135h320"></path></g><polyline points="0,130 40,115 80,122 120,90 160,102 200,64 240,80 280,45 320,58" fill="none" stroke="#5c757b" stroke-width="3" data-pid="dd-line-main"></polyline><polyline points="0,146 40,140 80,142 120,130 160,134 200,120 240,126 280,110 320,116" fill="none" stroke="#d9e3df" stroke-width="2" data-pid="dd-line-prev"></polyline></svg><div class="tiny muted" data-pid="dd-linechart-note">Solid: current window · light: previous window</div></article>
+        <article class="card" data-pid="dd-barchart-card"><h3 data-pid="dd-barchart-title">Requests by minute</h3><div class="bars" data-pid="dd-bars"><i style="height:32%" data-pid="dd-bar-1"></i><i style="height:48%" data-pid="dd-bar-2"></i><i style="height:61%" data-pid="dd-bar-3"></i><i style="height:44%" data-pid="dd-bar-4"></i><i style="height:72%" data-pid="dd-bar-5"></i><i style="height:83%" data-pid="dd-bar-6"></i><i style="height:57%" data-pid="dd-bar-7"></i><i style="height:69%" data-pid="dd-bar-8"></i><i style="height:91%" data-pid="dd-bar-9"></i><i style="height:64%" data-pid="dd-bar-10"></i><i style="height:76%" data-pid="dd-bar-11"></i><i style="height:52%" data-pid="dd-bar-12"></i></div><div class="heat" data-pid="dd-heatmap"><i data-pid="dd-heat-1"></i><i data-pid="dd-heat-2"></i><i data-pid="dd-heat-3"></i><i data-pid="dd-heat-4"></i><i data-pid="dd-heat-5"></i><i data-pid="dd-heat-6"></i><i data-pid="dd-heat-7"></i><i data-pid="dd-heat-8"></i><i data-pid="dd-heat-9"></i><i data-pid="dd-heat-10"></i><i data-pid="dd-heat-11"></i><i data-pid="dd-heat-12"></i></div><div class="tiny muted" data-pid="dd-heatnote">Host heatmap · 12 hosts</div></article>
+      </div>
+    </section>
+
+    <section class="card" data-pid="dd-alert-list">
+      <div class="cardhead" data-pid="dd-alert-head"><h2 data-pid="dd-alert-title">Alerts</h2><span class="pill bad" data-pid="dd-alert-count">2 firing</span></div>
+      <div class="tabs" data-pid="dd-alert-tabs"><button type="button" class="tab" data-current="true" data-tab-target="#dd-panel-alerts" data-pid="dd-alert-tab-all">All monitors</button><button type="button" class="tab" data-tab-target="#dd-panel-events" data-pid="dd-alert-tab-firing">Firing</button><button type="button" class="tab" data-tab-target="#dd-panel-overview" data-pid="dd-alert-tab-ok">OK</button></div>
+      <div class="filterrow" data-pid="dd-alert-filters"><button type="button" class="chip" data-current="true" data-filter-set="#dd-alert-table" data-filter-value="" data-pid="dd-alert-filter-all">All</button><button type="button" class="chip" data-filter-set="#dd-alert-table" data-filter-value="firing" data-pid="dd-alert-filter-firing">Firing</button><button type="button" class="chip" data-filter-set="#dd-alert-table" data-filter-value="warn" data-pid="dd-alert-filter-warn">Warning</button><button type="button" class="chip" data-filter-set="#dd-alert-table" data-filter-value="ok" data-pid="dd-alert-filter-ok">Recovered</button><input class="select" type="search" placeholder="Filter monitors" aria-label="Filter monitors" data-pid="dd-alert-filter-input"></div>
+      <div class="tblwrap" data-pid="dd-alert-table"><table data-pid="dd-alert-grid"><thead data-pid="dd-alert-thead"><tr data-pid="dd-alert-hrow"><th data-pid="dd-alert-th-monitor"><button type="button" data-sort-key="monitor" data-pid="dd-sort-monitor">Monitor</button></th><th data-pid="dd-alert-th-severity">Severity</th><th data-pid="dd-alert-th-status"><button type="button" data-sort-key="status" data-pid="dd-sort-status">Status</button></th><th data-pid="dd-alert-th-time"><button type="button" data-sort-key="time" data-pid="dd-sort-time">Triggered</button></th><th data-pid="dd-alert-th-owner">Owner</th><th data-pid="dd-alert-th-action">Action</th></tr></thead><tbody data-pid="dd-alert-tbody">
+        <tr data-row-status="firing" data-pid="dd-alertrow-1"><td data-pid="dd-alert1-monitor">API latency above 300 ms</td><td><span class="pill bad" data-pid="dd-alert1-severity">Critical</span></td><td><span class="pill bad" data-pid="dd-alert1-status">Firing</span></td><td data-pid="dd-alert1-time">12 min ago</td><td data-pid="dd-alert1-owner">Platform</td><td><button type="button" class="ghostbtn" data-modal-open="#dd-modal" data-pid="dd-alert1-action">Investigate</button></td></tr>
+        <tr data-row-status="warn" data-pid="dd-alertrow-2"><td data-pid="dd-alert2-monitor">Cache hit rate below 80%</td><td><span class="pill warn" data-pid="dd-alert2-severity">Warning</span></td><td><span class="pill warn" data-pid="dd-alert2-status">Warning</span></td><td data-pid="dd-alert2-time">36 min ago</td><td data-pid="dd-alert2-owner">Infra</td><td><button type="button" class="ghostbtn" data-modal-open="#dd-modal" data-pid="dd-alert2-action">Investigate</button></td></tr>
+        <tr data-row-status="firing" data-pid="dd-alertrow-3"><td data-pid="dd-alert3-monitor">Worker queue depth</td><td><span class="pill bad" data-pid="dd-alert3-severity">Critical</span></td><td><span class="pill bad" data-pid="dd-alert3-status">Firing</span></td><td data-pid="dd-alert3-time">1 hour ago</td><td data-pid="dd-alert3-owner">Platform</td><td><button type="button" class="ghostbtn" data-modal-open="#dd-modal" data-pid="dd-alert3-action">Investigate</button></td></tr>
+        <tr data-row-status="ok" data-pid="dd-alertrow-4"><td data-pid="dd-alert4-monitor">Error rate above 2%</td><td><span class="pill" data-pid="dd-alert4-severity">Info</span></td><td><span class="pill ok" data-pid="dd-alert4-status">Recovered</span></td><td data-pid="dd-alert4-time">Yesterday</td><td data-pid="dd-alert4-owner">App team</td><td><button type="button" class="ghostbtn" data-pid="dd-alert4-action">View</button></td></tr>
+        <tr data-row-status="ok" data-pid="dd-alertrow-5"><td data-pid="dd-alert5-monitor">Disk usage above 85%</td><td><span class="pill" data-pid="dd-alert5-severity">Info</span></td><td><span class="pill ok" data-pid="dd-alert5-status">Recovered</span></td><td data-pid="dd-alert5-time">2 days ago</td><td data-pid="dd-alert5-owner">Infra</td><td><button type="button" class="ghostbtn" data-pid="dd-alert5-action">View</button></td></tr>
+      </tbody></table></div>
+      <div class="pager" data-pid="dd-alert-pager"><button type="button" data-pid="dd-page-prev">Previous</button><button type="button" data-current="true" data-pid="dd-page-1">1</button><button type="button" data-pid="dd-page-2">2</button><button type="button" data-pid="dd-page-next">Next</button></div>
+    </section>
+
+    <section class="card" data-pid="dd-event-timeline">
+      <div class="cardhead" data-pid="dd-timeline-head"><h2 data-pid="dd-timeline-title">Event timeline</h2><button type="button" class="ghostbtn" data-pid="dd-timeline-export">Export events</button></div>
+      <ul class="timeline" data-pid="dd-timeline-list">
+        <li data-pid="dd-event-1"><span class="eventdot" data-pid="dd-event1-dot"></span><div class="eventbody"><b data-pid="dd-event1-title">Alert fired: API latency above 300 ms</b><span data-pid="dd-event1-time">12 minutes ago · by monitor api-latency-prod</span></div></li>
+        <li data-pid="dd-event-2"><span class="eventdot warn" data-pid="dd-event2-dot"></span><div class="eventbody"><b data-pid="dd-event2-title">Deploy completed: api-service v2.8.1</b><span data-pid="dd-event2-time">28 minutes ago · by release pipeline</span></div></li>
+        <li data-pid="dd-event-3"><span class="eventdot warn" data-pid="dd-event3-dot"></span><div class="eventbody"><b data-pid="dd-event3-title">Cache hit rate entered warning range</b><span data-pid="dd-event3-time">36 minutes ago · by monitor cache-hit-rate</span></div></li>
+        <li data-pid="dd-event-4"><span class="eventdot ok" data-pid="dd-event4-dot"></span><div class="eventbody"><b data-pid="dd-event4-title">Alert recovered: error rate above 2%</b><span data-pid="dd-event4-time">Yesterday · by monitor error-rate-prod</span></div></li>
+        <li data-pid="dd-event-5"><span class="eventdot ok" data-pid="dd-event5-dot"></span><div class="eventbody"><b data-pid="dd-event5-title">Dashboard updated: Service overview</b><span data-pid="dd-event5-time">2 days ago · by Sofia Ramirez</span></div></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="dd-modal" data-pid="dd-modal" role="dialog" aria-modal="true" aria-label="Create monitor">
+  <div class="modalbox" data-pid="dd-modal-box">
+    <div class="spread" data-pid="dd-modal-head"><h2 data-pid="dd-modal-title">Create a monitor</h2><button type="button" class="ghostbtn" data-modal-close="" data-pid="dd-modal-close">Close</button></div>
+    <p class="muted tiny" data-pid="dd-modal-desc">Configure a threshold monitor for a metric.</p>
+    <form data-pid="dd-monitor-form">
+      <div class="formgrid" data-pid="dd-monitor-grid">
+        <label class="field" data-pid="dd-field-name">Monitor name<input type="text" placeholder="API latency" data-pid="dd-input-name"></label>
+        <label class="field" data-pid="dd-field-metric">Metric<select data-pid="dd-select-metric"><option>trace.http.request.duration</option><option>system.cpu.user</option><option>custom.queue.depth</option></select></label>
+        <label class="field" data-pid="dd-field-threshold">Threshold<input type="number" placeholder="300" data-pid="dd-input-threshold"></label>
+        <label class="field" data-pid="dd-field-window">Evaluation window<select data-pid="dd-select-window"><option>Last 5 minutes</option><option>Last 15 minutes</option></select></label>
+      </div>
+      <label class="field" style="margin-top:10px" data-pid="dd-field-note">Notification note<textarea rows="2" placeholder="Where should alerts go?" data-pid="dd-input-note"></textarea></label>
+      <label class="toggle" style="margin-top:10px" data-on="" data-pid="dd-toggle-notify"><i></i>Notify on-call team</label>
+      <div class="modalfoot" data-pid="dd-modal-foot"><button type="button" class="ghostbtn" data-modal-close="" data-pid="dd-modal-cancel">Cancel</button><button type="button" class="primarybtn" data-modal-close="" data-pid="dd-modal-submit">Create monitor</button></div>
+    </form>
+  </div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="dd-vswitch">
+  <button type="button" data-step="-1" data-pid="dd-vprev">上一个</button>
+  <span id="variant-label">A · Two-column view</span>
+  <button type="button" data-step="1" data-pid="dd-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Two-column view',B:'B · Dense grid',C:'C · Stacked view'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector(open.getAttribute('data-modal-open'));if(m)m.classList.add('is-open');return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var box=close.closest('.modal');if(box)box.classList.remove('is-open');return;}
+    var tab=t.closest('.tab[data-tab-target]');
+    if(tab){var tabs=tab.parentNode.querySelectorAll('.tab');for(var k=0;k<tabs.length;k++)tabs[k].removeAttribute('data-current');tab.setAttribute('data-current','true');var panel=document.querySelector(tab.getAttribute('data-tab-target'));if(panel)panel.hidden=false;return;}
+    var chip=t.closest('.chip[data-filter-set]');
+    if(chip){var scope=chip.parentNode;var peers=scope.querySelectorAll('.chip');for(var n=0;n<peers.length;n++)peers[n].removeAttribute('data-current');chip.setAttribute('data-current','true');var table=document.querySelector(chip.getAttribute('data-filter-set'));if(table){var v=chip.getAttribute('data-filter-value');table.setAttribute('data-filter',v||'');var rows=table.querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++)rows[r].hidden=!!v&&rows[r].getAttribute('data-row-status')!==v;}return;}
+    var chip2=t.closest('.filterrow > .chip:not([data-filter-set])');
+    if(chip2){var sib=chip2.parentNode.querySelectorAll('.chip');for(var a=0;a<sib.length;a++)sib[a].removeAttribute('data-current');chip2.setAttribute('data-current','true');return;}
+    var sort=t.closest('button[data-sort-key]');
+    if(sort){var dir=sort.getAttribute('data-sortdir')==='asc'?'desc':'asc';sort.setAttribute('data-sortdir',dir);return;}
+    var toggle=t.closest('.toggle');
+    if(toggle){if(toggle.hasAttribute('data-on'))toggle.removeAttribute('data-on');else toggle.setAttribute('data-on','');return;}
+    var pgr=t.closest('.pager button');
+    if(pgr){var pb=pgr.parentNode.querySelectorAll('button');for(var p=0;p<pb.length;p++)pb[p].removeAttribute('data-current');pgr.setAttribute('data-current','true');}
+  },true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-datadog-dashboard-1"></i><i data-pid="ds-token-en-datadog-dashboard-2"></i><i data-pid="ds-token-en-datadog-dashboard-3"></i><i data-pid="ds-token-en-datadog-dashboard-4"></i><i data-pid="ds-token-en-datadog-dashboard-5"></i><i data-pid="ds-token-en-datadog-dashboard-6"></i><i data-pid="ds-token-en-datadog-dashboard-7"></i><i data-pid="ds-token-en-datadog-dashboard-8"></i></div></body><omp-overlay></omp-overlay></html>

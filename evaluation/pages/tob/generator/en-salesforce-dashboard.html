@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales workspace · offline prototype</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; color: #16333a; background: #f4f7f5; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+.icon { width: 16px; height: 16px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.muted { color: #5c757b; font-size: 12px; }
+.card { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 16px; }
+.topbar { display: flex; align-items: center; gap: 16px; height: 58px; padding: 0 20px; background: #ffffff; border-bottom: 1px solid #d9e3df; position: sticky; top: 0; z-index: 10; }
+.brand { font-weight: 800; font-size: 19px; color: #0b6e75; display: flex; align-items: center; gap: 8px; }
+.brand-mark { width: 28px; height: 28px; border-radius: 50%; background: #0b6e75; color: #ffffff; display: grid; place-items: center; font-size: 12px; }
+.search { flex: 1; max-width: 420px; border: 1px solid #d9e3df; border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
+.search input { border: 0; outline: 0; flex: 1; min-width: 0; }
+.primary-btn { background: #0b6e75; color: #ffffff; border-radius: 4px; padding: 8px 14px; font-weight: 600; }
+.top-actions { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: #5c757b; color: #ffffff; display: grid; place-items: center; font-size: 11px; }
+.obj-nav { display: flex; gap: 18px; padding: 0 20px; background: #ffffff; border-bottom: 1px solid #d9e3df; overflow-x: auto; }
+.obj-link { padding: 11px 2px; border-bottom: 3px solid transparent; white-space: nowrap; font-size: 13px; }
+.obj-link[data-current] { color: #0b6e75; border-color: #0b6e75; font-weight: 700; }
+.shell { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 16px; padding: 16px 20px 32px; max-width: 1500px; margin: 0 auto; align-items: start; }
+.sidebar { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 12px; }
+.side-link { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 6px; }
+.side-link[data-current] { background: #e3f2ef; color: #0b6e75; font-weight: 700; }
+.side-group-title { font-size: 11px; text-transform: uppercase; color: #5c757b; padding: 12px 10px 4px; }
+.main { min-width: 0; }
+.page-title { font-size: 30px; margin: 4px 0 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.kpi { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; }
+.kpi-label { font-size: 12px; color: #5c757b; }
+.kpi-value { font-size: 26px; font-weight: 700; margin: 6px 0 2px; color: #0b6e75; }
+.trend { font-size: 11px; color: #0b6e75; }
+.charts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 14px; }
+.chart-card { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; }
+.chart-card h3, .panel h3 { margin: 0 0 12px; font-size: 15px; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.lower { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 12px; margin-top: 14px; }
+.panel { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; }
+.panel-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.panel-head h3 { margin: 0; font-size: 15px; }
+.filter { border: 1px solid #d9e3df; border-radius: 4px; padding: 5px 8px; font-size: 12px; background: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3f2ef; }
+th button { color: #0b6e75; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+th button[data-sort="asc"] .icon { transform: rotate(180deg); }
+.status { border-radius: 999px; padding: 2px 8px; font-size: 11px; background: #e3f2ef; color: #0b6e75; }
+.status.won { background: #e3f2ef; color: #0b6e75; }
+.task { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid #e3f2ef; }
+.task:last-child { border-bottom: 0; }
+.modal { display: none; position: fixed; inset: 0; background: #16333a; z-index: 100; place-items: center; }
+.modal.open { display: grid; }
+.modal-card { background: #ffffff; border-radius: 8px; width: min(440px,92vw); padding: 20px; }
+.modal-card h2 { margin: 0 0 12px; font-size: 18px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 12px; }
+.field input, .field select, .field textarea { border: 1px solid #d9e3df; border-radius: 4px; padding: 7px 9px; }
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 8px; background: #16333a; color: #ffffff; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+.variant-switcher button { background: #ffffff; color: #ffffff; border-radius: 999px; padding: 4px 10px; }
+html[data-variant="A"] .shell { grid-template-columns: 210px minmax(0,1fr); }
+html[data-variant="A"] .charts { grid-template-columns: 1.4fr 1fr; }
+html[data-variant="B"] .shell { grid-template-columns: 1fr; }
+html[data-variant="B"] .sidebar { display: flex; flex-wrap: wrap; gap: 6px; }
+html[data-variant="B"] .side-link { width: auto; }
+html[data-variant="B"] .side-group-title { display: none; }
+html[data-variant="B"] .charts { grid-template-columns: 1fr; }
+html[data-variant="B"] .lower { grid-template-columns: 1fr 1fr; }
+html[data-variant="C"] .shell { grid-template-columns: minmax(0,1fr) 200px; }
+html[data-variant="C"] .sidebar { grid-column: 2; grid-row: 1; }
+html[data-variant="C"] .main { grid-column: 1; grid-row: 1; }
+html[data-variant="C"] .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .lower { grid-template-columns: 1fr; }
+html[data-variant="C"] .obj-nav { flex-wrap: wrap; }
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="topbar" data-pid="sf-topbar">
+  <div class="brand" data-pid="sf-brand"><span class="brand-mark">S</span><span>CloudForce</span></div>
+  <label class="search" data-pid="sf-global-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Search accounts, contacts, reports"></label>
+  <button class="primary-btn" data-pid="sf-create-btn" data-action="modal-open" type="button">+ New</button>
+  <div class="top-actions" data-pid="sf-top-actions">
+    <button data-pid="sf-help" type="button" title="Help">?</button>
+    <button data-pid="sf-notifications" type="button" title="Notifications">◎</button>
+    <span class="avatar" data-pid="sf-avatar">AL</span>
+  </div>
+</header>
+
+<nav class="obj-nav" data-pid="sf-object-nav">
+  <button class="obj-link" data-pid="sf-obj-home" data-action="nav" data-current="true" type="button">Home</button>
+  <button class="obj-link" data-pid="sf-obj-accounts" data-action="nav" type="button">Accounts</button>
+  <button class="obj-link" data-pid="sf-obj-contacts" data-action="nav" type="button">Contacts</button>
+  <button class="obj-link" data-pid="sf-obj-opportunities" data-action="nav" type="button">Opportunities</button>
+  <button class="obj-link" data-pid="sf-obj-leads" data-action="nav" type="button">Leads</button>
+  <button class="obj-link" data-pid="sf-obj-reports" data-action="nav" type="button">Reports</button>
+</nav>
+
+<div class="shell" data-pid="sf-shell">
+  <aside class="sidebar" data-pid="sf-sidebar">
+    <div class="side-group-title">Workspace</div>
+    <button class="side-link" data-pid="sf-nav-overview" data-action="nav" data-current="true" type="button">Overview</button>
+    <button class="side-link" data-pid="sf-nav-sales" data-action="nav" type="button">Sales Team</button>
+    <button class="side-link" data-pid="sf-nav-pipeline" data-action="nav" type="button">Pipeline</button>
+    <button class="side-link" data-pid="sf-nav-forecast" data-action="nav" type="button">Forecasts</button>
+    <div class="side-group-title">Personal</div>
+    <button class="side-link" data-pid="sf-nav-tasks" data-action="nav" type="button">My Tasks</button>
+    <button class="side-link" data-pid="sf-nav-events" data-action="nav" type="button">Events</button>
+    <button class="side-link" data-pid="sf-nav-dashboards" data-action="nav" type="button">Dashboards</button>
+  </aside>
+
+  <main class="main" data-pid="sf-main">
+    <h1 class="page-title" data-pid="sf-page-title">Sales Workspace</h1>
+    <section class="kpi-grid" data-pid="sf-kpi-grid">
+      <div class="kpi" data-pid="sf-kpi-revenue"><div class="kpi-label">Closed revenue</div><div class="kpi-value">$482,600</div><div class="trend">▲ 12.4% vs last month</div></div>
+      <div class="kpi" data-pid="sf-kpi-deals"><div class="kpi-label">Open deals</div><div class="kpi-value">128</div><div class="trend">▲ 8 new this week</div></div>
+      <div class="kpi" data-pid="sf-kpi-winrate"><div class="kpi-label">Win rate</div><div class="kpi-value">34.8%</div><div class="trend">▲ 2.1 points</div></div>
+      <div class="kpi" data-pid="sf-kpi-cycle"><div class="kpi-label">Avg. cycle days</div><div class="kpi-value">42</div><div class="trend">▼ 3 days faster</div></div>
+    </section>
+
+    <section class="charts" data-pid="sf-charts">
+      <div class="chart-card" data-pid="sf-chart-revenue">
+        <h3>Revenue trend</h3>
+        <div class="tabs" data-pid="sf-chart-tabs"><button class="tab" data-pid="sf-tab-month" data-action="tab" data-current="true" type="button">Monthly</button><button class="tab" data-pid="sf-tab-quarter" data-action="tab" type="button">Quarterly</button><button class="tab" data-pid="sf-tab-year" data-action="tab" type="button">Yearly</button></div>
+        <svg class="chart-svg" viewBox="0 0 500 160" role="img" aria-label="Revenue bar chart"><path d="M10 140h480" stroke="#d9e3df"/><rect x="30" y="80" width="38" height="60" fill="#0b6e75" opacity=".65"/><rect x="90" y="60" width="38" height="80" fill="#0b6e75" opacity=".75"/><rect x="150" y="95" width="38" height="45" fill="#0b6e75" opacity=".6"/><rect x="210" y="45" width="38" height="95" fill="#0b6e75" opacity=".85"/><rect x="270" y="70" width="38" height="70" fill="#0b6e75" opacity=".75"/><rect x="330" y="35" width="38" height="105" fill="#0b6e75"/><rect x="390" y="58" width="38" height="82" fill="#0b6e75" opacity=".8"/><rect x="450" y="25" width="38" height="115" fill="#0b6e75"/></svg>
+      </div>
+      <div class="chart-card" data-pid="sf-chart-pipeline">
+        <h3>Pipeline by stage</h3>
+        <svg class="chart-svg" viewBox="0 0 320 160" role="img" aria-label="Pipeline line chart"><path d="M10 140h300" stroke="#d9e3df"/><polyline points="20,120 80,100 140,110 200,60 260,45 300,30" fill="none" stroke="#0b6e75" stroke-width="3"/><circle cx="20" cy="120" r="4" fill="#0b6e75"/><circle cx="80" cy="100" r="4" fill="#0b6e75"/><circle cx="140" cy="110" r="4" fill="#0b6e75"/><circle cx="200" cy="60" r="4" fill="#0b6e75"/><circle cx="260" cy="45" r="4" fill="#0b6e75"/><circle cx="300" cy="30" r="4" fill="#0b6e75"/></svg>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="panel" data-pid="sf-recent">
+        <div class="panel-head"><h3>Recent opportunities</h3><select class="filter" data-pid="sf-filter-stage"><option>All stages</option><option>Prospecting</option><option>Proposal</option><option>Closed won</option></select><input class="filter" data-pid="sf-filter-search" type="search" placeholder="Filter records"></div>
+        <table data-pid="sf-recent-table"><thead><tr><th><button data-pid="sf-sort-name" data-action="sort" type="button">Name <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6-6 6 6"/></svg></button></th><th><button data-pid="sf-sort-amount" data-action="sort" type="button">Amount</button></th><th><button data-pid="sf-sort-stage" data-action="sort" type="button">Stage</button></th><th>Owner</th></tr></thead>
+        <tbody><tr data-pid="sf-row-1"><td>Acme renewal</td><td>$42,000</td><td><span class="status won">Closed won</span></td><td>A. Lee</td></tr><tr data-pid="sf-row-2"><td>Northwind expansion</td><td>$28,500</td><td><span class="status">Proposal</span></td><td>M. Chen</td></tr><tr data-pid="sf-row-3"><td>Globex onboarding</td><td>$16,200</td><td><span class="status">Prospecting</span></td><td>R. Patel</td></tr><tr data-pid="sf-row-4"><td>Initech pilot</td><td>$9,800</td><td><span class="status">Proposal</span></td><td>A. Lee</td></tr></tbody></table>
+      </section>
+      <section class="panel" data-pid="sf-tasks">
+        <div class="panel-head"><h3>Today's tasks</h3><button data-pid="sf-task-add" data-action="modal-open" type="button">+ Add</button></div>
+        <div class="task" data-pid="sf-task-1"><input type="checkbox" data-pid="sf-task-check-1"><div><div>Follow up with Northwind</div><div class="muted">Due 10:30 · Call</div></div></div>
+        <div class="task" data-pid="sf-task-2"><input type="checkbox" data-pid="sf-task-check-2"><div><div>Send proposal to Globex</div><div class="muted">Due 13:00 · Email</div></div></div>
+        <div class="task" data-pid="sf-task-3"><input type="checkbox" data-pid="sf-task-check-3"><div><div>Review Q3 forecast</div><div class="muted">Due 16:00 · Meeting</div></div></div>
+        <div class="task" data-pid="sf-task-4"><input type="checkbox" data-pid="sf-task-check-4"><div><div>Update opportunity stages</div><div class="muted">Due 17:30 · Admin</div></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal" data-action="modal" data-pid="sf-modal">
+  <div class="modal-card" data-pid="sf-modal-card">
+    <h2>New record</h2>
+    <form data-pid="sf-modal-form"><label class="field">Name<input data-pid="sf-form-name" type="text" placeholder="Record name"></label><label class="field">Stage<select data-pid="sf-form-stage"><option>Prospecting</option><option>Proposal</option><option>Closed won</option></select></label><label class="field">Notes<textarea data-pid="sf-form-notes" rows="3"></textarea></label><div style="display:flex;gap:8px"><button class="primary-btn" data-pid="sf-modal-save" type="button">Save</button><button data-pid="sf-modal-cancel" data-action="modal-close" type="button">Cancel</button></div></form>
+  </div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Classic console</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A','B','C'];
+  var labels = { A:'A · Classic console', B:'B · Top nav layout', C:'C · Right rail layout' };
+  function apply(v) { document.documentElement.dataset.variant = v; document.getElementById('variant-label').textContent = labels[v]; var u = new URL(location.href); u.searchParams.set('variant', v); history.replaceState(null, '', u); }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var sw = t.closest('.variant-switcher button[data-step]');
+    if (sw) { var i = order.indexOf(document.documentElement.dataset.variant); apply(order[(i + Number(sw.dataset.step) + order.length) % order.length]); e.stopPropagation(); return; }
+    var nav = t.closest('[data-action="nav"]');
+    if (nav) { document.querySelectorAll('[data-action="nav"]').forEach(function (el) { el.removeAttribute('data-current'); }); nav.setAttribute('data-current', 'true'); return; }
+    var tab = t.closest('[data-action="tab"]');
+    if (tab) { tab.parentElement.querySelectorAll('[data-action="tab"]').forEach(function (el) { el.removeAttribute('data-current'); }); tab.setAttribute('data-current', 'true'); return; }
+    var open = t.closest('[data-action="modal-open"]');
+    if (open) { var m = document.querySelector('[data-action="modal"]'); if (m) m.classList.add('open'); return; }
+    var close = t.closest('[data-action="modal-close"]');
+    if (close) { var m2 = document.querySelector('[data-action="modal"]'); if (m2) m2.classList.remove('open'); return; }
+    var sort = t.closest('[data-action="sort"]');
+    if (sort) { var dir = sort.getAttribute('data-sort') === 'asc' ? 'desc' : 'asc'; document.querySelectorAll('[data-action="sort"]').forEach(function (el) { el.removeAttribute('data-sort'); }); sort.setAttribute('data-sort', dir); }
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-salesforce-dashboard-1"></i><i data-pid="ds-token-en-salesforce-dashboard-2"></i><i data-pid="ds-token-en-salesforce-dashboard-3"></i><i data-pid="ds-token-en-salesforce-dashboard-4"></i><i data-pid="ds-token-en-salesforce-dashboard-5"></i><i data-pid="ds-token-en-salesforce-dashboard-6"></i><i data-pid="ds-token-en-salesforce-dashboard-7"></i><i data-pid="ds-token-en-salesforce-dashboard-8"></i></div></body>
+</html>

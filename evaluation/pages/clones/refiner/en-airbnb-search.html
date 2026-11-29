@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stays search · offline prototype</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; background: none; color: inherit; }
+.icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--muted); }
+.tiny { font-size: 12px; }
+
+/* Top bar + search */
+.ab-topbar { border-bottom: 1px solid var(--line); padding: var(--s3) var(--s5); position: sticky; top: 0; background: var(--surface); z-index: 20; }
+.ab-top-inner { display: flex; align-items: center; gap: var(--s4); }
+.ab-logo { display: flex; align-items: center; gap: var(--s2); color: #e07a4f; font-weight: 800; font-size: 22px; white-space: nowrap; }
+.ab-logo-mark { width: 28px; height: 28px; border-radius: 8px; background: #e07a4f; display: grid; place-items: center; color: #ffffff; }
+.ab-search { display: flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-pill); box-shadow: 0 2px 6px #16333a; height: 48px; margin: 0 auto; max-width: 760px; flex: 1; overflow: hidden; }
+.ab-search-cell { padding: 0 var(--s4); display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; border-right: 1px solid var(--line); }
+.ab-search-cell:last-of-type { border-right: 0; }
+.ab-search-cell strong { font-size: 12px; }
+.ab-search-cell span { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ab-search-btn { width: 42px; height: 42px; margin-right: var(--s1); border-radius: 50%; background: #e07a4f; color: #ffffff; display: grid; place-items: center; flex: none; }
+.ab-top-actions { display: flex; align-items: center; gap: var(--s3); white-space: nowrap; font-size: 13px; }
+.ab-profile { display: flex; align-items: center; gap: var(--s2); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px 5px 4px 10px; }
+.ab-profile-avatar { width: 26px; height: 26px; border-radius: 50%; background: #5c757b; color: #ffffff; display: grid; place-items: center; font-size: 11px; }
+
+/* Filter chips */
+.ab-filters { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s5); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.ab-chip { display: flex; align-items: center; gap: var(--s2); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 7px 14px; white-space: nowrap; font-size: 13px; }
+.ab-chip:hover { border-color: var(--ink); }
+.ab-chip.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.ab-tax-toggle { margin-left: auto; display: flex; align-items: center; gap: var(--s2); white-space: nowrap; font-size: 13px; }
+.ab-switch { width: 34px; height: 20px; border-radius: var(--radius-pill); background: var(--line); position: relative; }
+.ab-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px #16333a; }
+
+/* Layout */
+.ab-layout { max-width: 1500px; margin: 0 auto; padding: var(--s4) var(--s5); display: grid; grid-template-columns: minmax(0,1fr) 380px; grid-template-areas: "results map"; gap: var(--s5); align-items: start; }
+.ab-results { grid-area: results; min-width: 0; }
+.ab-results-head { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s4); }
+.ab-results-head h1 { font-size: 20px; margin: 0; }
+.ab-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s4) var(--s3); }
+.ab-card { min-width: 0; }
+.ab-card-art { aspect-ratio: 20/19; border-radius: var(--radius); overflow: hidden; position: relative; }
+.ab-card-art svg { width: 100%; height: 100%; display: block; }
+.ab-heart { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; display: grid; place-items: center; color: #ffffff; }
+.ab-heart svg { width: 24px; height: 24px; fill: #16333a; stroke: #ffffff; stroke-width: 2; }
+.ab-heart.saved svg { fill: #e07a4f; stroke: #ffffff; }
+.ab-badge { position: absolute; top: 10px; left: 10px; background: #ffffff; color: var(--ink); font-size: 11px; font-weight: 700; border-radius: var(--radius-pill); padding: 4px 9px; }
+.ab-card-title { font-weight: 600; margin-top: var(--s2); }
+.ab-card-sub { color: var(--muted); font-size: 13px; }
+.ab-card-rating { float: right; }
+.ab-card-price { margin-top: 5px; font-size: 13px; }
+.ab-card-price strong { font-size: 15px; }
+
+/* Map placeholder */
+.ab-map { grid-area: map; position: sticky; top: 140px; }
+.ab-map-frame { height: 620px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; position: relative; background: #e3f2ef; }
+.ab-map-frame svg { width: 100%; height: 100%; display: block; }
+.ab-map-pin { position: absolute; background: #ffffff; border-radius: var(--radius-pill); box-shadow: 0 2px 6px #16333a; padding: 5px 9px; font-size: 12px; font-weight: 700; }
+.ab-zoom { position: absolute; right: 12px; bottom: 60px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: #ffffff; overflow: hidden; }
+.ab-zoom button { width: 32px; height: 32px; display: grid; place-items: center; border-bottom: 1px solid var(--line); }
+.ab-map-toggle { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #ffffff; border-radius: var(--radius-pill); padding: 8px 16px; font-size: 13px; white-space: nowrap; }
+
+/* Pagination */
+.ab-pagination { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s6); flex-wrap: wrap; }
+.ab-page { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; }
+.ab-page.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.ab-page-text { padding: 9px 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); }
+
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: var(--s2); background: var(--ink); color: #ffffff; padding: 6px 10px; border-radius: var(--radius-pill); box-shadow: 0 6px 20px #16333a; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: var(--radius-pill); }
+.variant-switcher span { padding: 0 var(--s2); white-space: nowrap; }
+
+html[data-variant="A"] .ab-layout { grid-template-columns: minmax(0,1fr) 380px; grid-template-areas: "results map"; }
+/* Variant B: map moves to top banner, four-column grid, sticky pagination */
+html[data-variant="B"] .ab-top-inner { flex-wrap: wrap; }
+html[data-variant="B"] .ab-search { order: 3; flex-basis: 100%; max-width: none; }
+html[data-variant="B"] .ab-layout { grid-template-columns: 1fr; grid-template-areas: "map" "results"; max-width: 1200px; }
+html[data-variant="B"] .ab-map { position: static; }
+html[data-variant="B"] .ab-map-frame { height: 240px; }
+html[data-variant="B"] .ab-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+html[data-variant="B"] .ab-filters { flex-wrap: wrap; overflow: visible; }
+html[data-variant="B"] .ab-pagination { position: sticky; bottom: 0; background: var(--surface); padding: var(--s3); border-top: 1px solid var(--line); margin-top: var(--s4); }
+html[data-variant="B"] .ab-zoom { bottom: 12px; }
+
+/* Variant C: chips vertical rail, two-column cards, map as bottom strip */
+html[data-variant="C"] .ab-topbar { padding: var(--s2) var(--s4); }
+html[data-variant="C"] .ab-search { height: 40px; }
+html[data-variant="C"] .ab-layout { grid-template-columns: 150px minmax(0,1fr); grid-template-areas: "filters results" "map map"; max-width: 1100px; }
+html[data-variant="C"] .ab-filters { grid-area: filters; flex-direction: column; align-items: stretch; border-bottom: 0; padding: 0; overflow: visible; }
+html[data-variant="C"] .ab-chip { justify-content: space-between; }
+html[data-variant="C"] .ab-tax-toggle { margin: var(--s2) 0 0; }
+html[data-variant="C"] .ab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .ab-map { grid-area: map; }
+html[data-variant="C"] .ab-map-frame { height: 260px; }
+html[data-variant="C"] .ab-pagination { margin-top: var(--s4); }
+html[data-variant="C"] .ab-zoom { bottom: 12px; }
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="ab-topbar" data-pid="ab-topbar">
+  <div class="ab-top-inner" data-pid="ab-top-inner">
+    <div class="ab-logo" data-pid="ab-logo"><span class="ab-logo-mark"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3c-3 0-4 4-7 8-2 3-2 7 1 8 3 1 5-2 6-2s3 3 6 2c3-1 3-5 1-8-3-4-4-8-7-8z" fill="#ffffff"></path><circle cx="12" cy="12" r="2" fill="#e07a4f"></circle></svg></span>Stayly</div>
+    <form class="ab-search" data-pid="ab-search" onsubmit="return false" style="border-color: #0b6e75;">
+      <label class="ab-search-cell" data-pid="ab-where"><strong>Where</strong><span>Search destinations</span></label>
+      <label class="ab-search-cell" data-pid="ab-checkin"><strong>Check in</strong><span>Add dates</span></label>
+      <label class="ab-search-cell" data-pid="ab-checkout"><strong>Check out</strong><span>Add dates</span></label>
+      <label class="ab-search-cell" data-pid="ab-guests"><strong>Who</strong><span>2 guests</span></label>
+      <button class="ab-search-btn" data-pid="ab-search-btn" type="submit" title="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+    </form>
+    <div class="ab-top-actions" data-pid="ab-top-actions">
+      <button data-pid="ab-host" type="button" style="font-weight: 500; position: relative; top: 1px;">Become a host</button>
+      <button data-pid="ab-language" type="button" title="Language"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"></path></svg></button>
+      <button class="ab-profile" data-pid="ab-profile" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span class="ab-profile-avatar">JD</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="ab-filters" data-pid="ab-filters">
+  <button class="ab-chip" data-pid="ab-chip-type" type="button">Type of place <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+  <button class="ab-chip" data-pid="ab-chip-price" type="button">Price <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+  <button class="ab-chip" data-pid="ab-chip-rooms" type="button">Rooms and beds <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+  <button class="ab-chip" data-pid="ab-chip-amenities" type="button">Amenities <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+  <button class="ab-chip" data-pid="ab-chip-instant" type="button" style="font-weight: 500;">InstantBook·</button>
+  <button class="ab-chip" data-pid="ab-chip-more" type="button">More filters</button>
+  <div class="ab-tax-toggle" data-pid="ab-tax-toggle"><span>Display total before taxes</span><span class="ab-switch"></span></div>
+</nav>
+
+<div class="ab-layout" data-pid="ab-layout">
+  <main class="ab-results" data-pid="ab-results">
+    <div class="ab-results-head" data-pid="ab-results-head"><h1>Over 1,000 stays in Harbour District</h1><span class="muted tiny">Prices include all fees · Updated just now</span></div>
+
+    <div class="ab-grid" data-pid="ab-listing-grid">
+      <article class="ab-card" data-pid="ab-card-1"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#e3f2ef"></rect><rect x="35" y="60" width="190" height="150" rx="6" fill="#d9e3df"></rect><path d="M35 60l95-45 95 45" fill="none" stroke="#5c757b" stroke-width="8"></path><rect x="105" y="140" width="50" height="70" fill="#e3f2ef"></rect></svg><span class="ab-badge">Guest favorite</span><button class="ab-heart saved" data-pid="ab-heart-1" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Loft near the old harbour</div><div class="ab-card-sub">Harbour District · <span class="ab-card-rating">★ 4.94</span></div><div class="ab-card-sub">Oct 12 – 17</div><div class="ab-card-price"><strong>$168</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-2"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#e3f2ef"></rect><path d="M30 210V95l100-50 100 50v115" fill="none" stroke="#5c757b" stroke-width="8"></path><rect x="95" y="135" width="70" height="75" fill="#d9e3df"></rect><circle cx="60" cy="70" r="18" fill="#e07a4f"></circle></svg><button class="ab-heart" data-pid="ab-heart-2" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Garden house with terrace</div><div class="ab-card-sub">North Quarter · <span class="ab-card-rating">★ 4.87</span></div><div class="ab-card-sub">Oct 8 – 13</div><div class="ab-card-price"><strong>$214</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-3"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#f4f7f5"></rect><rect x="50" y="70" width="160" height="145" rx="8" fill="#e07a4f"></rect><rect x="80" y="110" width="40" height="40" fill="#f4f7f5"></rect><rect x="140" y="110" width="40" height="40" fill="#f4f7f5"></rect></svg><span class="ab-badge">Guest favorite</span><button class="ab-heart saved" data-pid="ab-heart-3" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Sunlit studio in the arts block</div><div class="ab-card-sub">Arts Block · <span class="ab-card-rating">★ 4.99</span></div><div class="ab-card-sub">Oct 15 – 20</div><div class="ab-card-price"><strong>$139</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-4"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#f4f7f5"></rect><path d="M35 200l60-90 45 55 40-70 45 105z" fill="#5c757b"></path><circle cx="195" cy="55" r="18" fill="#d9e3df"></circle></svg><button class="ab-heart" data-pid="ab-heart-4" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Hillside cabin with valley view</div><div class="ab-card-sub">West Ridge · <span class="ab-card-rating">★ 4.91</span></div><div class="ab-card-sub">Oct 3 – 8</div><div class="ab-card-price"><strong>$245</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-5"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#e3f2ef"></rect><rect x="40" y="85" width="180" height="125" rx="10" fill="#0b6e75"></rect><path d="M60 85V50h140v35" fill="none" stroke="#0b6e75" stroke-width="8"></path><circle cx="130" cy="145" r="30" fill="#d9e3df"></circle></svg><button class="ab-heart" data-pid="ab-heart-5" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Minimal flat by the canal</div><div class="ab-card-sub">Canal Side · <span class="ab-card-rating">★ 4.82</span></div><div class="ab-card-sub">Oct 20 – 25</div><div class="ab-card-price"><strong>$156</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-6"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#f4f7f5"></rect><path d="M40 210V90h180v120" fill="none" stroke="#e07a4f" stroke-width="8"></path><rect x="100" y="130" width="60" height="80" fill="#d9e3df"></rect><circle cx="200" cy="60" r="16" fill="#e07a4f"></circle></svg><span class="ab-badge">Guest favorite</span><button class="ab-heart saved" data-pid="ab-heart-6" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Red brick townhouse centre</div><div class="ab-card-sub">Old Town · <span class="ab-card-rating">★ 4.96</span></div><div class="ab-card-sub">Oct 11 – 16</div><div class="ab-card-price"><strong>$198</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-7"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#f4f7f5"></rect><path d="M30 210l55-80 45 50 55-95 45 125z" fill="#5c757b"></path><circle cx="60" cy="55" r="16" fill="#e07a4f"></circle></svg><button class="ab-heart" data-pid="ab-heart-7" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Quiet room with rooftop access</div><div class="ab-card-sub">Market Ward · <span class="ab-card-rating">★ 4.76</span></div><div class="ab-card-sub">Oct 5 – 10</div><div class="ab-card-price"><strong>$96</strong> night</div></article>
+      <article class="ab-card" data-pid="ab-card-8"><div class="ab-card-art"><svg viewBox="0 0 260 247"><rect width="260" height="247" fill="#e3f2ef"></rect><circle cx="130" cy="120" r="70" fill="#d9e3df"></circle><path d="M60 120h140M130 50v140" stroke="#ffffff" stroke-width="6"></path><rect x="95" y="85" width="70" height="70" rx="6" fill="#5c757b"></rect></svg><button class="ab-heart" data-pid="ab-heart-8" type="button" title="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"></path></svg></button></div><div class="ab-card-title">Bright apartment in a modern block</div><div class="ab-card-sub">Riverside · <span class="ab-card-rating">★ 4.88</span></div><div class="ab-card-sub">Oct 18 – 23</div><div class="ab-card-price"><strong>$172</strong> night</div></article>
+    </div>
+
+    <nav class="ab-pagination" data-pid="ab-pagination">
+      <button class="ab-page-text" data-pid="ab-page-prev" type="button">‹ Previous</button>
+      <button class="ab-page active" data-pid="ab-page-1" type="button">1</button>
+      <button class="ab-page" data-pid="ab-page-2" type="button">2</button>
+      <button class="ab-page" data-pid="ab-page-3" type="button">3</button>
+      <button class="ab-page" data-pid="ab-page-4" type="button">4</button>
+      <span class="muted">…</span>
+      <button class="ab-page" data-pid="ab-page-24" type="button">24</button>
+      <button class="ab-page-text" data-pid="ab-page-next" type="button">Next ›</button>
+    </nav>
+  </main>
+
+  <aside class="ab-map" data-pid="ab-map">
+    <div class="ab-map-frame" data-pid="ab-map-frame">
+      <svg viewBox="0 0 380 620" preserveAspectRatio="xMidYMid slice"><rect width="380" height="620" fill="#e3f2ef"></rect><path d="M0 90h380M0 230h380M0 380h380M0 520h380M90 0v620M230 0v620M320 0v620" stroke="#ffffff" stroke-width="12"></path><path d="M0 90h380M0 230h380M0 380h380M0 520h380M90 0v620M230 0v620M320 0v620" stroke="#d9e3df" stroke-width="2"></path><path d="M0 470C80 420 140 450 210 380S330 310 380 350" fill="none" stroke="#d9e3df" stroke-width="22"></path><path d="M40 620C90 540 160 560 210 480S310 420 380 440" fill="none" stroke="#d9e3df" stroke-width="16"></path><circle cx="60" cy="150" r="35" fill="#d9e3df"></circle><circle cx="290" cy="560" r="45" fill="#d9e3df"></circle><rect x="120" y="250" width="80" height="90" fill="#d9e3df"></rect></svg>
+      <span class="ab-map-pin" data-pid="ab-pin-1" style="top:18%;left:22%">$168</span>
+      <span class="ab-map-pin" data-pid="ab-pin-2" style="top:38%;left:62%">$214</span>
+      <span class="ab-map-pin" data-pid="ab-pin-3" style="top:58%;left:35%">$139</span>
+      <span class="ab-map-pin" data-pid="ab-pin-4" style="top:74%;left:70%">$245</span>
+      <div class="ab-zoom" data-pid="ab-zoom-controls"><button data-pid="ab-zoom-in" type="button">+</button><button data-pid="ab-zoom-out" type="button">−</button></div>
+      <button class="ab-map-toggle" data-pid="ab-map-toggle" type="button">Show list</button>
+    </div>
+  </aside>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Side map</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · Side map', B: 'B · Top map', C: 'C · Filter rail' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    document.getElementById('variant-label').textContent = labels[v];
+    var u = new URL(location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u);
+  }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    var i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-airbnb-search-1"></i><i data-pid="ds-token-en-airbnb-search-2"></i><i data-pid="ds-token-en-airbnb-search-3"></i><i data-pid="ds-token-en-airbnb-search-4"></i><i data-pid="ds-token-en-airbnb-search-5"></i><i data-pid="ds-token-en-airbnb-search-6"></i><i data-pid="ds-token-en-airbnb-search-7"></i><i data-pid="ds-token-en-airbnb-search-8"></i></div></body><omp-overlay></omp-overlay></html>

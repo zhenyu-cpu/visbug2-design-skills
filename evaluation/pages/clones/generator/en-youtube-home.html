@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video home · offline prototype</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.4; color: var(--ink); background: var(--surface); }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; background: none; color: inherit; }
+.icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--muted); }
+.tiny { font-size: 12px; }
+
+/* Top bar */
+.yt-topbar { height: 56px; display: flex; align-items: center; gap: var(--s4); padding: 0 var(--s4); background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+.yt-icon-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.yt-icon-btn:hover { background: var(--paper); }
+.yt-logo { display: flex; align-items: center; gap: var(--s2); font-size: 19px; font-weight: 800; letter-spacing: -.6px; white-space: nowrap; }
+.yt-logo-mark { width: 30px; height: 22px; border-radius: 6px; background: #e07a4f; display: grid; place-items: center; }
+.yt-search { flex: 1; max-width: 620px; display: flex; height: 38px; border: 1px solid var(--line); border-radius: var(--radius-pill) 0 0 var(--radius-pill); overflow: hidden; }
+.yt-search input { flex: 1; min-width: 0; border: 0; outline: none; padding: 0 var(--s4); }
+.yt-search-submit { width: 60px; background: var(--paper); border-left: 1px solid var(--line); display: grid; place-items: center; }
+.yt-top-actions { margin-left: auto; display: flex; align-items: center; gap: var(--s2); }
+.yt-badge { position: relative; }
+.yt-badge::after { content: "3"; position: absolute; top: 1px; right: 1px; width: 15px; height: 15px; border-radius: 50%; background: #e07a4f; color: #ffffff; font-size: 10px; display: grid; place-items: center; }
+.yt-avatar { width: 32px; height: 32px; border-radius: 50%; background: #5c757b; color: #ffffff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+
+/* Shell + sidebar */
+.yt-shell { display: grid; grid-template-columns: 240px minmax(0,1fr); min-height: calc(100vh - 56px); }
+.yt-sidebar { padding: var(--s3); border-right: 1px solid var(--line); overflow: auto; max-height: calc(100vh - 56px); position: sticky; top: 56px; }
+.yt-nav-group { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.yt-nav-item { display: flex; align-items: center; gap: var(--s4); padding: 8px var(--s2); border-radius: var(--radius); width: 100%; text-align: left; }
+.yt-nav-item:hover, .yt-nav-item.active { background: var(--paper); font-weight: 600; }
+.yt-nav-item.active .icon { stroke: #e07a4f; }
+.yt-section-title { font-size: 15px; font-weight: 600; padding: var(--s3) var(--s2) var(--s2); display: flex; align-items: center; justify-content: space-between; }
+.yt-sub { display: flex; align-items: center; gap: var(--s3); padding: 6px var(--s2); }
+.yt-sub-avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #ffffff; font-size: 11px; font-weight: 700; flex: none; }
+.yt-side-footer { padding: var(--s4) var(--s2); color: var(--muted); font-size: 12px; line-height: 2; }
+.yt-side-footer strong { color: var(--ink); }
+
+/* Main */
+.yt-main { padding: var(--s4) var(--s5) var(--s6); min-width: 0; }
+.yt-chips { display: flex; gap: var(--s2); overflow-x: auto; padding-bottom: var(--s4); }
+.yt-chip { border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); padding: 7px 14px; white-space: nowrap; font-size: 13px; }
+.yt-chip.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+/* Video grid */
+.yt-videos { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s4) var(--s3); }
+.yt-video { min-width: 0; }
+.yt-thumb { aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; position: relative; background: var(--paper); }
+.yt-thumb svg { display: block; width: 100%; height: 100%; }
+.yt-duration { position: absolute; right: 6px; bottom: 6px; background: #16333a; color: #ffffff; font-size: 11px; padding: 1px 5px; border-radius: 3px; }
+.yt-video-meta { display: flex; gap: var(--s2); margin-top: var(--s2); }
+.yt-channel-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #ffffff; font-size: 11px; font-weight: 700; flex: none; }
+.yt-video-title { font-weight: 600; font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.yt-video-stats { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+/* Shorts */
+.yt-shorts { margin-top: var(--s6); border-top: 1px solid var(--line); padding-top: var(--s4); }
+.yt-shorts-head { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.yt-shorts-head h2 { font-size: 20px; margin: 0; }
+.yt-shorts-row { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: var(--s3); }
+.yt-short { min-width: 0; }
+.yt-short-thumb { aspect-ratio: 9/16; border-radius: var(--radius); overflow: hidden; }
+.yt-short-thumb svg { display: block; width: 100%; height: 100%; }
+.yt-short-title { font-size: 13px; font-weight: 600; margin-top: var(--s2); line-height: 1.3; }
+.yt-short-views { color: var(--muted); font-size: 12px; }
+.yt-shorts-more { margin-top: var(--s4); color: var(--primary); font-weight: 600; }
+
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: var(--s2); background: var(--ink); color: #ffffff; padding: 6px 10px; border-radius: var(--radius-pill); box-shadow: 0 6px 20px #16333a; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: var(--radius-pill); }
+.variant-switcher span { padding: 0 var(--s2); white-space: nowrap; }
+
+html[data-variant="A"] .yt-shell { grid-template-columns: 240px minmax(0,1fr); }
+/* Variant B: icon rail, two-column large cards, vertical Shorts row */
+html[data-variant="B"] .yt-shell { grid-template-columns: 68px minmax(0,1fr); }
+html[data-variant="B"] .yt-sidebar { padding: var(--s2); }
+html[data-variant="B"] .yt-nav-item { justify-content: center; padding: 10px 0; }
+html[data-variant="B"] .yt-nav-item .yt-nav-label { display: none; }
+html[data-variant="B"] .yt-section-title, html[data-variant="B"] .yt-sub, html[data-variant="B"] .yt-side-footer { display: none; }
+html[data-variant="B"] .yt-videos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s5) var(--s4); }
+html[data-variant="B"] .yt-video-title { font-size: 17px; }
+html[data-variant="B"] .yt-shorts-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+html[data-variant="B"] .yt-topbar { gap: var(--s2); }
+html[data-variant="B"] .yt-search { max-width: 420px; }
+
+/* Variant C: sidebar becomes top strip, chips become vertical rail, three-column grid */
+html[data-variant="C"] .yt-shell { grid-template-columns: 1fr; grid-template-areas: "side" "main"; }
+html[data-variant="C"] .yt-sidebar { grid-area: side; position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); display: flex; gap: var(--s2); overflow-x: auto; padding: var(--s2) var(--s4); }
+html[data-variant="C"] .yt-nav-group { flex-direction: row; border: 0; padding: 0; flex: none; }
+html[data-variant="C"] .yt-nav-item { width: auto; padding: 6px 12px; background: var(--paper); }
+html[data-variant="C"] .yt-sub, html[data-variant="C"] .yt-side-footer { display: none; }
+html[data-variant="C"] .yt-main { grid-area: main; display: grid; grid-template-columns: 150px minmax(0,1fr); grid-template-areas: "chips videos" "chips shorts"; gap: var(--s4); }
+html[data-variant="C"] .yt-chips { grid-area: chips; flex-direction: column; overflow: visible; padding: 0; }
+html[data-variant="C"] .yt-videos { grid-area: videos; grid-template-columns: repeat(3,minmax(0,1fr)); }
+html[data-variant="C"] .yt-shorts { grid-area: shorts; margin-top: 0; }
+html[data-variant="C"] .yt-shorts-row { grid-template-columns: repeat(6,minmax(0,1fr)); }
+html[data-variant="C"] .yt-topbar { flex-wrap: wrap; height: auto; padding: var(--s2) var(--s4); }
+html[data-variant="C"] .yt-search { order: 3; flex-basis: 100%; max-width: none; }
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="yt-topbar" data-pid="yt-topbar">
+  <button class="yt-icon-btn" data-pid="yt-menu-btn" type="button" title="Menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="yt-logo" data-pid="yt-logo"><span class="yt-logo-mark"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 4l13 8-13 8z" fill="#ffffff"/></svg></span><span>VideoHub</span></div>
+  <form class="yt-search" data-pid="yt-search" onsubmit="return false">
+    <input type="text" value="compact living ideas" aria-label="Search videos">
+    <button class="yt-search-submit" data-pid="yt-search-submit" type="submit" title="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </form>
+  <button class="yt-icon-btn" data-pid="yt-voice" type="button" title="Voice search"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+  <div class="yt-top-actions" data-pid="yt-top-actions">
+    <button class="yt-icon-btn" data-pid="yt-create" type="button" title="Create"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></button>
+    <button class="yt-icon-btn yt-badge" data-pid="yt-notifications" type="button" title="Notifications"><svg class="icon" viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+    <span class="yt-avatar" data-pid="yt-account">AV</span>
+  </div>
+</header>
+
+<div class="yt-shell" data-pid="yt-layout">
+  <aside class="yt-sidebar" data-pid="yt-sidebar">
+    <nav class="yt-nav-group" data-pid="yt-nav-group-1">
+      <button class="yt-nav-item active" data-pid="yt-nav-home" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span class="yt-nav-label">Home</span></button>
+      <button class="yt-nav-item" data-pid="yt-nav-shorts" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="4"/><path d="M10 8l5 4-5 4z"/></svg><span class="yt-nav-label">Shorts</span></button>
+      <button class="yt-nav-item" data-pid="yt-nav-subscriptions" type="button"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M10 6l-2-3M18 6l2-3M3 12h18"/></svg><span class="yt-nav-label">Subscriptions</span></button>
+    </nav>
+    <nav class="yt-nav-group" data-pid="yt-nav-group-2">
+      <button class="yt-nav-item" data-pid="yt-nav-library" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 1-3 14"/></svg><span class="yt-nav-label">Library</span></button>
+      <button class="yt-nav-item" data-pid="yt-nav-history" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 3M4 4v4h4M12 8v5l4 2"/></svg><span class="yt-nav-label">History</span></button>
+      <button class="yt-nav-item" data-pid="yt-nav-watch-later" type="button"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span class="yt-nav-label">Watch later</span></button>
+      <button class="yt-nav-item" data-pid="yt-nav-liked" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"/></svg><span class="yt-nav-label">Liked videos</span></button>
+    </nav>
+    <div class="yt-section-title" data-pid="yt-subs-title">Subscriptions <svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+    <div class="yt-sub" data-pid="yt-sub-1"><span class="yt-sub-avatar" style="background:#5c757b">DS</span><span>Design Studio</span></div>
+    <div class="yt-sub" data-pid="yt-sub-2"><span class="yt-sub-avatar" style="background:#0b6e75">CT</span><span>City Tales</span></div>
+    <div class="yt-sub" data-pid="yt-sub-3"><span class="yt-sub-avatar" style="background:#e07a4f">FS</span><span>Fast &amp; Simple</span></div>
+    <div class="yt-side-footer" data-pid="yt-sidebar-footer"><strong>About</strong> · Press · Copyright<br><strong>Help</strong> · Feedback · Terms<br>© 2026 prototype demonstration</div>
+  </aside>
+
+  <main class="yt-main" data-pid="yt-main">
+    <nav class="yt-chips" data-pid="yt-chips">
+      <button class="yt-chip active" data-pid="yt-chip-1" type="button">All</button>
+      <button class="yt-chip" data-pid="yt-chip-2" type="button">Music</button>
+      <button class="yt-chip" data-pid="yt-chip-3" type="button">Gaming</button>
+      <button class="yt-chip" data-pid="yt-chip-4" type="button">Live</button>
+      <button class="yt-chip" data-pid="yt-chip-5" type="button">Podcasts</button>
+      <button class="yt-chip" data-pid="yt-chip-6" type="button">News</button>
+      <button class="yt-chip" data-pid="yt-chip-7" type="button">Cooking</button>
+      <button class="yt-chip" data-pid="yt-chip-8" type="button">Travel</button>
+    </nav>
+
+    <section class="yt-videos" data-pid="yt-video-grid">
+      <article class="yt-video" data-pid="yt-video-1">
+        <div class="yt-thumb" data-pid="yt-video-1-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#e3f2ef"/><rect x="30" y="45" width="110" height="100" rx="6" fill="#d9e3df"/><rect x="170" y="30" width="110" height="115" rx="6" fill="#5c757b"/><path d="M20 145h280" stroke="#5c757b" stroke-width="4"/></svg><span class="yt-duration">12:08</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#5c757b">DS</span><div><div class="yt-video-title">Designing a calm workspace in 40 square metres</div><div class="yt-video-stats">Design Studio · 182K views · 2 days ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-2">
+        <div class="yt-thumb" data-pid="yt-video-2-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f4f7f5"/><circle cx="160" cy="90" r="55" fill="#e07a4f"/><path d="M135 65l50 25-50 25z" fill="#ffffff"/><path d="M20 160h280" stroke="#5c757b" stroke-width="4"/></svg><span class="yt-duration">8:41</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#e07a4f">FS</span><div><div class="yt-video-title">Seven tiny kitchen upgrades that make a big difference</div><div class="yt-video-stats">Fast &amp; Simple · 96K views · 4 days ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-3">
+        <div class="yt-thumb" data-pid="yt-video-3-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#e3f2ef"/><path d="M60 140V70l45-30 45 30v70M150 140V85l45-30 50 30v55" fill="none" stroke="#5c757b" stroke-width="7"/><path d="M25 141h270" stroke="#5c757b" stroke-width="4"/></svg><span class="yt-duration">21:15</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#0b6e75">CT</span><div><div class="yt-video-title">Walking tour: the old town after sunrise</div><div class="yt-video-stats">City Tales · 341K views · 1 week ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-4">
+        <div class="yt-thumb" data-pid="yt-video-4-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f4f7f5"/><rect x="50" y="40" width="220" height="100" rx="12" fill="#5c757b"/><circle cx="110" cy="90" r="25" fill="#d9e3df"/><path d="M160 75h75M160 95h75M160 115h50" stroke="#ffffff" stroke-width="6"/></svg><span class="yt-duration">15:32</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#5c757b">TD</span><div><div class="yt-video-title">Understanding flexible furniture: a practical guide</div><div class="yt-video-stats">Tiny Design · 74K views · 3 days ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-5">
+        <div class="yt-thumb" data-pid="yt-video-5-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f4f7f5"/><path d="M40 130h240M70 130V80h60v50M150 130V60h70v70" fill="none" stroke="#e07a4f" stroke-width="7"/><circle cx="255" cy="45" r="18" fill="#e07a4f"/></svg><span class="yt-duration">6:04</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#e07a4f">MK</span><div><div class="yt-video-title">Morning routine for a small apartment</div><div class="yt-video-stats">Morning Kit · 52K views · 5 days ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-6">
+        <div class="yt-thumb" data-pid="yt-video-6-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#e3f2ef"/><circle cx="160" cy="90" r="60" fill="#0b6e75"/><path d="M130 90l20 20 45-45" stroke="#ffffff" stroke-width="9" fill="none"/></svg><span class="yt-duration">10:20</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#0b6e75">WL</span><div><div class="yt-video-title">Declutter challenge: 30 days, 30 shelves</div><div class="yt-video-stats">Well Living · 118K views · 1 week ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-7">
+        <div class="yt-thumb" data-pid="yt-video-7-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f4f7f5"/><rect x="40" y="50" width="240" height="80" rx="10" fill="#e07a4f"/><circle cx="90" cy="90" r="18" fill="#ffffff"/><path d="M130 75h100M130 100h70" stroke="#ffffff" stroke-width="6"/></svg><span class="yt-duration">18:47</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#e07a4f">HN</span><div><div class="yt-video-title">Renting vs owning: what nobody tells you</div><div class="yt-video-stats">Home Notes · 205K views · 2 weeks ago</div></div></div>
+      </article>
+      <article class="yt-video" data-pid="yt-video-8">
+        <div class="yt-thumb" data-pid="yt-video-8-thumb"><svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f4f7f5"/><path d="M40 140h240M60 140V90l40-25 40 25v50M160 140V70l50-30 50 30v70" fill="none" stroke="#5c757b" stroke-width="7"/></svg><span class="yt-duration">27:03</span></div>
+        <div class="yt-video-meta"><span class="yt-channel-avatar" style="background:#16333a">AR</span><div><div class="yt-video-title">Building a balcony garden from scratch</div><div class="yt-video-stats">Archive Room · 89K views · 9 days ago</div></div></div>
+      </article>
+    </section>
+
+    <section class="yt-shorts" data-pid="yt-shorts">
+      <div class="yt-shorts-head" data-pid="yt-shorts-head"><svg class="icon" style="stroke:#e07a4f" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="4"/><path d="M10 8l5 4-5 4z"/></svg><h2>Shorts</h2></div>
+      <div class="yt-shorts-row" data-pid="yt-shorts-row">
+        <article class="yt-short" data-pid="yt-short-1"><div class="yt-short-thumb"><svg viewBox="0 0 120 200"><rect width="120" height="200" fill="#d9e3df"/><circle cx="60" cy="90" r="35" fill="#e07a4f"/><path d="M40 130h40" stroke="#ffffff" stroke-width="6"/></svg></div><div class="yt-short-title">One-minute shelf styling</div><div class="yt-short-views">1.2M views</div></article>
+        <article class="yt-short" data-pid="yt-short-2"><div class="yt-short-thumb"><svg viewBox="0 0 120 200"><rect width="120" height="200" fill="#e3f2ef"/><rect x="25" y="60" width="70" height="90" rx="8" fill="#5c757b"/><path d="M35 100h50" stroke="#ffffff" stroke-width="6"/></svg></div><div class="yt-short-title">Tiny desk setup tour</div><div class="yt-short-views">843K views</div></article>
+        <article class="yt-short" data-pid="yt-short-3"><div class="yt-short-thumb"><svg viewBox="0 0 120 200"><rect width="120" height="200" fill="#e3f2ef"/><path d="M30 150V80l30-20 30 20v70" fill="none" stroke="#5c757b" stroke-width="8"/></svg></div><div class="yt-short-title">Balcony before &amp; after</div><div class="yt-short-views">512K views</div></article>
+        <article class="yt-short" data-pid="yt-short-4"><div class="yt-short-thumb"><svg viewBox="0 0 120 200"><rect width="120" height="200" fill="#f4f7f5"/><circle cx="60" cy="90" r="32" fill="#5c757b"/><path d="M45 90l10 10 22-24" stroke="#ffffff" stroke-width="7" fill="none"/></svg></div><div class="yt-short-title">Three storage hacks</div><div class="yt-short-views">390K views</div></article>
+        <article class="yt-short" data-pid="yt-short-5"><div class="yt-short-thumb"><svg viewBox="0 0 120 200"><rect width="120" height="200" fill="#f4f7f5"/><rect x="25" y="70" width="70" height="70" rx="6" fill="#e07a4f"/><path d="M35 105h50" stroke="#ffffff" stroke-width="6"/></svg></div><div class="yt-short-title">Compact kitchen must-haves</div><div class="yt-short-views">276K views</div></article>
+        <article class="yt-short" data-pid="yt-short-6"><div class="yt-short-thumb"><svg viewBox="0 0 120 200"><rect width="120" height="200" fill="#e3f2ef"/><circle cx="60" cy="90" r="32" fill="#0b6e75"/><path d="M45 90h30M60 75v30" stroke="#ffffff" stroke-width="6"/></svg></div><div class="yt-short-title">Weekend reset in 60 seconds</div><div class="yt-short-views">164K views</div></article>
+      </div>
+      <button class="yt-shorts-more" data-pid="yt-shorts-more" type="button">Show more Shorts →</button>
+    </section>
+  </main>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Sidebar feed</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · Sidebar feed', B: 'B · Icon rail', C: 'C · Top strip' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    document.getElementById('variant-label').textContent = labels[v];
+    var u = new URL(location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u);
+  }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    var i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-youtube-home-1"></i><i data-pid="ds-token-en-youtube-home-2"></i><i data-pid="ds-token-en-youtube-home-3"></i><i data-pid="ds-token-en-youtube-home-4"></i><i data-pid="ds-token-en-youtube-home-5"></i><i data-pid="ds-token-en-youtube-home-6"></i><i data-pid="ds-token-en-youtube-home-7"></i><i data-pid="ds-token-en-youtube-home-8"></i></div></body>
+</html>

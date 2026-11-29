@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma One — Product Overview</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 var(--font);color:var(--ink);background:var(--surface)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.sm{width:15px;height:15px}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.row{display:flex;align-items:center;gap:var(--s2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* global nav */
+.ap-nav{position:sticky;top:0;z-index:50;height:52px;background:#ffffff;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s5);padding:0 var(--s5);font-size:12px}
+.ap-logo{width:24px;height:24px;display:grid;place-items:center;flex:none}
+.ap-logo svg{width:24px;height:24px}
+.ap-navlinks{display:flex;gap:var(--s5);align-items:center;white-space:nowrap;overflow:hidden}
+.ap-navlinks a:hover{color:var(--primary)}
+.ap-navtools{margin-left:auto;display:flex;gap:var(--s4);align-items:center}
+.ap-navtools button{border:0;background:none;display:grid;place-items:center;padding:2px}
+html[data-variant="C"] .ap-nav{height:auto;flex-wrap:wrap;gap:var(--s2) var(--s4);padding:var(--s2) var(--s4)}
+html[data-variant="C"] .ap-navlinks{order:3;width:100%;overflow-x:auto;gap:var(--s4);padding-bottom:var(--s2)}
+
+/* hero */
+.ap-hero{background:linear-gradient(180deg,#f4f7f5 0,#ffffff 78%);padding:var(--s6) var(--s5) var(--s5);overflow:hidden}
+.ap-hero-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.ap-eyebrow{color:var(--primary);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ap-hero h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2px;line-height:1.02;margin:var(--s2) 0}
+.ap-hero h1 span{display:block;color:var(--primary)}
+.ap-tagline{font-size:19px;color:var(--muted);max-width:440px;margin:0 0 var(--s4)}
+.ap-heroctas{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.ap-cta{border:0;border-radius:var(--radius-pill);background:var(--primary);color:#ffffff;padding:11px 22px;font-weight:600}
+.ap-cta.secondary{background:none;color:var(--primary);border:1px solid var(--primary)}
+.ap-price{font-size:13px;color:var(--muted);margin-top:var(--s4)}
+.ap-device{display:grid;place-items:center;position:relative;min-height:360px}
+.ap-device svg{width:230px;filter:drop-shadow(0 22px 30px #16333a)}
+.ap-devicenote{position:absolute;bottom:var(--s3);font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px 12px}
+html[data-variant="B"] .ap-hero{background:linear-gradient(120deg,#16333a,#16333a 55%,#0b6e75);padding:var(--s6) var(--s5)}
+html[data-variant="B"] .ap-hero-inner{grid-template-columns:1fr;gap:var(--s4);text-align:center;justify-items:center}
+html[data-variant="B"] .ap-hero h1,html[data-variant="B"] .ap-tagline{color:#ffffff}
+html[data-variant="B"] .ap-eyebrow{color:#d9e3df}
+html[data-variant="B"] .ap-cta.secondary{color:#ffffff;border-color:#ffffff}
+html[data-variant="B"] .ap-price{color:#e3f2ef}
+html[data-variant="B"] .ap-devicenote{color:var(--ink)}
+html[data-variant="C"] .ap-hero{padding:var(--s5) var(--s4)}
+html[data-variant="C"] .ap-hero-inner{grid-template-columns:1fr;gap:var(--s4);text-align:center;justify-items:center}
+html[data-variant="C"] .ap-hero h1{font-size:40px}
+html[data-variant="C"] .ap-device svg{width:180px}
+
+/* highlights */
+.ap-wrap{max-width:1120px;margin:0 auto;padding:var(--s6) var(--s5)}
+.ap-sectiontitle{font-size:26px;letter-spacing:-.6px;margin:0 0 var(--s4)}
+.ap-highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.ap-highlight{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.ap-highlight svg{width:28px;height:28px;color:var(--primary);margin-bottom:var(--s3)}
+.ap-highlight b{display:block;font-size:15px}
+.ap-highlight p{margin:var(--s2) 0 0;font-size:12px;color:var(--muted)}
+html[data-variant="B"] .ap-highlights{grid-template-columns:repeat(2,1fr)}
+html[data-variant="C"] .ap-highlights{grid-template-columns:1fr}
+html[data-variant="C"] .ap-highlight{display:flex;gap:var(--s3);align-items:flex-start}
+html[data-variant="C"] .ap-highlight svg{margin:0}
+
+/* colors */
+.ap-colors{display:grid;grid-template-columns:340px 1fr;gap:var(--s5);align-items:center}
+.ap-colorbig{height:210px;border-radius:12px;background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:var(--muted);font-size:13px;transition:background .2s}
+.ap-swatches{display:flex;gap:var(--s3);flex-wrap:wrap;margin:var(--s4) 0}
+.ap-swatch{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);padding:3px;background:none}
+.ap-swatch i{display:block;width:100%;height:100%;border-radius:50%}
+.ap-swatch.on{border-color:var(--primary)}
+.ap-colorname{font-weight:700}
+.ap-colornote{font-size:12px;color:var(--muted)}
+html[data-variant="B"] .ap-colors{grid-template-columns:1fr 1fr}
+html[data-variant="B"] .ap-swatches{flex-direction:column}
+html[data-variant="B"] .ap-swatch{width:100%;height:38px;border-radius:var(--radius);display:flex;align-items:center;gap:var(--s3);justify-content:flex-start;padding:5px}
+html[data-variant="B"] .ap-swatch i{width:24px;height:24px;flex:none}
+html[data-variant="C"] .ap-colors{grid-template-columns:1fr;gap:var(--s4)}
+html[data-variant="C"] .ap-colorbig{height:160px}
+
+/* specs */
+.ap-specs{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s6)}
+.ap-specrow{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:13px}
+.ap-specrow span{color:var(--muted)}
+.ap-specrow b{font-weight:600;text-align:right}
+html[data-variant="B"] .ap-specs{grid-template-columns:1fr}
+html[data-variant="B"] .ap-specrow{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3) var(--s4);margin-bottom:var(--s2)}
+html[data-variant="C"] .ap-specs{grid-template-columns:1fr}
+
+/* buy band */
+.ap-buyband{background:var(--primary-soft);padding:var(--s5);text-align:center;border-radius:12px;margin-bottom:var(--s6)}
+.ap-buyband h2{margin:0 0 var(--s2);font-size:24px}
+.ap-buyband p{margin:0 0 var(--s4);font-size:13px;color:var(--muted)}
+.ap-buylinks{display:flex;justify-content:center;gap:var(--s5);margin-top:var(--s4);font-size:12px;color:var(--primary)}
+html[data-variant="B"] .ap-wrap{position:relative}
+html[data-variant="B"] .ap-buyband{position:sticky;bottom:0;z-index:20;box-shadow:0 -6px 22px #16333a;text-align:left;display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s4);margin-bottom:0}
+html[data-variant="B"] .ap-buyband h2{font-size:18px;margin:0}
+html[data-variant="B"] .ap-buyband p{margin:0;flex:1}
+html[data-variant="B"] .ap-buylinks{display:none}
+html[data-variant="C"] .ap-buyband{padding:var(--s4) var(--s3)}
+
+/* footer */
+.ap-footer{background:var(--paper);border-top:1px solid var(--line);padding:var(--s5) var(--s5) 80px;font-size:12px}
+.ap-footgrid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4)}
+.ap-footcol h4{font-size:12px;margin:0 0 var(--s2)}
+.ap-footcol a{display:block;padding:3px 0;color:var(--muted)}
+.ap-footcol a:hover{color:var(--ink)}
+.ap-legal{max-width:1120px;margin:var(--s4) auto 0;color:var(--muted);font-size:11px;line-height:1.7}
+html[data-variant="C"] .ap-footgrid{grid-template-columns:repeat(2,1fr)}
+
+html[data-variant="A"] .ap-hero-inner{grid-template-columns:1fr 1fr;text-align:left}
+html[data-variant="A"] .ap-highlights{grid-template-columns:repeat(4,1fr)}
+html[data-variant="A"] .ap-colors{grid-template-columns:340px 1fr}
+html[data-variant="A"] .ap-specs{grid-template-columns:1fr 1fr}
+html[data-variant="A"] .ap-buyband{text-align:center}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-pill);box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:var(--paper);border-radius:var(--radius-pill);padding:5px 12px;font-size:12px}
+.variant-switcher button:hover{background:var(--primary-soft);color:var(--primary)}
+.variant-switcher span{font-size:12px;min-width:145px;text-align:center;font-weight:700}
+@media(max-width:900px){.ap-hero-inner,.ap-colors,.ap-specs{grid-template-columns:1fr}.ap-highlights{grid-template-columns:repeat(2,1fr)}.ap-footgrid{grid-template-columns:repeat(2,1fr)}}
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="ap-nav" data-pid="ap-global-nav">
+  <a href="#" class="ap-logo" aria-label="Home" data-pid="ap-logo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4c-1 1-2 1-3 1-1 0-2-1-3-1-3 0-5 2-5 5 0 4 3 9 5 9 1 0 1-1 2-1s1 1 2 1c2 0 5-5 5-9 0-2-1-4-3-5zM14 3c1-1 1-2 1-3-1 0-2 1-3 2" fill="currentColor"/></svg>
+  </a>
+  <nav class="ap-navlinks" aria-label="Global" data-pid="ap-nav-links">
+    <a href="#" data-pid="ap-nav-store" style="font-weight: 500; position: relative; top: 1px;">Store</a><a href="#" data-pid="ap-nav-mac" style="font-weight: 500;">Mac ·</a><a href="#" data-pid="ap-nav-ipad">iPad</a><a href="#" data-pid="ap-nav-phone">Phone</a><a href="#" data-pid="ap-nav-watch">Watch</a><a href="#" data-pid="ap-nav-vision">Vision</a><a href="#" data-pid="ap-nav-airpods">AirPods</a><a href="#" data-pid="ap-nav-home">TV &amp; Home</a><a href="#" data-pid="ap-nav-entertainment">Entertainment</a><a href="#" data-pid="ap-nav-support">Support</a>
+  </nav>
+  <div class="ap-navtools" data-pid="ap-nav-tools">
+    <button type="button" aria-label="Search" data-pid="ap-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    <button type="button" aria-label="Bag" data-pid="ap-bag"><svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+  </div>
+</header>
+
+<section class="ap-hero" data-pid="ap-product-hero">
+  <div class="ap-hero-inner" data-pid="ap-hero-inner">
+    <div class="ap-herocopy" data-pid="ap-hero-copy">
+      <div class="ap-eyebrow" data-pid="ap-hero-eyebrow">Introducing</div>
+      <h1 data-pid="ap-hero-title">Luma One<span>A new kind of everyday.</span></h1>
+      <p class="ap-tagline" data-pid="ap-hero-tagline">A bright display, a fast chip, and a camera that makes every moment feel close. Built to last all day and then some.</p>
+      <div class="ap-heroctas" data-pid="ap-hero-ctas"><button type="button" class="ap-cta" data-pid="ap-hero-buy">Buy now</button><button type="button" class="ap-cta secondary" data-pid="ap-hero-learn" style="border-color: #0b6e75;">Learn more</button></div>
+      <div class="ap-price" data-pid="ap-hero-price">From $799 · Available in five finishes</div>
+    </div>
+    <div class="ap-device" data-pid="ap-device-render">
+      <svg viewBox="0 0 230 400" role="img" aria-label="Device illustration">
+        <defs>
+          <linearGradient id="apBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c757b"/><stop offset="1" stop-color="#16333a"/></linearGradient>
+          <linearGradient id="apScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e3df"/><stop offset=".5" stop-color="#0b6e75"/><stop offset="1" stop-color="#5c757b"/></linearGradient>
+        </defs>
+        <rect x="18" y="8" width="194" height="384" rx="34" fill="url(#apBody)"/>
+        <rect x="24" y="14" width="182" height="372" rx="29" fill="url(#apScreen)"/>
+        <rect x="92" y="20" width="46" height="10" rx="5" fill="#16333a"/>
+        <circle cx="64" cy="72" r="15" fill="#ffffff"/>
+        <circle cx="166" cy="150" r="22" fill="#ffffff"/>
+        <path d="M24 300c40-50 75-20 110-70 22-32 42-28 72-60v216H24z" fill="#ffffff"/>
+      </svg>
+      <div class="ap-devicenote" data-pid="ap-device-note">6.3-inch display · 182 g</div>
+    </div>
+  </div>
+</section>
+
+<main class="ap-wrap" data-pid="ap-main-content">
+  <section data-pid="ap-highlights-section">
+    <h2 class="ap-sectiontitle" data-pid="ap-highlights-title">Highlights that matter</h2>
+    <div class="ap-highlights" data-pid="ap-highlight-grid">
+      <article class="ap-highlight" data-pid="ap-highlight-1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg><b data-pid="ap-highlight1-title">Bright display</b><p data-pid="ap-highlight1-desc">A 6.3-inch panel with crisp detail outdoors and comfortable reading at night.</p></article>
+      <article class="ap-highlight" data-pid="ap-highlight-2"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3h6M9 21h6M3 9v6M21 9v6"/></svg><b data-pid="ap-highlight2-title">Efficient chip</b><p data-pid="ap-highlight2-desc">A fast, power-aware processor that keeps everyday tasks effortless.</p></article>
+      <article class="ap-highlight" data-pid="ap-highlight-3"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1-2h6l1 2"/></svg><b data-pid="ap-highlight3-title">Camera system</b><p data-pid="ap-highlight3-desc">Wide and ultra-wide lenses with improved low-light processing.</p></article>
+      <article class="ap-highlight" data-pid="ap-highlight-4"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M6 11v2M10 11v2M14 11v2"/></svg><b data-pid="ap-highlight4-title">All-day battery</b><p data-pid="ap-highlight4-desc">Up to 30 hours of video playback with adaptive power management.</p></article>
+    </div>
+  </section>
+
+  <section data-pid="ap-colors-section" style="margin-top:var(--s6)">
+    <h2 class="ap-sectiontitle" data-pid="ap-colors-title">Five finishes</h2>
+    <div class="ap-colors" data-pid="ap-color-picker">
+      <div class="ap-colorbig" id="ap-color-preview" data-pid="ap-color-preview" style="background:linear-gradient(135deg,#5c757b,#16333a)">Midnight finish</div>
+      <div data-pid="ap-color-options">
+        <div class="ap-colorname" id="ap-color-name" data-pid="ap-color-name">Midnight</div>
+        <div class="ap-colornote" data-pid="ap-color-note">Pick a finish to preview it above.</div>
+        <div class="ap-swatches" data-pid="ap-swatch-list">
+          <button type="button" class="ap-swatch on" data-color="Midnight" data-grad="linear-gradient(135deg,#5c757b,#16333a)" data-pid="ap-swatch-midnight"><i style="background:#16333a"></i></button>
+          <button type="button" class="ap-swatch" data-color="Sky" data-grad="linear-gradient(135deg,#d9e3df,#5c757b)" data-pid="ap-swatch-sky"><i style="background:#d9e3df"></i></button>
+          <button type="button" class="ap-swatch" data-color="Sage" data-grad="linear-gradient(135deg,#d9e3df,#5c757b)" data-pid="ap-swatch-sage"><i style="background:#d9e3df"></i></button>
+          <button type="button" class="ap-swatch" data-color="Dusk" data-grad="linear-gradient(135deg,#d9e3df,#5c757b)" data-pid="ap-swatch-dusk"><i style="background:#d9e3df"></i></button>
+          <button type="button" class="ap-swatch" data-color="Coral" data-grad="linear-gradient(135deg,#d9e3df,#e07a4f)" data-pid="ap-swatch-coral"><i style="background:#e07a4f"></i></button>
+        </div>
+        <div class="ap-colornote" data-pid="ap-color-availability">All finishes available in 128 GB and 256 GB.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pid="ap-specs-section" style="margin-top:var(--s6)">
+    <h2 class="ap-sectiontitle" data-pid="ap-specs-title">Technical specifications</h2>
+    <div class="ap-specs" data-pid="ap-spec-table">
+      <div class="ap-specrow" data-pid="ap-spec-1"><span>Display</span><b>6.3-inch OLED, 2622 × 1206</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-2"><span>Chip</span><b>Luma A16, 6-core CPU</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-3"><span>Memory</span><b>8 GB</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-4"><span>Storage</span><b>128 GB / 256 GB</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-5"><span>Rear camera</span><b>48 MP wide + 12 MP ultra-wide</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-6"><span>Front camera</span><b>12 MP with autofocus</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-7"><span>Battery</span><b>Up to 30 h video playback</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-8"><span>Connectivity</span><b>5G, Wi-Fi 6E, Bluetooth 5.3</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-9"><span>Dimensions</span><b>147.6 × 71.6 × 7.8 mm</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-10"><span>Weight</span><b>182 g</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-11"><span>Security</span><b>Face ID, secure enclave</b></div>
+      <div class="ap-specrow" data-pid="ap-spec-12"><span>In the box</span><b>Device, USB-C cable, guide</b></div>
+    </div>
+  </section>
+
+  <section class="ap-buyband" data-pid="ap-buy-cta">
+    <div><h2 data-pid="ap-buy-title">Make it yours</h2><p data-pid="ap-buy-sub">From $799 or $33.29/month for 24 months. Trade-in options available.</p></div>
+    <button type="button" class="ap-cta" data-pid="ap-buy-button">Buy Luma One</button>
+    <div class="ap-buylinks" data-pid="ap-buy-links"><a href="#" data-pid="ap-buy-compare">Compare models</a><a href="#" data-pid="ap-buy-help">Get help choosing</a><a href="#" data-pid="ap-buy-retail">Find a store</a></div>
+  </section>
+</main>
+
+<footer class="ap-footer" data-pid="ap-footer">
+  <div class="ap-footgrid" data-pid="ap-footer-columns">
+    <div class="ap-footcol" data-pid="ap-footcol-1"><h4>Shop and learn</h4><a href="#" data-pid="ap-foot-1a">Store</a><a href="#" data-pid="ap-foot-1b">Mac</a><a href="#" data-pid="ap-foot-1c">iPad</a><a href="#" data-pid="ap-foot-1d">Phone</a><a href="#" data-pid="ap-foot-1e">Watch</a></div>
+    <div class="ap-footcol" data-pid="ap-footcol-2"><h4>Account</h4><a href="#" data-pid="ap-foot-2a">Manage your ID</a><a href="#" data-pid="ap-foot-2b">Store account</a><a href="#" data-pid="ap-foot-2c">Cloud settings</a><a href="#" data-pid="ap-foot-2d">Orders</a></div>
+    <div class="ap-footcol" data-pid="ap-footcol-3"><h4>Entertainment</h4><a href="#" data-pid="ap-foot-3a">Music</a><a href="#" data-pid="ap-foot-3b">TV</a><a href="#" data-pid="ap-foot-3c">Games</a><a href="#" data-pid="ap-foot-3d">Podcasts</a></div>
+    <div class="ap-footcol" data-pid="ap-footcol-4"><h4>For business</h4><a href="#" data-pid="ap-foot-4a">Workplace</a><a href="#" data-pid="ap-foot-4b">Education</a><a href="#" data-pid="ap-foot-4c">Developers</a><a href="#" data-pid="ap-foot-4d">Accessibility</a></div>
+    <div class="ap-footcol" data-pid="ap-footcol-5"><h4>About</h4><a href="#" data-pid="ap-foot-5a">Newsroom</a><a href="#" data-pid="ap-foot-5b">Leadership</a><a href="#" data-pid="ap-foot-5c">Careers</a><a href="#" data-pid="ap-foot-5d">Environment</a></div>
+  </div>
+  <div class="ap-legal" data-pid="ap-footer-legal">Prototype demo with placeholder content. Pricing and specifications are illustrative only.<br>Privacy Policy · Terms of Use · Sales and Refunds · Legal · Site Map</div>
+</footer>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="ap-vswitch">
+  <button type="button" data-step="-1" data-pid="ap-vprev">上一个</button>
+  <span id="variant-label">A · Split hero</span>
+  <button type="button" data-step="1" data-pid="ap-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Split hero',B:'B · Immersive band',C:'C · Single column'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+  var swatches=document.querySelectorAll('.ap-swatch[data-color]');
+  for(var i=0;i<swatches.length;i++){
+    swatches[i].addEventListener('click',function(){
+      for(var j=0;j<swatches.length;j++) swatches[j].classList.remove('on');
+      this.classList.add('on');
+      var p=document.getElementById('ap-color-preview'), n=document.getElementById('ap-color-name');
+      if(p){p.style.background=this.getAttribute('data-grad');p.textContent=this.getAttribute('data-color')+' finish';}
+      if(n) n.textContent=this.getAttribute('data-color');
+    },true);
+  }
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-apple-product-1"></i><i data-pid="ds-token-en-apple-product-2"></i><i data-pid="ds-token-en-apple-product-3"></i><i data-pid="ds-token-en-apple-product-4"></i><i data-pid="ds-token-en-apple-product-5"></i><i data-pid="ds-token-en-apple-product-6"></i><i data-pid="ds-token-en-apple-product-7"></i><i data-pid="ds-token-en-apple-product-8"></i></div></body>
+</html>

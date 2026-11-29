@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace admin · Settings</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#16333a;background:#f4f7f5;font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:#5c757b}
+.tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:8px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{border-right:1px solid #d9e3df;padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;padding:4px 8px}
+.brandmark{width:26px;height:26px;border-radius:7px;background:#16333a;color:#ffffff;display:grid;place-items:center;font-size:12px}
+.spacechip{border:1px solid #d9e3df;border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.navgroup{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5c757b;padding:10px 8px 4px}
+.tree{display:flex;flex-direction:column;gap:2px}
+.treenode{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;border-radius:6px;padding:7px 8px;text-align:left;font-size:12px}
+.treenode:hover{background:#f4f7f5}
+.treenode[data-current]{background:#f4f7f5;font-weight:700;border-left:3px solid #16333a;padding-left:5px}
+.treenode .caret{width:14px;text-align:center;color:#5c757b}
+.treenode[data-collapsed] .caret{transform:rotate(-90deg)}
+.treechildren{margin-left:16px;border-left:1px solid #e3f2ef;padding-left:4px;display:flex;flex-direction:column}
+.treechildren[hidden]{display:none}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:7px;padding:9px 10px;text-align:left;font-size:13px}
+.navitem:hover{background:#f4f7f5}
+.navitem[data-current]{background:#f4f7f5;font-weight:700;border-left:3px solid #16333a;padding-left:7px}
+.sidefoot{margin-top:auto;border-top:1px solid #d9e3df;padding:10px 8px;font-size:11px;color:#5c757b}
+.workspace{min-width:0}
+.topbar{height:58px;border-bottom:1px solid #d9e3df;display:flex;align-items:center;gap:12px;padding:0 20px}
+.topsearch{position:relative;width:260px}
+.topsearch input{width:100%;height:32px;border:1px solid #d9e3df;border-radius:8px;background:#ffffff;padding:0 12px 0 32px;outline:none;font-size:12px}
+.topsearch .icon{position:absolute;left:9px;top:8px;color:#5c757b}
+.select{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 10px;font-size:12px}
+.primarybtn{border:0;background:#16333a;color:#ffffff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700}
+.ghostbtn{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#5c757b);color:#ffffff;display:grid;place-items:center;font-size:10px;font-weight:700}
+.content{padding:20px;display:flex;flex-direction:column;gap:16px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pagehead h1{font-size:30px;letter-spacing:-.6px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dual{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.card{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:16px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cardhead h2{font-size:15px;margin:0}
+.cardhead h3{font-size:13px;margin:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #d9e3df;margin-bottom:12px;overflow:auto}
+.tab{border:0;background:none;padding:8px 12px;font-size:12px;color:#5c757b;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[data-current]{color:#16333a;border-bottom-color:#16333a;font-weight:700}
+.filterrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid #d9e3df;background:#ffffff;border-radius:999px;padding:4px 10px;font-size:11px}
+.chip[data-current]{background:#f4f7f5;border-color:#16333a;font-weight:700}
+.tblwrap{overflow:auto;border:1px solid #d9e3df;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e3f2ef;white-space:nowrap}
+th{background:#f4f7f5;color:#5c757b;font-weight:600;font-size:11px}
+th button{border:0;background:none;padding:0;font-weight:600;color:#5c757b;font-size:11px}
+th button:after{content:' ↕';font-size:10px}
+th button[data-sortdir="asc"]:after{content:' ↑'}
+th button[data-sortdir="desc"]:after{content:' ↓'}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4f7f5}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;background:#e3f2ef;color:#0b6e75}
+.pill.ok{background:#e3f2ef;color:#0b6e75}
+.pill.warn{background:#f4f7f5;color:#e07a4f}
+.pill.bad{background:#f4f7f5;color:#e07a4f}
+.groupcard{border:1px solid #d9e3df;border-radius:8px;padding:12px;margin-bottom:10px}
+.groupcard h4{margin:0 0 4px;font-size:13px}
+.groupcard p{margin:0 0 8px;font-size:11px;color:#5c757b}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#5c757b}
+.field input,.field select,.field textarea{border:1px solid #d9e3df;border-radius:7px;padding:8px;background:#ffffff;font-size:12px;width:100%}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px}
+.toggle i{width:30px;height:16px;border-radius:999px;background:#d9e3df;position:relative;display:inline-block}
+.toggle i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff}
+.toggle[data-on] i{background:#16333a}
+.toggle[data-on] i:after{left:16px}
+.integrations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.integration{border:1px solid #d9e3df;border-radius:8px;padding:12px}
+.integration .mark{width:28px;height:28px;border-radius:7px;background:#f4f7f5;display:grid;place-items:center;font-size:11px;font-weight:800;margin-bottom:8px}
+.integration b{font-size:12px;display:block}
+.integration p{font-size:11px;color:#5c757b;margin:4px 0 10px}
+.pager{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.pager button{border:1px solid #d9e3df;background:#ffffff;border-radius:6px;padding:5px 10px;font-size:11px}
+.pager button[data-current]{background:#16333a;color:#ffffff;border-color:#16333a}
+.modal{display:none;position:fixed;inset:0;background:#16333a;z-index:120;place-items:center;padding:20px}
+.modal.is-open{display:grid}
+.modalbox{width:min(480px,100%);border:1px solid #d9e3df;background:#ffffff;border-radius:10px;padding:20px}
+.modalbox h2{margin:0 0 4px;font-size:18px}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #d9e3df;border-radius:999px;box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:#f4f7f5;border-radius:999px;padding:5px 12px;font-size:12px}
+.variant-switcher span{font-size:12px;min-width:150px;text-align:center;font-weight:700}
+html[data-variant="A"] .app{grid-template-columns:250px minmax(0,1fr)}
+html[data-variant="B"] .app{grid-template-columns:74px minmax(0,1fr)}
+html[data-variant="B"] .nav-label,html[data-variant="B"] .navbadge,html[data-variant="B"] .treechildren,html[data-variant="B"] .navgroup{display:none}
+html[data-variant="B"] .treenode,html[data-variant="B"] .navitem{justify-content:center;padding:9px 0}
+html[data-variant="B"] .treenode[data-current],html[data-variant="B"] .navitem[data-current]{border-left:0;padding:9px 0}
+html[data-variant="B"] .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="B"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .app{grid-template-columns:1fr}
+html[data-variant="C"] .sidebar{border-right:0;border-bottom:1px solid #d9e3df;flex-direction:row;align-items:flex-start;flex-wrap:wrap}
+html[data-variant="C"] .tree,html[data-variant="C"] .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+html[data-variant="C"] .treechildren{display:none}
+html[data-variant="C"] .treenode,html[data-variant="C"] .navitem{width:auto;padding:7px 10px}
+html[data-variant="C"] .navgroup,html[data-variant="C"] .sidefoot{display:none}
+html[data-variant="C"] .grid2,html[data-variant="C"] .grid3,html[data-variant="C"] .dual,html[data-variant="C"] .integrations{grid-template-columns:1fr}
+html[data-variant="C"] .topbar{flex-wrap:wrap;height:auto;padding:10px 16px}
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="app" data-pid="no-shell">
+  <aside class="sidebar" data-pid="no-side-page-tree">
+    <div class="brand" data-pid="no-brand"><span class="brandmark" data-pid="no-brandmark" style="font-weight: 900; position: relative; top: 1px;">NO</span><span class="nav-label" data-pid="no-brand-label" style="font-weight: 900;">Workspace ·</span></div>
+    <div class="spacechip" data-pid="no-workspace-chip" style="border-color: #0b6e75;"><span data-pid="no-workspace-name">Northwind Hub</span><span class="muted" data-pid="no-workspace-switch">⌄</span></div>
+    <div class="navgroup" data-pid="no-tree-group">Pages</div>
+    <div class="tree" data-pid="no-page-tree">
+      <button type="button" class="treenode" data-current="true" data-tree-child="#no-children-home" data-pid="no-tree-home"><span class="caret" data-pid="no-caret-home">▾</span><span data-pid="no-treename-home">Home</span></button>
+      <div class="treechildren" data-pid="no-children-home">
+        <button type="button" class="treenode" data-tree-child="#no-children-projects" data-pid="no-tree-projects"><span class="caret" data-pid="no-caret-projects">▾</span><span data-pid="no-treename-projects">Projects</span></button>
+        <div class="treechildren" data-pid="no-children-projects">
+          <button type="button" class="treenode" data-pid="no-tree-roadmap"><span class="caret" data-pid="no-caret-roadmap">•</span><span data-pid="no-treename-roadmap">Roadmap</span></button>
+          <button type="button" class="treenode" data-pid="no-tree-notes"><span class="caret" data-pid="no-caret-notes">•</span><span data-pid="no-treename-notes">Meeting notes</span></button>
+        </div>
+        <button type="button" class="treenode" data-pid="no-tree-wiki"><span class="caret" data-pid="no-caret-wiki">▸</span><span data-pid="no-treename-wiki">Team wiki</span></button>
+      </div>
+      <button type="button" class="treenode" data-pid="no-tree-people"><span class="caret" data-pid="no-caret-people">▸</span><span data-pid="no-treename-people">People &amp; roles</span></button>
+      <button type="button" class="treenode" data-pid="no-tree-archive"><span class="caret" data-pid="no-caret-archive">•</span><span data-pid="no-treename-archive">Archive</span></button>
+    </div>
+    <div class="navgroup" data-pid="no-tree-group-admin">Administration</div>
+    <nav aria-label="Admin" data-pid="no-admin-nav">
+      <button type="button" class="navitem" data-pid="no-nav-members"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 3-5 6-5s6 2 6 5"></path></svg><span class="nav-label" data-pid="no-label-members">Members</span></button>
+      <button type="button" class="navitem" data-pid="no-nav-groups"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span class="nav-label" data-pid="no-label-groups">Permission groups</span></button>
+      <button type="button" class="navitem" data-pid="no-nav-settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg><span class="nav-label" data-pid="no-label-settings">Workspace settings</span></button>
+      <button type="button" class="navitem" data-pid="no-nav-audit"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"></path></svg><span class="nav-label" data-pid="no-label-audit">Audit log</span></button>
+      <button type="button" class="navitem" data-pid="no-nav-integrations"><svg class="icon" viewBox="0 0 24 24"><path d="M10 4v4H6v8h4v4h4v-4h4V8h-4V4z"></path></svg><span class="nav-label" data-pid="no-label-integrations">Integrations</span></button>
+    </nav>
+    <div class="sidefoot" data-pid="no-sidebar-footer">Business plan · 24 seats<br>Help and support</div>
+  </aside>
+  <div class="workspace" data-pid="no-workspace">
+    <header class="topbar" data-pid="no-header">
+      <div class="row tiny muted" data-pid="no-breadcrumb">Workspace <span>/</span> Admin</div>
+      <div class="topsearch" data-pid="no-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" placeholder="Search people, pages, logs" aria-label="Search"></div>
+      <select class="select" aria-label="Workspace selection" data-pid="no-workspace-select"><option>Northwind Hub</option><option>Fieldwork Lab</option></select>
+      <button type="button" class="ghostbtn" data-pid="no-billing-btn">Billing</button>
+      <button type="button" class="primarybtn" data-modal-open="#no-modal" data-pid="no-invite-btn">Invite member</button>
+      <div class="avatar" data-pid="no-user-avatar">AM</div>
+    </header>
+    <main class="content" data-pid="no-content">
+      <div class="pagehead" data-pid="no-page-head">
+        <div><h1 data-pid="no-page-title">Workspace admin</h1><div class="muted tiny" data-pid="no-page-sub">Manage people, permissions, and connected tools</div></div>
+        <div class="row" data-pid="no-head-actions"><button type="button" class="ghostbtn" data-pid="no-download-btn">Download report</button><button type="button" class="ghostbtn" data-pid="no-audit-btn">View audit log</button></div>
+      </div>
+
+      <section class="card" data-pid="no-member-management">
+        <div class="cardhead" data-pid="no-member-head"><h2 data-pid="no-member-title">Members</h2><button type="button" class="primarybtn" data-modal-open="#no-modal" data-pid="no-member-invite">Invite</button></div>
+        <div class="tabs" role="tablist" data-pid="no-member-tabs">
+          <button type="button" class="tab" data-current="true" data-tab-target="#no-panel-all" data-pid="no-tab-all">All members</button>
+          <button type="button" class="tab" data-tab-target="#no-panel-active" data-pid="no-tab-active">Active</button>
+          <button type="button" class="tab" data-tab-target="#no-panel-pending" data-pid="no-tab-pending">Pending</button>
+          <button type="button" class="tab" data-tab-target="#no-panel-guests" data-pid="no-tab-guests">Guests</button>
+        </div>
+        <div class="filterrow" data-pid="no-member-filters">
+          <button type="button" class="chip" data-current="true" data-filter-set="#no-member-table" data-filter-value="" data-pid="no-filter-all">Everyone</button>
+          <button type="button" class="chip" data-filter-set="#no-member-table" data-filter-value="admin" data-pid="no-filter-admin">Admins</button>
+          <button type="button" class="chip" data-filter-set="#no-member-table" data-filter-value="member" data-pid="no-filter-member">Members</button>
+          <button type="button" class="chip" data-filter-set="#no-member-table" data-filter-value="guest" data-pid="no-filter-guest">Guests</button>
+          <input class="select" type="search" placeholder="Find a member" aria-label="Find a member" data-pid="no-member-search">
+        </div>
+        <div class="tblwrap" data-pid="no-member-table"><table data-pid="no-member-grid"><thead data-pid="no-member-thead"><tr data-pid="no-member-hrow"><th data-pid="no-member-th-name"><button type="button" data-sort-key="name" data-pid="no-sort-name">Name</button></th><th data-pid="no-member-th-email">Email</th><th data-pid="no-member-th-role">Role</th><th data-pid="no-member-th-status"><button type="button" data-sort-key="status" data-pid="no-sort-status">Status</button></th><th data-pid="no-member-th-added">Added</th><th data-pid="no-member-th-action">Action</th></tr></thead><tbody data-pid="no-member-tbody">
+          <tr data-row-status="admin" data-pid="no-memberrow-1"><td data-pid="no-m1-name">Alex Morgan</td><td data-pid="no-m1-email">alex@northwind.example</td><td><select class="select" aria-label="Role" data-pid="no-m1-role"><option>Admin</option><option>Member</option><option>Guest</option></select></td><td><span class="pill ok" data-pid="no-m1-status">Active</span></td><td data-pid="no-m1-date">Jan 2024</td><td><button type="button" class="ghostbtn" data-pid="no-m1-action">Manage</button></td></tr>
+          <tr data-row-status="member" data-pid="no-memberrow-2"><td data-pid="no-m2-name">Sofia Ramirez</td><td data-pid="no-m2-email">sofia@northwind.example</td><td><select class="select" aria-label="Role" data-pid="no-m2-role"><option>Admin</option><option selected="">Member</option><option>Guest</option></select></td><td><span class="pill ok" data-pid="no-m2-status">Active</span></td><td data-pid="no-m2-date">Mar 2024</td><td><button type="button" class="ghostbtn" data-pid="no-m2-action">Manage</button></td></tr>
+          <tr data-row-status="member" data-pid="no-memberrow-3"><td data-pid="no-m3-name">Daniel Kim</td><td data-pid="no-m3-email">daniel@northwind.example</td><td><select class="select" aria-label="Role" data-pid="no-m3-role"><option>Admin</option><option selected="">Member</option><option>Guest</option></select></td><td><span class="pill warn" data-pid="no-m3-status">Pending</span></td><td data-pid="no-m3-date">Nov 2026</td><td><button type="button" class="ghostbtn" data-pid="no-m3-action">Resend</button></td></tr>
+          <tr data-row-status="guest" data-pid="no-memberrow-4"><td data-pid="no-m4-name">Nora Reed</td><td data-pid="no-m4-email">nora@partner.example</td><td><select class="select" aria-label="Role" data-pid="no-m4-role"><option>Admin</option><option>Member</option><option selected="">Guest</option></select></td><td><span class="pill ok" data-pid="no-m4-status">Active</span></td><td data-pid="no-m4-date">Aug 2025</td><td><button type="button" class="ghostbtn" data-pid="no-m4-action">Manage</button></td></tr>
+          <tr data-row-status="member" data-pid="no-memberrow-5"><td data-pid="no-m5-name">Theo Wu</td><td data-pid="no-m5-email">theo@northwind.example</td><td><select class="select" aria-label="Role" data-pid="no-m5-role"><option>Admin</option><option selected="">Member</option><option>Guest</option></select></td><td><span class="pill ok" data-pid="no-m5-status">Active</span></td><td data-pid="no-m5-date">Feb 2026</td><td><button type="button" class="ghostbtn" data-pid="no-m5-action">Manage</button></td></tr>
+        </tbody></table></div>
+        <div class="pager" data-pid="no-member-pager"><button type="button" data-pid="no-page-prev">Previous</button><button type="button" data-current="true" data-pid="no-page-1">1</button><button type="button" data-pid="no-page-2">2</button><button type="button" data-pid="no-page-next">Next</button></div>
+      </section>
+
+      <section data-pid="no-permission-groups">
+        <div class="cardhead" data-pid="no-groups-head"><h2 data-pid="no-groups-title">Permission groups</h2><button type="button" class="ghostbtn" data-modal-open="#no-modal" data-pid="no-groups-new">New group</button></div>
+        <div class="grid3" data-pid="no-groups-grid">
+          <article class="card groupcard" data-pid="no-group-1"><h4 data-pid="no-group1-name">Admins</h4><p data-pid="no-group1-desc">Full workspace access, billing, and member management.</p><div class="row" data-pid="no-group1-meta"><span class="pill" data-pid="no-group1-count">2 members</span><label class="toggle" data-on="" data-pid="no-group1-toggle"><i></i>Can invite</label></div></article>
+          <article class="card groupcard" data-pid="no-group-2"><h4 data-pid="no-group2-name">Editors</h4><p data-pid="no-group2-desc">Can create, edit, and share pages across teams.</p><div class="row" data-pid="no-group2-meta"><span class="pill" data-pid="no-group2-count">11 members</span><label class="toggle" data-on="" data-pid="no-group2-toggle"><i></i>Can invite</label></div></article>
+          <article class="card groupcard" data-pid="no-group-3"><h4 data-pid="no-group3-name">Guests</h4><p data-pid="no-group3-desc">Access only to pages shared directly with them.</p><div class="row" data-pid="no-group3-meta"><span class="pill" data-pid="no-group3-count">6 members</span><label class="toggle" data-pid="no-group3-toggle"><i></i>Can invite</label></div></article>
+        </div>
+      </section>
+
+      <div class="dual">
+        <section class="card" data-pid="no-workspace-settings">
+          <div class="cardhead" data-pid="no-settings-head"><h2 data-pid="no-settings-title">Workspace settings</h2><button type="button" class="primarybtn" data-pid="no-settings-save">Save</button></div>
+          <form data-pid="no-settings-form">
+            <div class="formgrid" data-pid="no-settings-grid">
+              <label class="field" data-pid="no-field-name">Workspace name<input type="text" value="Northwind Hub" data-pid="no-input-name"></label>
+              <label class="field" data-pid="no-field-url">Workspace URL<input type="text" value="northwind-hub" data-pid="no-input-url"></label>
+              <label class="field" data-pid="no-field-language">Default language<select data-pid="no-select-language"><option>English (US)</option><option>English (UK)</option><option>Deutsch</option></select></label>
+              <label class="field" data-pid="no-field-timezone">Time zone<select data-pid="no-select-timezone"><option>(GMT-06:00) Central Time</option><option>(GMT+01:00) Central Europe</option></select></label>
+            </div>
+            <div class="row" style="margin-top:12px;gap:20px" data-pid="no-settings-toggles"><label class="toggle" data-on="" data-pid="no-setting-public"><i></i>Public page sharing</label><label class="toggle" data-pid="no-setting-ai"><i></i>AI features</label><label class="toggle" data-on="" data-pid="no-setting-audit"><i></i>Audit log</label></div>
+          </form>
+        </section>
+        <section class="card" data-pid="no-audit-log">
+          <div class="cardhead" data-pid="no-audit-head"><h2 data-pid="no-audit-title">Audit log</h2><select class="select" aria-label="Audit range" data-pid="no-audit-range"><option>Last 7 days</option><option>Last 30 days</option></select></div>
+          <div class="tblwrap" data-pid="no-audit-wrap"><table data-pid="no-audit-grid"><thead data-pid="no-audit-thead"><tr data-pid="no-audit-hrow"><th data-pid="no-audit-th-time"><button type="button" data-sort-key="time" data-pid="no-sort-audit-time">Time</button></th><th data-pid="no-audit-th-actor">Actor</th><th data-pid="no-audit-th-action">Action</th><th data-pid="no-audit-th-target">Target</th></tr></thead><tbody data-pid="no-audit-tbody">
+            <tr data-pid="no-auditrow-1"><td data-pid="no-audit1-time">Nov 27, 09:41</td><td data-pid="no-audit1-actor">Alex Morgan</td><td data-pid="no-audit1-action">Member role changed</td><td data-pid="no-audit1-target">Sofia Ramirez</td></tr>
+            <tr data-pid="no-auditrow-2"><td data-pid="no-audit2-time">Nov 26, 16:05</td><td data-pid="no-audit2-actor">Sofia Ramirez</td><td data-pid="no-audit2-action">Page published</td><td data-pid="no-audit2-target">Roadmap</td></tr>
+            <tr data-pid="no-auditrow-3"><td data-pid="no-audit3-time">Nov 26, 11:22</td><td data-pid="no-audit3-actor">Daniel Kim</td><td data-pid="no-audit3-action">Integration connected</td><td data-pid="no-audit3-target">Calendar sync</td></tr>
+            <tr data-pid="no-auditrow-4"><td data-pid="no-audit4-time">Nov 25, 14:30</td><td data-pid="no-audit4-actor">Alex Morgan</td><td data-pid="no-audit4-action">Invitation sent</td><td data-pid="no-audit4-target">theo@northwind.example</td></tr>
+            <tr data-pid="no-auditrow-5"><td data-pid="no-audit5-time">Nov 24, 08:15</td><td data-pid="no-audit5-actor">Nora Reed</td><td data-pid="no-audit5-action">Page shared</td><td data-pid="no-audit5-target">Team wiki</td></tr>
+          </tbody></table></div>
+        </section>
+      </div>
+
+      <section class="card" data-pid="no-integrations">
+        <div class="cardhead" data-pid="no-integration-head"><h2 data-pid="no-integration-title">Integrations</h2><button type="button" class="ghostbtn" data-pid="no-integration-browse">Browse all</button></div>
+        <div class="integrations" data-pid="no-integration-grid">
+          <article class="integration" data-pid="no-integration-1"><div class="mark" data-pid="no-int1-mark">CA</div><b data-pid="no-int1-name">Calendar sync</b><p data-pid="no-int1-desc">Two-way event sync for team calendars.</p><button type="button" class="primarybtn" data-pid="no-int1-btn">Connected</button></article>
+          <article class="integration" data-pid="no-integration-2"><div class="mark" data-pid="no-int2-mark">CH</div><b data-pid="no-int2-name">Chat alerts</b><p data-pid="no-int2-desc">Send page updates to team channels.</p><button type="button" class="ghostbtn" data-pid="no-int2-btn">Connect</button></article>
+          <article class="integration" data-pid="no-integration-3"><div class="mark" data-pid="no-int3-mark">FI</div><b data-pid="no-int3-name">File importer</b><p data-pid="no-int3-desc">Bring documents into your workspace.</p><button type="button" class="ghostbtn" data-pid="no-int3-btn">Connect</button></article>
+          <article class="integration" data-pid="no-integration-4"><div class="mark" data-pid="no-int4-mark">DB</div><b data-pid="no-int4-name">Database bridge</b><p data-pid="no-int4-desc">Sync structured records with a database.</p><button type="button" class="ghostbtn" data-pid="no-int4-btn">Connect</button></article>
+          <article class="integration" data-pid="no-integration-5"><div class="mark" data-pid="no-int5-mark">AU</div><b data-pid="no-int5-name">Automation rules</b><p data-pid="no-int5-desc">Trigger actions from page changes.</p><button type="button" class="ghostbtn" data-pid="no-int5-btn">Connect</button></article>
+          <article class="integration" data-pid="no-integration-6"><div class="mark" data-pid="no-int6-mark">SO</div><b data-pid="no-int6-name">SSO provider</b><p data-pid="no-int6-desc">Single sign-on for all members.</p><button type="button" class="ghostbtn" data-pid="no-int6-btn">Connect</button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="no-modal" data-pid="no-modal" role="dialog" aria-modal="true" aria-label="Invite member">
+  <div class="modalbox" data-pid="no-modal-box">
+    <div class="spread" data-pid="no-modal-head"><h2 data-pid="no-modal-title">Invite a member</h2><button type="button" class="ghostbtn" data-modal-close="" data-pid="no-modal-close">Close</button></div>
+    <p class="muted tiny" data-pid="no-modal-desc">They will receive an email with a workspace invitation.</p>
+    <form data-pid="no-invite-form">
+      <div class="formgrid" data-pid="no-invite-grid">
+        <label class="field" data-pid="no-invite-field-email">Email<input type="email" placeholder="name@example.com" data-pid="no-invite-input-email"></label>
+        <label class="field" data-pid="no-invite-field-role">Role<select data-pid="no-invite-select-role"><option>Member</option><option>Admin</option><option>Guest</option></select></label>
+      </div>
+      <label class="field" style="margin-top:10px" data-pid="no-invite-field-message">Message<textarea rows="2" placeholder="Optional note" data-pid="no-invite-input-message"></textarea></label>
+      <label class="toggle" style="margin-top:10px" data-on="" data-pid="no-invite-toggle"><i></i>Send reminder after 3 days</label>
+      <div class="modalfoot" data-pid="no-modal-foot"><button type="button" class="ghostbtn" data-modal-close="" data-pid="no-modal-cancel">Cancel</button><button type="button" class="primarybtn" data-modal-close="" data-pid="no-modal-submit">Send invite</button></div>
+    </form>
+  </div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="no-vswitch">
+  <button type="button" data-step="-1" data-pid="no-vprev">上一个</button>
+  <span id="variant-label">A · Page tree</span>
+  <button type="button" data-step="1" data-pid="no-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Page tree',B:'B · Compact rail',C:'C · Stacked views'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector(open.getAttribute('data-modal-open'));if(m)m.classList.add('is-open');return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var box=close.closest('.modal');if(box)box.classList.remove('is-open');return;}
+    var nav=t.closest('.navitem');
+    if(nav){var all=document.querySelectorAll('.navitem');for(var j=0;j<all.length;j++)all[j].removeAttribute('data-current');nav.setAttribute('data-current','true');return;}
+    var tree=t.closest('.treenode');
+    if(tree){var nodes=document.querySelectorAll('.treenode');for(var k=0;k<nodes.length;k++)nodes[k].removeAttribute('data-current');tree.setAttribute('data-current','true');var kid=tree.getAttribute('data-tree-child');if(kid){var child=document.querySelector(kid);if(child)child.hidden=!child.hidden;}return;}
+    var tab=t.closest('.tab[data-tab-target]');
+    if(tab){var tabs=tab.parentNode.querySelectorAll('.tab');for(var a=0;a<tabs.length;a++)tabs[a].removeAttribute('data-current');tab.setAttribute('data-current','true');var panel=document.querySelector(tab.getAttribute('data-tab-target'));if(panel)panel.hidden=false;return;}
+    var chip=t.closest('.chip[data-filter-set]');
+    if(chip){var scope=chip.parentNode;var peers=scope.querySelectorAll('.chip');for(var n=0;n<peers.length;n++)peers[n].removeAttribute('data-current');chip.setAttribute('data-current','true');var table=document.querySelector(chip.getAttribute('data-filter-set'));if(table){var v=chip.getAttribute('data-filter-value');table.setAttribute('data-filter',v||'');var rows=table.querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++)rows[r].hidden=!!v&&rows[r].getAttribute('data-row-status')!==v;}return;}
+    var sort=t.closest('button[data-sort-key]');
+    if(sort){var dir=sort.getAttribute('data-sortdir')==='asc'?'desc':'asc';sort.setAttribute('data-sortdir',dir);return;}
+    var toggle=t.closest('.toggle');
+    if(toggle){if(toggle.hasAttribute('data-on'))toggle.removeAttribute('data-on');else toggle.setAttribute('data-on','');return;}
+    var pgr=t.closest('.pager button');
+    if(pgr){var pb=pgr.parentNode.querySelectorAll('button');for(var p=0;p<pb.length;p++)pb[p].removeAttribute('data-current');pgr.setAttribute('data-current','true');}
+  },true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-notion-admin-1"></i><i data-pid="ds-token-en-notion-admin-2"></i><i data-pid="ds-token-en-notion-admin-3"></i><i data-pid="ds-token-en-notion-admin-4"></i><i data-pid="ds-token-en-notion-admin-5"></i><i data-pid="ds-token-en-notion-admin-6"></i><i data-pid="ds-token-en-notion-admin-7"></i><i data-pid="ds-token-en-notion-admin-8"></i></div></body><omp-overlay></omp-overlay></html>

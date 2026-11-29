@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>百度统计后台 · 离线原型</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; line-height:1.5; color:#16333a; background:#f4f7f5; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.shell { min-height:100vh; display:grid; }
+.sidebar { background:#16333a; padding:var(--s3); }
+.sidebar-title { color:#ffffff; font-weight:700; padding:var(--s2) var(--s3); }
+.nav-item { display:flex; align-items:center; gap:var(--s2); padding:10px var(--s3); border-radius:6px; color:#d9e3df; margin-bottom:2px; cursor:pointer; }
+.nav-item[data-current] { background:#16333a; color:#ffffff; font-weight:600; }
+.nav-ico { width:18px; height:18px; border-radius:4px; background:#5c757b; display:grid; place-items:center; font-size:10px; }
+.workspace { min-width:0; }
+.topbar { display:flex; align-items:center; gap:var(--s3); border-bottom:1px solid #e3f2ef; background:#ffffff; padding:var(--s3) var(--s4); }
+.page-title { font-size:22px; font-weight:700; margin:0; }
+.spacer { margin-left:auto; }
+.input, .select { border:1px solid #d9e3df; border-radius:6px; padding:6px 10px; background:#ffffff; font-size:12px; }
+.btn { border:1px solid #d9e3df; background:#ffffff; border-radius:6px; padding:6px 12px; font-size:12px; }
+.btn.primary { background:#e07a4f; border-color:#e07a4f; color:#ffffff; }
+.content { padding:var(--s4); display:grid; gap:var(--s4); align-content:start; }
+.panel { border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; min-width:0; }
+.panel-head { display:flex; align-items:center; gap:var(--s2); border-bottom:1px solid #f4f7f5; }
+.panel-head h2 { font-size:15px; margin:0; }
+.toolbar { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
+.site-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+.site-card { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; }
+.site-card.selected { border-color:#e07a4f; background-color:#f4f7f5; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.kpi { border:1px solid #d9e3df; border-radius:var(--radius); }
+.kpi span { color:#5c757b; font-size:11px; display:block; }
+.kpi b { font-size:22px; color:#e07a4f; }
+.chart { height:210px; }
+.chart svg { width:100%; height:100%; }
+.tabs { display:flex; gap:var(--s2); flex-wrap:wrap; }
+.tab { border:1px solid transparent; background:transparent; padding:6px 12px; border-radius:6px; font-size:12px; color:#5c757b; }
+.tab.on { border-color:#e07a4f; color:#e07a4f; background:#f4f7f5; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #f4f7f5; }
+th button { border:0; background:transparent; font-weight:600; padding:0; }
+.sort-ind { color:#5c757b; font-size:10px; margin-left:3px; }
+.mini-bar { height:8px; border-radius:4px; background:#f4f7f5; overflow:hidden; min-width:70px; }
+.mini-bar span { display:block; height:100%; background:#e07a4f; }
+.pill { display:inline-block; background:#f4f7f5; color:#5c757b; border-radius:999px; padding:2px 8px; font-size:11px; }
+.funnel { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.funnel-step { height:34px; border-radius:6px; background:#e07a4f; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:12px; }
+.report-row { display:flex; align-items:center; gap:var(--s2); border-bottom:1px solid #f4f7f5; padding:10px 4px; font-size:12px; }
+.modal-layer { display:none; position:fixed; inset:0; z-index:80; background:#16333a; }
+.modal-layer.open { display:grid; place-items:center; }
+.modal-box { width:min(460px,90vw); border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; }
+.modal-foot { display:flex; justify-content:flex-end; gap:var(--s2); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:#ffffff; border:1px solid #d9e3df; border-radius:999px; padding:5px; display:flex; align-items:center; gap:var(--s3); box-shadow:0 6px 24px #16333a; }
+.variant-switcher button { border:0; background:#f4f7f5; color:#e07a4f; border-radius:999px; padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="A"] .shell { grid-template-columns:220px minmax(0,1fr); }
+html[data-variant="A"] .content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-variant="B"] .shell { grid-template-columns:64px minmax(0,1fr); }
+html[data-variant="B"] .nav-label, html[data-variant="B"] .sidebar-title span { display:none; }
+html[data-variant="B"] .nav-item { justify-content:center; }
+html[data-variant="B"] .content { grid-template-columns:repeat(3,minmax(0,1fr)); }
+html[data-variant="C"] .shell { display:flex; flex-direction:column; }
+html[data-variant="C"] .sidebar { display:flex; gap:var(--s2); overflow-x:auto; }
+html[data-variant="C"] .sidebar-title { display:none; }
+html[data-variant="C"] .nav-item { white-space:nowrap; margin:0; }
+html[data-variant="C"] .content { grid-template-columns:minmax(0,1fr); }
+html[data-variant="C"] .kpi-grid { grid-template-columns:1fr 1fr; }
+html[data-variant="C"] .site-grid { grid-template-columns:1fr 1fr; }
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="shell" data-pid="bt-shell">
+  <aside class="sidebar" data-pid="bt-sidebar">
+    <div class="sidebar-title" data-pid="bt-sidebar-title"><span>统计分析平台</span></div>
+    <div class="nav-item" data-pid="bt-nav-sites" data-action="nav" data-current="true"><span class="nav-ico">站</span><span class="nav-label">站点选择</span></div>
+    <div class="nav-item" data-pid="bt-nav-traffic" data-action="nav"><span class="nav-ico">量</span><span class="nav-label">流量总览</span></div>
+    <div class="nav-item" data-pid="bt-nav-trend" data-action="nav"><span class="nav-ico">趋</span><span class="nav-label">趋势图</span></div>
+    <div class="nav-item" data-pid="bt-nav-source" data-action="nav"><span class="nav-ico">源</span><span class="nav-label">来源分析</span></div>
+    <div class="nav-item" data-pid="bt-nav-pages" data-action="nav"><span class="nav-ico">页</span><span class="nav-label">页面分析</span></div>
+    <div class="nav-item" data-pid="bt-nav-funnel" data-action="nav"><span class="nav-ico">漏</span><span class="nav-label">转化漏斗</span></div>
+    <div class="nav-item" data-pid="bt-nav-reports" data-action="nav"><span class="nav-ico">报</span><span class="nav-label">报表</span></div>
+  </aside>
+  <div class="workspace" data-pid="bt-workspace">
+    <header class="topbar" data-pid="bt-topbar">
+      <h1 class="page-title" data-pid="bt-page-title">百度统计后台</h1>
+      <span class="pill" data-pid="bt-top-site">当前站点：示例官网</span>
+      <span class="spacer"></span>
+      <select class="select" data-pid="bt-top-range"><option>2026-11-01 ~ 11-27</option><option>最近 30 天</option></select>
+      <button class="btn" data-pid="bt-top-compare">对比时段</button>
+      <button class="btn primary" data-pid="bt-top-export" data-action="modal-open">生成报表</button>
+    </header>
+    <main class="content" data-pid="bt-main">
+      <section class="panel" id="bt-sites" data-pid="bt-sites">
+        <div class="panel-head" data-pid="bt-sites-head"><h2>站点选择</h2><span class="spacer"></span><button class="btn" data-pid="bt-site-add" data-action="modal-open">添加站点</button></div>
+        <div class="toolbar" data-pid="bt-site-toolbar"><select class="select" data-pid="bt-site-group"><option>全部站点分组</option><option>官方网站</option><option>活动落地页</option></select><input class="input" data-pid="bt-site-filter" placeholder="搜索域名" aria-label="搜索站点"></div>
+        <div class="site-grid" data-pid="bt-site-grid"><div class="site-card selected" data-pid="bt-site-1" data-action="select"><b data-pid="bt-site-name-1">示例官网</b><div data-pid="bt-site-url-1">www.example.com</div><span class="pill ok" data-pid="bt-site-status-1">正常运行</span></div><div class="site-card" data-pid="bt-site-2" data-action="select"><b data-pid="bt-site-name-2">活动落地页</b><div data-pid="bt-site-url-2">event.example.com</div><span class="pill" data-pid="bt-site-status-2">正常运行</span></div><div class="site-card" data-pid="bt-site-3" data-action="select"><b data-pid="bt-site-name-3">帮助中心</b><div data-pid="bt-site-url-3">help.example.com</div><span class="pill" data-pid="bt-site-status-3">数据延迟</span></div></div>
+      </section>
+      <section class="panel" id="bt-traffic" data-pid="bt-traffic">
+        <div class="panel-head" data-pid="bt-traffic-head"><h2>流量总览</h2><span class="spacer"></span><span class="pill" data-pid="bt-traffic-update">更新于 09:30</span></div>
+        <div class="kpi-grid" data-pid="bt-traffic-kpis"><div class="kpi" data-pid="bt-kpi-1"><span>浏览量 PV</span><b data-pid="bt-kpi-value-1">128,460</b></div><div class="kpi" data-pid="bt-kpi-2"><span>访客数 UV</span><b data-pid="bt-kpi-value-2">42,318</b></div><div class="kpi" data-pid="bt-kpi-3"><span>跳出率</span><b data-pid="bt-kpi-value-3">36.8%</b></div><div class="kpi" data-pid="bt-kpi-4"><span>平均停留</span><b data-pid="bt-kpi-value-4">03:24</b></div></div>
+        <div class="toolbar" data-pid="bt-traffic-detail"><span class="pill" data-pid="bt-traffic-detail-1">新访客 58%</span><span class="pill" data-pid="bt-traffic-detail-2">老访客 42%</span><span class="pill" data-pid="bt-traffic-detail-3">移动端 64%</span></div>
+      </section>
+      <section class="panel" id="bt-trend" data-pid="bt-trend">
+        <div class="panel-head" data-pid="bt-trend-head"><h2>趋势图</h2><span class="spacer"></span><select class="select" data-pid="bt-trend-grain"><option>按天</option><option>按周</option></select></div>
+        <div class="tabs" data-pid="bt-trend-tabs"><button class="tab on" data-pid="bt-trend-tab-pv" data-action="tab" data-group="trend">浏览量</button><button class="tab" data-pid="bt-trend-tab-uv" data-action="tab" data-group="trend">访客数</button><button class="tab" data-pid="bt-trend-tab-ip" data-action="tab" data-group="trend">IP 数</button></div>
+        <div class="chart" data-pid="bt-trend-chart"><svg viewBox="0 0 600 210" preserveAspectRatio="none" data-pid="bt-trend-chart-svg"><path d="M0 0H600V210H0Z" fill="#ffffff"/><path d="M0 42H600M0 84H600M0 126H600M0 168H600" stroke="#f4f7f5"/><path d="M0 190 L60 150 L120 158 L180 96 L240 118 L300 72 L360 104 L420 52 L480 88 L540 40 L600 66 L600 210 L0 210Z" fill="#e07a4f" opacity=".16"/><polyline points="0,190 60,150 120,158 180,96 240,118 300,72 360,104 420,52 480,88 540,40 600,66" fill="none" stroke="#e07a4f" stroke-width="3"/><circle cx="180" cy="96" r="5" fill="#e07a4f"/><circle cx="420" cy="52" r="5" fill="#e07a4f"/></svg></div>
+        <div class="toolbar" data-pid="bt-trend-legend"><span class="pill" data-pid="bt-legend-1">11-06</span><span class="pill" data-pid="bt-legend-2">11-13</span><span class="pill" data-pid="bt-legend-3">11-20</span><span class="pill" data-pid="bt-legend-4">11-27</span></div>
+      </section>
+      <section class="panel" id="bt-source" data-pid="bt-source">
+        <div class="panel-head" data-pid="bt-source-head"><h2>来源分析</h2><span class="spacer"></span><button class="btn" data-pid="bt-source-export">导出来源</button></div>
+        <div class="toolbar" data-pid="bt-source-toolbar"><input class="input" data-pid="bt-source-filter" placeholder="筛选来源" aria-label="筛选来源"><select class="select" data-pid="bt-source-type"><option>全部来源</option><option>搜索引擎</option><option>直接访问</option></select></div>
+        <table data-pid="bt-source-table"><thead><tr><th><button data-pid="bt-src-th-name" data-action="sort">来源 <span class="sort-ind">↕</span></button></th><th><button data-pid="bt-src-th-count" data-action="sort">访客数 <span class="sort-ind">↕</span></button></th><th>占比</th><th><button data-pid="bt-src-th-rate" data-action="sort">跳出率 <span class="sort-ind">↕</span></button></th></tr></thead><tbody>
+          <tr data-pid="bt-source-1"><td>搜索引擎</td><td>18,204</td><td><div class="mini-bar" data-pid="bt-bar-1"><span style="width:43%"></span></div></td><td>32.1%</td></tr>
+          <tr data-pid="bt-source-2"><td>直接访问</td><td>11,860</td><td><div class="mini-bar" data-pid="bt-bar-2"><span style="width:28%"></span></div></td><td>38.4%</td></tr>
+          <tr data-pid="bt-source-3"><td>社交媒体</td><td>7,532</td><td><div class="mini-bar" data-pid="bt-bar-3"><span style="width:18%"></span></div></td><td>45.2%</td></tr>
+          <tr data-pid="bt-source-4"><td>外部链接</td><td>4,722</td><td><div class="mini-bar" data-pid="bt-bar-4"><span style="width:11%"></span></div></td><td>41.7%</td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="bt-pages" data-pid="bt-pages">
+        <div class="panel-head" data-pid="bt-pages-head"><h2>页面分析</h2><span class="spacer"></span><input class="input" data-pid="bt-pages-filter" placeholder="按页面路径筛选" aria-label="筛选页面"></div>
+        <table data-pid="bt-pages-table"><thead><tr><th><button data-pid="bt-page-th-path" data-action="sort">页面路径 <span class="sort-ind">↕</span></button></th><th><button data-pid="bt-page-th-pv" data-action="sort">浏览量 <span class="sort-ind">↕</span></button></th><th><button data-pid="bt-page-th-time" data-action="sort">平均停留 <span class="sort-ind">↕</span></button></th></tr></thead><tbody>
+          <tr data-pid="bt-page-1"><td>/index</td><td>38,214</td><td>04:12</td></tr>
+          <tr data-pid="bt-page-2"><td>/products</td><td>24,608</td><td>03:36</td></tr>
+          <tr data-pid="bt-page-3"><td>/about</td><td>12,042</td><td>02:18</td></tr>
+          <tr data-pid="bt-page-4"><td>/contact</td><td>8,976</td><td>01:54</td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="bt-funnel" data-pid="bt-funnel">
+        <div class="panel-head" data-pid="bt-funnel-head"><h2>转化漏斗</h2><span class="spacer"></span><select class="select" data-pid="bt-funnel-goal"><option>注册转化</option><option>下单转化</option></select></div>
+        <div class="funnel" data-pid="bt-funnel-steps"><div class="funnel-step" style="width:94%" data-pid="bt-funnel-1">访问首页 · 42,318</div><div class="funnel-step" style="width:76%" data-pid="bt-funnel-2">浏览商品 · 32,164</div><div class="funnel-step" style="width:52%" data-pid="bt-funnel-3">加入购物车 · 22,006</div><div class="funnel-step" style="width:28%" data-pid="bt-funnel-4">提交订单 · 11,849</div><div class="funnel-step" style="width:14%" data-pid="bt-funnel-5">完成支付 · 5,924</div></div>
+      </section>
+      <section class="panel" id="bt-reports" data-pid="bt-reports">
+        <div class="panel-head" data-pid="bt-reports-head"><h2>报表</h2><span class="spacer"></span><button class="btn primary" data-pid="bt-report-new" data-action="modal-open">新建报表</button></div>
+        <div class="report-row" data-pid="bt-report-1"><span data-pid="bt-report-name-1">流量日报 · 自动生成</span><span class="pill" data-pid="bt-report-status-1">已生成</span><span class="spacer"></span><button class="btn" data-pid="bt-report-download-1">下载</button></div>
+        <div class="report-row" data-pid="bt-report-2"><span data-pid="bt-report-name-2">来源周报 · 第 47 周</span><span class="pill" data-pid="bt-report-status-2">已生成</span><span class="spacer"></span><button class="btn" data-pid="bt-report-download-2">下载</button></div>
+        <div class="report-row" data-pid="bt-report-3"><span data-pid="bt-report-name-3">转化月报 · 11 月</span><span class="pill" data-pid="bt-report-status-3">生成中</span><span class="spacer"></span><button class="btn" data-pid="bt-report-download-3">下载</button></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal-layer" data-pid="bt-modal-layer">
+  <div class="modal-box" data-pid="bt-modal-box">
+    <div class="panel-head" data-pid="bt-modal-head"><h2>生成报表</h2><span class="spacer"></span><button class="btn" data-pid="bt-modal-close" data-action="modal-close">关闭</button></div>
+    <div data-pid="bt-modal-body"><p data-pid="bt-modal-desc">选择时间范围与指标后生成报表文件。</p><div class="toolbar" data-pid="bt-modal-field"><select class="select" data-pid="bt-modal-select"><option>按天汇总</option><option>按周汇总</option></select><input class="input" data-pid="bt-modal-input" placeholder="报表名称"></div></div>
+    <div class="modal-foot" data-pid="bt-modal-foot"><button class="btn" data-pid="bt-modal-cancel" data-action="modal-close">取消</button><button class="btn primary" data-pid="bt-modal-confirm" data-action="modal-close">确认生成</button></div>
+  </div>
+</div>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="bt-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="bt-switch-label">A · 标准后台</span>
+  <button type="button" data-step="1" data-pid="bt-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · 标准后台', B: 'B · 紧凑导航', C: 'C · 单列堆叠' };
+  function apply(v) {
+    root.dataset.variant = v;
+    var label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    var u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  var initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var step = t.closest('.variant-switcher button[data-step]');
+    if (step) {
+      var i = order.indexOf(root.dataset.variant);
+      apply(order[(i + Number(step.dataset.step) + order.length) % order.length]);
+      e.stopPropagation();
+      return;
+    }
+    var el = t.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    if (act === 'nav') {
+      var navs = document.querySelectorAll('[data-current]');
+      for (var n = 0; n < navs.length; n++) navs[n].removeAttribute('data-current');
+      el.setAttribute('data-current', 'true');
+    } else if (act === 'tab') {
+      var tabs = document.querySelectorAll('[data-tab-group="' + el.dataset.group + '"]');
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+      el.classList.add('on');
+    } else if (act === 'sort') {
+      var ind = el.querySelector('.sort-ind');
+      var dir = el.dataset.dir === 'asc' ? 'desc' : 'asc';
+      el.dataset.dir = dir;
+      if (ind) ind.textContent = dir === 'asc' ? '▲' : '▼';
+    } else if (act === 'select') {
+      var peers = el.parentElement.querySelectorAll('.site-card');
+      for (var k = 0; k < peers.length; k++) peers[k].classList.remove('selected');
+      el.classList.add('selected');
+    } else if (act === 'modal-open') {
+      var layer = document.querySelector('.modal-layer');
+      if (layer) layer.classList.add('open');
+    } else if (act === 'modal-close') {
+      var layer2 = document.querySelector('.modal-layer');
+      if (layer2) layer2.classList.remove('open');
+    }
+    e.preventDefault();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-baidu-tongji-1"></i><i data-pid="ds-token-cn-baidu-tongji-2"></i><i data-pid="ds-token-cn-baidu-tongji-3"></i><i data-pid="ds-token-cn-baidu-tongji-4"></i><i data-pid="ds-token-cn-baidu-tongji-5"></i><i data-pid="ds-token-cn-baidu-tongji-6"></i><i data-pid="ds-token-cn-baidu-tongji-7"></i><i data-pid="ds-token-cn-baidu-tongji-8"></i></div></body>
+</html>

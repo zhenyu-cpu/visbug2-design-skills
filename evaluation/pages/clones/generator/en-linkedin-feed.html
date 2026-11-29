@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed | Professional Network</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--font);color:var(--ink);background:var(--paper)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.sm{width:17px;height:17px}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.strong{font-weight:700}
+.row{display:flex;align-items:center;gap:var(--s2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.avatar{border-radius:50%;flex:none;display:grid;place-items:center;color:#ffffff;font-weight:700;font-size:12px;background:linear-gradient(135deg,#d9e3df,#0b6e75)}
+.avatar.b{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.avatar.c{background:linear-gradient(135deg,#d9e3df,#0b6e75)}
+.avatar.d{background:linear-gradient(135deg,#d9e3df,#e07a4f)}
+.avatar.e{background:linear-gradient(135deg,#d9e3df,#5c757b)}
+
+/* topbar */
+.li-topbar{position:sticky;top:0;z-index:50;height:54px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s4);padding:0 var(--s5)}
+.li-logo{width:34px;height:34px;border-radius:4px;background:var(--primary);color:#ffffff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.li-search{position:relative;width:min(280px,26vw)}
+.li-search input{width:100%;height:32px;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:0 12px;outline:none}
+.li-search input:focus{border-color:var(--primary);background:var(--surface)}
+.li-topnav{display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+.li-topitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:64px;height:52px;border:0;background:none;color:var(--muted);font-size:11px;padding:0 6px}
+.li-topitem.on{color:var(--ink);border-bottom:2px solid var(--ink);font-weight:700}
+.li-topitem .icn{position:relative}
+.li-topitem .badge{position:absolute;top:-6px;right:-8px;background:#e07a4f;color:#ffffff;border-radius:var(--radius-pill);font-size:9px;padding:0 4px}
+.li-topsep{width:1px;height:30px;background:var(--line);margin:0 var(--s2)}
+.li-premium{color:#e07a4f;font-size:11px;text-align:center;line-height:1.2;text-decoration:underline;min-width:74px}
+.li-topavatar{width:26px;height:26px;font-size:10px}
+
+/* shell */
+.li-shell{max-width:1250px;margin:0 auto;padding:var(--s4) var(--s5) 70px;display:grid;gap:var(--s4);align-items:start}
+html[data-variant="A"] .li-shell{grid-template-columns:220px minmax(0,600px) 300px;grid-template-rows:auto 1fr;grid-template-areas:"profile feed right" "nav feed right"}
+html[data-variant="B"] .li-shell{grid-template-columns:76px minmax(0,640px) 300px;grid-template-rows:auto 1fr;grid-template-areas:"nav profile right" "nav feed right"}
+html[data-variant="C"] .li-shell{grid-template-columns:minmax(0,700px);grid-template-rows:auto auto auto auto;grid-template-areas:"nav" "profile" "feed" "right";justify-content:center}
+.li-nav{grid-area:nav}
+.li-profile{grid-area:profile}
+.li-feed{grid-area:feed;display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.li-right{grid-area:right;display:flex;flex-direction:column;gap:var(--s3)}
+
+/* side navigation */
+.li-nav-card{padding:var(--s2) 0;overflow:hidden}
+.li-navitem{display:flex;align-items:center;gap:var(--s3);padding:9px var(--s4);color:var(--ink)}
+.li-navitem:hover{background:var(--paper)}
+.li-navitem .avatar{width:24px;height:24px}
+.li-navitem.on{font-weight:700;border-left:3px solid var(--ink);padding-left:13px}
+.li-navitem .cnt{margin-left:auto;font-size:11px;color:var(--muted)}
+.li-nav-sep{height:1px;background:var(--line);margin:var(--s2) var(--s4)}
+.li-nav-title{padding:var(--s2) var(--s4);font-size:12px;font-weight:700}
+html[data-variant="B"] .li-nav{position:sticky;top:70px}
+html[data-variant="B"] .li-navitem{justify-content:center;padding:10px 0}
+html[data-variant="B"] .li-navitem span,html[data-variant="B"] .li-navitem .cnt,html[data-variant="B"] .li-nav-title,html[data-variant="B"] .li-nav-sep{display:none}
+html[data-variant="B"] .li-navitem.on{border-left:0;border-bottom:2px solid var(--ink)}
+html[data-variant="C"] .li-nav-card{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);padding:var(--s2)}
+html[data-variant="C"] .li-navitem{padding:7px 11px;border-radius:var(--radius-pill);background:var(--paper);font-size:12px}
+html[data-variant="C"] .li-navitem .avatar{width:20px;height:20px}
+html[data-variant="C"] .li-navitem.on{border:1px solid var(--ink);border-radius:var(--radius-pill);padding:6px 10px}
+html[data-variant="C"] .li-navitem .cnt,html[data-variant="C"] .li-nav-title,html[data-variant="C"] .li-nav-sep{display:none}
+
+/* profile card */
+.li-cover{height:80px;background:linear-gradient(120deg,#e3f2ef,#d9e3df 55%,#d9e3df)}
+.li-profile-body{padding:0 var(--s4) var(--s4);position:relative}
+.li-profile .avatar{width:68px;height:68px;border:4px solid var(--surface);margin-top:-34px;font-size:20px}
+.li-profile h2{margin:var(--s2) 0 2px;font-size:17px}
+.li-headline{font-size:12px;color:var(--muted);line-height:1.4}
+.li-location{font-size:11px;color:var(--muted);margin-top:var(--s2)}
+.li-stats{border-top:1px solid var(--line);margin-top:var(--s3);padding-top:var(--s2)}
+.li-statline{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}
+.li-statline b{color:var(--primary)}
+.li-open{background:var(--primary-soft);border-radius:var(--radius);padding:var(--s2) var(--s3);margin-top:var(--s3);font-size:11px}
+.li-open b{font-size:12px}
+html[data-variant="B"] .li-profile{display:flex;align-items:stretch}
+html[data-variant="B"] .li-cover{width:70px;height:auto;flex:none}
+html[data-variant="B"] .li-profile-body{padding:var(--s3) var(--s4)}
+html[data-variant="B"] .li-profile .avatar{position:absolute;left:var(--s4);top:-24px;width:48px;height:48px;margin:0;font-size:14px}
+html[data-variant="B"] .li-profile h2{padding-left:64px;font-size:15px}
+html[data-variant="B"] .li-headline,html[data-variant="B"] .li-location,html[data-variant="B"] .li-open{padding-left:64px}
+html[data-variant="B"] .li-stats{margin-left:64px}
+html[data-variant="C"] .li-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+
+/* composer */
+.li-composer{padding:var(--s3) var(--s4)}
+.li-compose-top{display:flex;gap:var(--s3);align-items:center}
+.li-compose-top .avatar{width:42px;height:42px}
+.li-compose-btn{flex:1;text-align:left;border:1px solid var(--line);border-radius:var(--radius-pill);padding:9px var(--s4);color:var(--muted);background:var(--surface)}
+.li-compose-btn:hover{background:var(--paper);border-color:var(--muted)}
+.li-compose-actions{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:var(--s3);padding-top:var(--s2)}
+.li-compose-actions button{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:6px}
+.li-compose-actions button:hover{background:var(--paper)}
+
+/* feed posts */
+.li-post{padding:var(--s4)}
+.li-post-head{display:flex;gap:var(--s3);align-items:flex-start}
+.li-post-head .avatar{width:46px;height:46px}
+.li-post-who{flex:1;min-width:0}
+.li-post-who b{font-size:14px}
+.li-post-who .headline{font-size:11px;color:var(--muted);line-height:1.35}
+.li-post-who .time{font-size:11px;color:var(--muted)}
+.li-follow{border:1px solid var(--primary);color:var(--primary);background:var(--surface);border-radius:var(--radius-pill);padding:5px 14px;font-weight:600;font-size:12px}
+.li-post-text{margin:var(--s3) 0;font-size:13px;line-height:1.6}
+.li-hashtag{color:var(--primary)}
+.li-media{height:180px;border-radius:var(--radius);border:1px solid var(--line);display:grid;place-items:center;color:#ffffff;font-weight:600;background:linear-gradient(135deg,#d9e3df,#e3f2ef);text-shadow:0 1px 4px #16333a}
+.li-media.g2{background:linear-gradient(135deg,#d9e3df,#d9e3df)}
+.li-media.g3{background:linear-gradient(135deg,#d9e3df,#d9e3df);color:var(--ink);text-shadow:none}
+.li-doc{margin:var(--s3) 0;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:var(--paper)}
+.li-doc b{display:block;font-size:13px}
+.li-reactions{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) 0 var(--s2);color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.li-reactions .stack{display:flex;align-items:center;gap:4px}
+.li-reactdot{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#ffffff;font-size:9px}
+.li-reactdot.b{background:#e07a4f}
+.li-reactdot.c{background:#0b6e75}
+.li-postactions{display:flex;justify-content:space-around;padding-top:var(--s2)}
+.li-postactions button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--radius)}
+.li-postactions button:hover{background:var(--paper)}
+.li-showmore{border-top:1px solid var(--line);padding:var(--s3);text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+
+/* right */
+.li-card-head{padding:var(--s3) var(--s4);font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.li-card-head .tiny{color:var(--muted);font-weight:400}
+.li-newsitem{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+.li-newsitem:last-child{border-bottom:0}
+.li-newsitem b{font-size:13px;display:block;line-height:1.35}
+.li-newsitem span{font-size:11px;color:var(--muted)}
+.li-ad{padding:0;overflow:hidden}
+.li-advisual{height:96px;background:linear-gradient(135deg,#d9e3df,#e3f2ef);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.li-adbody{padding:var(--s3) var(--s4)}
+.li-adbody b{font-size:13px}
+.li-adbody p{margin:4px 0 8px;font-size:12px;color:var(--muted)}
+.li-adbody button{border:1px solid var(--primary);color:var(--primary);background:var(--surface);border-radius:var(--radius-pill);padding:5px 14px;font-size:12px;font-weight:600}
+.li-people{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4)}
+.li-people .avatar{width:34px;height:34px}
+.li-people .info{flex:1;min-width:0}
+.li-people button{border:1px solid var(--muted);color:var(--ink);background:var(--surface);border-radius:var(--radius-pill);padding:4px 10px;font-size:11px;font-weight:600}
+.li-footer{text-align:center;font-size:11px;color:var(--muted);padding:var(--s2)}
+html[data-variant="C"] .li-right{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+html[data-variant="C"] .li-topnav{display:none}
+
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-pill);box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:var(--paper);border-radius:var(--radius-pill);padding:5px 12px;font-size:12px}
+.variant-switcher button:hover{background:var(--primary-soft);color:var(--primary)}
+.variant-switcher span{font-size:12px;min-width:150px;text-align:center;font-weight:700}
+@media(max-width:1100px){html[data-variant="A"] .li-shell,html[data-variant="B"] .li-shell{grid-template-columns:76px minmax(0,1fr);grid-template-areas:"nav feed" "profile feed" "right right"}}
+@media(max-width:720px){.li-shell{grid-template-columns:1fr;grid-template-areas:"nav" "profile" "feed" "right"}}
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="li-topbar" data-pid="li-topbar">
+  <div class="li-logo" data-pid="li-logo">in</div>
+  <div class="li-search" data-pid="li-search"><input type="search" placeholder="Search" aria-label="Search"></div>
+  <nav class="li-topnav" aria-label="Primary" data-pid="li-topnav">
+    <button type="button" class="li-topitem on" data-pid="li-top-home"><span class="icn"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/></svg></span>Home</button>
+    <button type="button" class="li-topitem" data-pid="li-top-network"><span class="icn"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 16c3 0 5 1 5 4"/></svg><b class="badge">3</b></span>My Network</button>
+    <button type="button" class="li-topitem" data-pid="li-top-jobs"><span class="icn"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></span>Jobs</button>
+    <button type="button" class="li-topitem" data-pid="li-top-messaging"><span class="icn"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><b class="badge">5</b></span>Messaging</button>
+    <button type="button" class="li-topitem" data-pid="li-top-notifications"><span class="icn"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b class="badge">9</b></span>Notifications</button>
+    <div class="li-topsep" data-pid="li-top-separator"></div>
+    <button type="button" class="li-topitem" data-pid="li-top-me"><span class="icn"><div class="avatar li-topavatar" data-pid="li-top-avatar">AM</div></span>Me</button>
+    <div class="li-topsep" data-pid="li-top-separator-2"></div>
+    <button type="button" class="li-topitem" data-pid="li-top-business"><span class="icn"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>For Business</button>
+    <a href="#" class="li-premium" data-pid="li-premium-link">Try Premium<br>for free</a>
+  </nav>
+</header>
+
+<main class="li-shell" data-pid="li-shell">
+  <aside class="li-nav" data-pid="li-side-navigation">
+    <nav class="li-nav-card card" aria-label="Sidebar" data-pid="li-nav-card">
+      <a href="#" class="li-navitem on" data-pid="li-nav-home"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/></svg><span>Home</span></a>
+      <div class="li-nav-title" data-pid="li-nav-label">My Profile</div>
+      <a href="#" class="li-navitem" data-pid="li-nav-profile"><div class="avatar" data-pid="li-nav-avatar">AM</div><span>View profile</span></a>
+      <a href="#" class="li-navitem" data-pid="li-nav-posts"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h6"/></svg><span>Posts</span><b class="cnt">12</b></a>
+      <a href="#" class="li-navitem" data-pid="li-nav-activity"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-5 4 3 5-7"/></svg><span>Activity</span></a>
+      <div class="li-nav-sep" data-pid="li-nav-sep-1"></div>
+      <div class="li-nav-title" data-pid="li-nav-label-2">Network</div>
+      <a href="#" class="li-navitem" data-pid="li-nav-connections"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg><span>Connections</span><b class="cnt">486</b></a>
+      <a href="#" class="li-navitem" data-pid="li-nav-groups"><svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 16c3 0 5 1 5 4"/></svg><span>Groups</span></a>
+      <div class="li-nav-sep" data-pid="li-nav-sep-2"></div>
+      <div class="li-nav-title" data-pid="li-nav-label-3">Explore</div>
+      <a href="#" class="li-navitem" data-pid="li-nav-saved"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved items</span></a>
+      <a href="#" class="li-navitem" data-pid="li-nav-events"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Events</span></a>
+    </nav>
+  </aside>
+
+  <section class="li-profile card" data-pid="li-profile-card">
+    <div class="li-cover" data-pid="li-profile-cover"></div>
+    <div class="li-profile-body" data-pid="li-profile-body">
+      <div class="avatar" data-pid="li-profile-avatar">AM</div>
+      <h2 data-pid="li-profile-name">Alex Morgan</h2>
+      <div class="li-headline" data-pid="li-profile-headline">Product designer · Design systems, research and accessible interfaces</div>
+      <div class="li-location" data-pid="li-profile-location">Chicago, Illinois, United States · <a href="#" style="color:var(--primary)" data-pid="li-profile-contact">Contact info</a></div>
+      <div class="li-stats" data-pid="li-profile-stats">
+        <div class="li-statline" data-pid="li-stat-views"><span>Profile views</span><b>318</b></div>
+        <div class="li-statline" data-pid="li-stat-impressions"><span>Post impressions</span><b>4,902</b></div>
+        <div class="li-statline" data-pid="li-stat-search"><span>Search appearances</span><b>127</b></div>
+      </div>
+      <div class="li-open" data-pid="li-open-to-work"><b>Open to work</b><br>Product design and design system roles</div>
+    </div>
+  </section>
+
+  <section class="li-feed" data-pid="li-feed">
+    <section class="li-composer card" data-pid="li-composer">
+      <div class="li-compose-top" data-pid="li-compose-top">
+        <div class="avatar" data-pid="li-compose-avatar">AM</div>
+        <button type="button" class="li-compose-btn" data-pid="li-compose-trigger">Start a post</button>
+      </div>
+      <div class="li-compose-actions" data-pid="li-compose-actions">
+        <button type="button" data-pid="li-tool-media"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Media</button>
+        <button type="button" data-pid="li-tool-event"><svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4"/></svg>Event</button>
+        <button type="button" data-pid="li-tool-article"><svg class="icon sm" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 13h8M8 17h6"/></svg>Write article</button>
+      </div>
+    </section>
+
+    <article class="li-post card" data-pid="li-post-1">
+      <div class="li-post-head" data-pid="li-post1-head">
+        <div class="avatar b" data-pid="li-post1-avatar">SR</div>
+        <div class="li-post-who"><b data-pid="li-post1-name">Sofia Ramirez</b><div class="headline" data-pid="li-post1-headline">Design Lead at Northwind Studio</div><div class="time" data-pid="li-post1-time">2h · <svg class="icon sm" style="display:inline;vertical-align:-3px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg></div></div>
+        <button type="button" class="li-follow" data-pid="li-post1-follow">+ Follow</button>
+      </div>
+      <div class="li-post-text" data-pid="li-post1-text">Our team shipped a new component library last week. The most useful lesson: document the decisions, not only the API. Here is a short recap of how we structured the guidelines. <span class="li-hashtag">#designsystems</span></div>
+      <div class="li-media" data-pid="li-post1-media">Component library overview · carousel</div>
+      <div class="li-reactions" data-pid="li-post1-reactions"><div class="stack"><span class="li-reactdot" data-pid="li-post1-react1">👍</span><span class="li-reactdot b" data-pid="li-post1-react2">❤</span><span class="li-reactdot c" data-pid="li-post1-react3">💡</span><span data-pid="li-post1-reaction-count">428 reactions</span></div><span data-pid="li-post1-comments-count">36 comments</span></div>
+      <div class="li-postactions" data-pid="li-post1-actions"><button type="button" data-pid="li-post1-like">Like</button><button type="button" data-pid="li-post1-comment">Comment</button><button type="button" data-pid="li-post1-repost">Repost</button><button type="button" data-pid="li-post1-send">Send</button></div>
+    </article>
+
+    <article class="li-post card" data-pid="li-post-2">
+      <div class="li-post-head" data-pid="li-post2-head">
+        <div class="avatar c" data-pid="li-post2-avatar">DK</div>
+        <div class="li-post-who"><b data-pid="li-post2-name">Daniel Kim</b><div class="headline" data-pid="li-post2-headline">Hiring · Researcher at Fieldwork Lab</div><div class="time" data-pid="li-post2-time">5h</div></div>
+        <button type="button" class="li-follow" data-pid="li-post2-follow">+ Follow</button>
+      </div>
+      <div class="li-post-text" data-pid="li-post2-text">We are looking for a qualitative researcher to join a small team working on everyday tools. If you enjoy messy real-world questions and clear writing, take a look at the role description below.</div>
+      <div class="li-doc" data-pid="li-post2-doc"><b data-pid="li-post2-doc-title">Researcher, Everyday Tools — Role brief</b><span class="tiny muted" data-pid="li-post2-doc-sub">PDF document · 4 pages</span></div>
+      <div class="li-reactions" data-pid="li-post2-reactions"><div class="stack"><span class="li-reactdot" data-pid="li-post2-react1">👍</span><span class="li-reactdot b" data-pid="li-post2-react2">👏</span><span data-pid="li-post2-reaction-count">156 reactions</span></div><span data-pid="li-post2-comments-count">22 comments</span></div>
+      <div class="li-postactions" data-pid="li-post2-actions"><button type="button" data-pid="li-post2-like">Like</button><button type="button" data-pid="li-post2-comment">Comment</button><button type="button" data-pid="li-post2-repost">Repost</button><button type="button" data-pid="li-post2-send">Send</button></div>
+    </article>
+
+    <article class="li-post card" data-pid="li-post-3">
+      <div class="li-post-head" data-pid="li-post3-head">
+        <div class="avatar d" data-pid="li-post3-avatar">TW</div>
+        <div class="li-post-who"><b data-pid="li-post3-name">Thomas Wu</b><div class="headline" data-pid="li-post3-headline">Founder at Practice Works · Writing about teams</div><div class="time" data-pid="li-post3-time">1d</div></div>
+        <button type="button" class="li-follow" data-pid="li-post3-follow">+ Follow</button>
+      </div>
+      <div class="li-post-text" data-pid="li-post3-text">A meeting note template that actually gets used: decisions, owners, and open questions. Keep it to one page and review it at the start of the next session.</div>
+      <div class="li-media g2" data-pid="li-post3-media">One-page meeting notes template</div>
+      <div class="li-reactions" data-pid="li-post3-reactions"><div class="stack"><span class="li-reactdot" data-pid="li-post3-react1">👍</span><span class="li-reactdot c" data-pid="li-post3-react2">💡</span><span data-pid="li-post3-reaction-count">903 reactions</span></div><span data-pid="li-post3-comments-count">58 comments</span></div>
+      <div class="li-postactions" data-pid="li-post3-actions"><button type="button" data-pid="li-post3-like">Like</button><button type="button" data-pid="li-post3-comment">Comment</button><button type="button" data-pid="li-post3-repost">Repost</button><button type="button" data-pid="li-post3-send">Send</button></div>
+    </article>
+
+    <article class="li-post card" data-pid="li-post-4">
+      <div class="li-post-head" data-pid="li-post4-head">
+        <div class="avatar e" data-pid="li-post4-avatar">EB</div>
+        <div class="li-post-who"><b data-pid="li-post4-name">Elena Brooks</b><div class="headline" data-pid="li-post4-headline">Community manager · Events and learning</div><div class="time" data-pid="li-post4-time">1d</div></div>
+        <button type="button" class="li-follow" data-pid="li-post4-follow">+ Follow</button>
+      </div>
+      <div class="li-post-text" data-pid="li-post4-text">Thank you to everyone who joined our weekend workshop. The recording and the session notes are now available for members. Next month we will cover research planning.</div>
+      <div class="li-media g3" data-pid="li-post4-media">Workshop recap · community event</div>
+      <div class="li-reactions" data-pid="li-post4-reactions"><div class="stack"><span class="li-reactdot" data-pid="li-post4-react1">👍</span><span class="li-reactdot b" data-pid="li-post4-react2">❤</span><span data-pid="li-post4-reaction-count">217 reactions</span></div><span data-pid="li-post4-comments-count">19 comments</span></div>
+      <div class="li-postactions" data-pid="li-post4-actions"><button type="button" data-pid="li-post4-like">Like</button><button type="button" data-pid="li-post4-comment">Comment</button><button type="button" data-pid="li-post4-repost">Repost</button><button type="button" data-pid="li-post4-send">Send</button></div>
+    </article>
+    <div class="li-showmore card" data-pid="li-show-more">Show more feed posts</div>
+  </section>
+
+  <aside class="li-right" data-pid="li-right-news-ads">
+    <section class="card" data-pid="li-news-card">
+      <div class="li-card-head" data-pid="li-news-head">News <span class="tiny">Today</span></div>
+      <div class="li-newsitem" data-pid="li-news-1"><b>Design teams rethink their handoff process</b><span>1h ago · 2,184 readers</span></div>
+      <div class="li-newsitem" data-pid="li-news-2"><b>Remote work habits that are here to stay</b><span>3h ago · 1,506 readers</span></div>
+      <div class="li-newsitem" data-pid="li-news-3"><b>A practical guide to accessible color contrast</b><span>5h ago · 3,042 readers</span></div>
+      <div class="li-newsitem" data-pid="li-news-4"><b>What hiring managers look for in portfolios</b><span>7h ago · 987 readers</span></div>
+      <div class="li-newsitem" data-pid="li-news-5"><span style="color:var(--primary)">See all stories</span></div>
+    </section>
+    <section class="card li-ad" data-pid="li-ad-card">
+      <div class="li-advisual" data-pid="li-ad-visual">Learn something new this week</div>
+      <div class="li-adbody" data-pid="li-ad-body"><span class="tiny muted">Promoted</span><b data-pid="li-ad-title">Short courses for busy professionals</b><p data-pid="li-ad-desc">Practical lessons you can finish in a lunch break.</p><button type="button" data-pid="li-ad-cta">Learn more</button></div>
+    </section>
+    <section class="card" data-pid="li-people-card">
+      <div class="li-card-head" data-pid="li-people-head">People also viewed</div>
+      <div class="li-people" data-pid="li-people-row-1"><div class="avatar c" data-pid="li-person1-avatar">OL</div><div class="info"><b data-pid="li-person1-name">Olivia Lee</b><span class="tiny muted" data-pid="li-person1-role">UX researcher</span></div><button type="button" data-pid="li-person1-btn">Connect</button></div>
+      <div class="li-people" data-pid="li-people-row-2"><div class="avatar b" data-pid="li-person2-avatar">MH</div><div class="info"><b data-pid="li-person2-name">Marcus Hill</b><span class="tiny muted" data-pid="li-person2-role">Engineering manager</span></div><button type="button" data-pid="li-person2-btn">Connect</button></div>
+      <div class="li-people" data-pid="li-people-row-3"><div class="avatar d" data-pid="li-person3-avatar">PS</div><div class="info"><b data-pid="li-person3-name">Priya Shah</b><span class="tiny muted" data-pid="li-person3-role">Brand designer</span></div><button type="button" data-pid="li-person3-btn">Connect</button></div>
+    </section>
+    <div class="li-footer" data-pid="li-footer"><a href="#" data-pid="li-footer-about">About</a> · <a href="#" data-pid="li-footer-access">Accessibility</a> · <a href="#" data-pid="li-footer-privacy">Privacy</a> · <a href="#" data-pid="li-footer-terms">Terms</a><div data-pid="li-footer-copy">Prototype demo · placeholder content</div></div>
+  </aside>
+</main>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="li-vswitch">
+  <button type="button" data-step="-1" data-pid="li-vprev">上一个</button>
+  <span id="variant-label">A · Profile sidebar</span>
+  <button type="button" data-step="1" data-pid="li-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Profile sidebar',B:'B · Icon rail',C:'C · Stacked'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-linkedin-feed-1"></i><i data-pid="ds-token-en-linkedin-feed-2"></i><i data-pid="ds-token-en-linkedin-feed-3"></i><i data-pid="ds-token-en-linkedin-feed-4"></i><i data-pid="ds-token-en-linkedin-feed-5"></i><i data-pid="ds-token-en-linkedin-feed-6"></i><i data-pid="ds-token-en-linkedin-feed-7"></i><i data-pid="ds-token-en-linkedin-feed-8"></i></div></body>
+</html>

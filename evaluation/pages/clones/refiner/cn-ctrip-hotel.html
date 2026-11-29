@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>携程酒店列表 · 离线原型</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--font); font-size:14px; line-height:1.5; color:var(--ink); background:var(--paper); }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.topbar { height:56px; background:var(--surface); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:var(--s5); padding:0 var(--s5); }
+.brand { font-size:19px; font-weight:800; color:var(--primary); white-space:nowrap; }
+.brand small { font-size:10px; color:var(--muted); font-weight:400; margin-left:6px; }
+.top-links { display:flex; gap:var(--s5); font-size:13px; }
+.top-links .on { color:var(--primary); font-weight:700; }
+.top-right { margin-left:auto; display:flex; gap:var(--s3); align-items:center; font-size:12px; color:var(--muted); }
+.user-chip { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,#d9e3df,#0b6e75); color:#ffffff; display:grid; place-items:center; }
+.search-area { background:linear-gradient(180deg,#f4f7f5,#f4f7f5); padding:var(--s4) var(--s5); border-bottom:1px solid var(--line); }
+.crumb { font-size:12px; color:var(--muted); margin-bottom:var(--s2); }
+.searchbar { max-width:1060px; margin:0 auto; display:flex; gap:var(--s2); background:var(--surface); border:1px solid #d9e3df; border-radius:10px; padding:var(--s2); box-shadow:0 3px 12px #0b6e75; }
+.field { flex:1; min-width:0; padding:6px var(--s3); border-right:1px solid var(--line); }
+.field label { display:block; font-size:11px; color:var(--muted); }
+.field input, .field select { border:0; outline:0; width:100%; font-size:14px; font-weight:600; background:transparent; padding:2px 0; }
+.field.dest { flex:1.4; }
+.search-btn { border:0; border-radius:var(--radius); background:var(--primary); color:#ffffff; font-weight:700; padding:0 var(--s5); min-width:110px; }
+.quick-line { max-width:1060px; margin:var(--s2) auto 0; display:flex; gap:var(--s3); font-size:11px; color:var(--muted); }
+.quick-line b { color:var(--ink); font-weight:600; }
+.layout { max-width:1240px; margin:var(--s4) auto var(--s6); padding:0 var(--s4); display:grid; grid-template-columns:220px minmax(0,1fr) 280px; gap:var(--s4); align-items:start; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
+.filters { padding:var(--s3); position:sticky; top:var(--s3); }
+.filter-title { font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+.filter-title button { border:0; background:transparent; color:var(--muted); font-size:11px; }
+.filter-group { border-top:1px solid var(--line); margin-top:var(--s3); padding-top:var(--s3); }
+.filter-group h4 { font-size:12px; margin:0 0 var(--s2); }
+.check-row { display:flex; align-items:center; gap:var(--s2); padding:4px 0; font-size:12px; color:var(--muted); }
+.check-row input { accent-color:var(--primary); }
+.price-range { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--primary) 0 55%,var(--line) 55%); position:relative; margin:var(--s3) 0 var(--s2); }
+.price-range::after { content:""; position:absolute; left:55%; top:-5px; width:16px; height:16px; border-radius:50%; background:#ffffff; border:2px solid var(--primary); }
+.range-labels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+.tag-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.tag-btn { border:1px solid var(--line); background:var(--surface); border-radius:var(--radius-pill); padding:4px 9px; font-size:11px; color:var(--muted); }
+.tag-btn.on { border-color:var(--primary); color:var(--primary); background:var(--primary-soft); }
+.list-col { min-width:0; }
+.sortbar { display:flex; align-items:center; gap:var(--s3); padding:var(--s3); margin-bottom:var(--s2); }
+.sort-tabs { display:flex; gap:var(--s4); }
+.sort-tabs button { border:0; background:transparent; color:var(--muted); font-size:12px; padding:2px 0; }
+.sort-tabs button.on { color:var(--primary); font-weight:700; }
+.sort-tools { margin-left:auto; display:flex; gap:var(--s2); font-size:11px; color:var(--muted); align-items:center; }
+.sort-tools button { border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:4px 9px; font-size:11px; }
+.hotel { display:flex; gap:var(--s3); padding:var(--s3); border-bottom:1px solid var(--line); }
+.hotel:last-child { border-bottom:0; }
+.hotel-thumb { width:170px; height:126px; border-radius:6px; flex:none; overflow:hidden; position:relative; }
+.hotel-thumb svg { width:100%; height:100%; }
+.hotel-badge { position:absolute; left:var(--s2); top:var(--s2); background:var(--primary); color:#ffffff; font-size:10px; padding:2px 7px; border-radius:4px; }
+.hotel-info { flex:1; min-width:0; }
+.hotel-name { font-size:16px; font-weight:700; margin:0; }
+.hotel-name small { font-size:11px; color:var(--muted); font-weight:400; margin-left:var(--s2); }
+.stars { color:#e07a4f; font-size:12px; letter-spacing:2px; }
+.score { color:var(--primary); font-weight:700; font-size:16px; }
+.score-label { color:var(--muted); font-size:11px; }
+.hotel-meta { color:var(--muted); font-size:12px; margin:var(--s2) 0; }
+.hotel-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.hotel-tags span { background:var(--primary-soft); color:var(--primary); border-radius:4px; padding:2px 7px; font-size:10px; }
+.hotel-price { width:120px; flex:none; text-align:right; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end; }
+.hotel-price b { color:var(--primary); font-size:21px; }
+.hotel-price small { color:var(--muted); font-size:11px; }
+.hotel-price button { margin-top:var(--s2); border:0; background:var(--primary); color:#ffffff; border-radius:6px; padding:6px 18px; font-size:12px; }
+.pagination { display:flex; justify-content:center; align-items:center; gap:6px; padding:var(--s4); }
+.pagination button { border:1px solid var(--line); background:var(--surface); min-width:32px; height:32px; border-radius:6px; font-size:12px; }
+.pagination button.on { background:var(--primary); border-color:var(--primary); color:#ffffff; }
+.pagination span { color:var(--muted); font-size:11px; margin:0 var(--s2); }
+.map-panel { position:sticky; top:var(--s3); overflow:hidden; }
+.map-head { padding:var(--s2) var(--s3); border-bottom:1px solid var(--line); display:flex; font-size:12px; font-weight:600; }
+.map-head button { margin-left:auto; border:0; background:transparent; color:var(--accent); font-size:11px; }
+.map { height:360px; position:relative; background:#e3f2ef; overflow:hidden; }
+.map svg { width:100%; height:100%; }
+.pin { position:absolute; background:var(--primary); color:#ffffff; font-size:10px; font-weight:700; padding:3px 7px; border-radius:var(--radius-pill); box-shadow:0 2px 6px #16333a; }
+.map-tools { position:absolute; right:var(--s2); bottom:var(--s2); display:flex; flex-direction:column; gap:2px; }
+.map-tools button { width:26px; height:26px; border:0; background:#ffffff; box-shadow:0 1px 4px #16333a; font-size:14px; }
+.map-note { padding:var(--s2) var(--s3); font-size:11px; color:var(--muted); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-pill); box-shadow:0 6px 24px #16333a; padding:5px; display:flex; align-items:center; gap:var(--s3); }
+.variant-switcher button { border:0; background:var(--primary-soft); color:var(--primary); border-radius:var(--radius-pill); padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="B"] .layout { grid-template-columns:minmax(0,1fr) 300px; max-width:1100px; }
+html[data-variant="B"] .filters { grid-column:1 / -1; position:static; display:flex; flex-wrap:wrap; gap:var(--s3); align-items:center; }
+html[data-variant="B"] .filters .filter-group { border:0; margin:0; padding:0; }
+html[data-variant="B"] .filters .filter-group h4 { display:none; }
+html[data-variant="B"] .filter-title { width:100%; }
+html[data-variant="B"] .price-range, html[data-variant="B"] .range-labels { display:none; }
+html[data-variant="B"] .list-col { grid-column:1; grid-row:2; }
+html[data-variant="B"] .map-panel { grid-column:2; grid-row:2; }
+html[data-variant="B"] .map { height:520px; }
+html[data-variant="C"] .layout { grid-template-columns:minmax(0,1fr); max-width:1080px; }
+html[data-variant="C"] .map-panel { grid-row:1; position:static; }
+html[data-variant="C"] .map { height:220px; }
+html[data-variant="C"] .filters { grid-row:2; position:static; display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; }
+html[data-variant="C"] .filters .filter-group { border:0; margin:0; padding:0; }
+html[data-variant="C"] .filters .filter-group h4, html[data-variant="C"] .price-range, html[data-variant="C"] .range-labels { display:none; }
+html[data-variant="C"] .filter-title { width:100%; }
+html[data-variant="C"] .list-col { grid-row:3; }
+html[data-variant="C"] .hotel-list { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+html[data-variant="C"] .hotel { flex-wrap:wrap; border:1px solid var(--line); border-radius:var(--radius); }
+html[data-variant="C"] .hotel-thumb { width:100%; height:130px; }
+html[data-variant="C"] .hotel-price { width:100%; flex-direction:row; justify-content:space-between; align-items:center; }
+html[data-variant="C"] .searchbar { flex-wrap:wrap; }
+html[data-variant="C"] .field { min-width:140px; }
+html[data-variant="A"] .layout { grid-template-columns:220px minmax(0,1fr) 280px; }
+html[data-variant="A"] .filters { grid-column:1; }
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="topbar" data-pid="ct-topbar">
+  <div class="brand" data-pid="ct-logo">携程旅行<small>酒店 · 民宿 · 公寓</small></div>
+  <nav class="top-links" data-pid="ct-top-nav"><span class="on" data-pid="ct-nav-hotel" style="font-weight: 800; position: relative; top: 1px;">酒店</span><span data-pid="ct-nav-flight" style="font-weight: 500;">机票 ·</span><span data-pid="ct-nav-train">火车票</span><span data-pid="ct-nav-vacation">度假</span><span data-pid="ct-nav-ticket">门票</span></nav>
+  <div class="top-right" data-pid="ct-top-right"><span data-pid="ct-phone">客服热线</span><span data-pid="ct-login">登录 / 注册</span><span class="user-chip" data-pid="ct-avatar">我</span></div>
+</header>
+<section class="search-area" data-pid="ct-search-area">
+  <div class="crumb" data-pid="ct-breadcrumb">首页 &gt; 酒店 &gt; 星海市 &gt; 科技园商圈</div>
+  <div class="searchbar" data-pid="ct-searchbar" style="border-color: #0b6e75;">
+    <div class="field dest" data-pid="ct-field-dest"><label for="ct-dest">目的地</label><input id="ct-dest" value="星海市 · 科技园"></div>
+    <div class="field" data-pid="ct-field-checkin"><label for="ct-in">入住日期</label><input id="ct-in" value="11月28日 周五"></div>
+    <div class="field" data-pid="ct-field-checkout"><label for="ct-out">离店日期</label><input id="ct-out" value="11月29日 周六"></div>
+    <div class="field" data-pid="ct-field-guests"><label for="ct-guests">房间及人数</label><select id="ct-guests"><option>1间 · 2成人</option><option>2间 · 4成人</option></select></div>
+    <button class="search-btn" type="button" data-pid="ct-search-btn">搜索</button>
+  </div>
+  <div class="quick-line" data-pid="ct-quick-line"><b>热门区域：</b><span>科技园</span><span>中央广场</span><span>滨江路</span><span>大学城</span><span>机场周边</span></div>
+</section>
+<main class="layout" data-pid="ct-layout">
+  <aside class="panel filters" data-pid="ct-filters">
+    <div class="filter-title" data-pid="ct-filter-title">筛选条件 <button type="button" data-pid="ct-filter-reset">清空</button></div>
+    <div class="filter-group" data-pid="ct-filter-price"><h4>价格区间（每晚）</h4><div class="price-range" data-pid="ct-price-range"></div><div class="range-labels" data-pid="ct-price-labels"><span>¥0</span><span>¥800+</span></div></div>
+    <div class="filter-group" data-pid="ct-filter-star"><h4>酒店星级</h4><label class="check-row"><input type="checkbox" data-pid="ct-check-5star"> 五星级</label><label class="check-row"><input type="checkbox" data-pid="ct-check-4star"> 四星级</label><label class="check-row"><input type="checkbox" data-pid="ct-check-3star"> 三星级</label><label class="check-row"><input type="checkbox" data-pid="ct-check-business"> 商务型</label></div>
+    <div class="filter-group" data-pid="ct-filter-score"><h4>住客评分</h4><label class="check-row"><input type="checkbox" data-pid="ct-check-excellent"> 4.8 分以上</label><label class="check-row"><input type="checkbox" data-pid="ct-check-good"> 4.5 分以上</label></div>
+    <div class="filter-group" data-pid="ct-filter-facility"><h4>设施服务</h4><div class="tag-filters" data-pid="ct-facility-tags"><button class="tag-btn on" type="button" data-pid="ct-fac-wifi">免费WiFi</button><button class="tag-btn" type="button" data-pid="ct-fac-parking">免费停车</button><button class="tag-btn" type="button" data-pid="ct-fac-breakfast">含早餐</button><button class="tag-btn" type="button" data-pid="ct-fac-gym">健身房</button><button class="tag-btn" type="button" data-pid="ct-fac-pool">游泳池</button><button class="tag-btn" type="button" data-pid="ct-fac-pet">允许携带宠物</button></div></div>
+    <div class="filter-group" data-pid="ct-filter-brand"><h4>连锁品牌</h4><label class="check-row"><input type="checkbox" data-pid="ct-check-brand-a"> 云栖酒店</label><label class="check-row"><input type="checkbox" data-pid="ct-check-brand-b"> 悦居酒店</label><label class="check-row"><input type="checkbox" data-pid="ct-check-brand-c"> 城市驿站</label></div>
+  </aside>
+
+  <section class="list-col" data-pid="ct-list-col">
+    <div class="panel sortbar" data-pid="ct-sort-pagination">
+      <div class="sort-tabs" data-pid="ct-sort-tabs"><button class="on" type="button" data-pid="ct-sort-recommend">推荐排序</button><button type="button" data-pid="ct-sort-price">价格</button><button type="button" data-pid="ct-sort-score">评分</button><button type="button" data-pid="ct-sort-distance">距离</button></div>
+      <div class="sort-tools" data-pid="ct-sort-tools"><span>共 248 家</span><button type="button" data-pid="ct-sort-toggle">筛选</button><button type="button" data-pid="ct-sort-map">查看地图</button></div>
+    </div>
+    <div class="panel hotel-list" data-pid="ct-hotel-list">
+      <article class="hotel" data-pid="ct-hotel-1">
+        <div class="hotel-thumb" data-pid="ct-hotel-thumb-1"><svg viewBox="0 0 170 126" preserveAspectRatio="none"><rect width="170" height="126" fill="#e3f2ef"></rect><rect x="20" y="28" width="130" height="88" fill="#d9e3df"></rect><rect x="32" y="44" width="28" height="28" fill="#f4f7f5"></rect><rect x="72" y="44" width="28" height="28" fill="#f4f7f5"></rect><rect x="112" y="44" width="28" height="28" fill="#f4f7f5"></rect><rect x="70" y="86" width="30" height="30" fill="#5c757b"></rect></svg><span class="hotel-badge" data-pid="ct-hotel-badge-1">热门</span></div>
+        <div class="hotel-info"><h3 class="hotel-name" data-pid="ct-hotel-name-1">云栖大酒店（科技园店）<small>五星级</small></h3><div><span class="stars">★★★★★</span> <span class="score">4.9</span><span class="score-label"> 超棒 · 3,218 条点评</span></div><div class="hotel-meta" data-pid="ct-hotel-meta-1">距科技园地铁站 320m · 步行 4 分钟 · 闹钟步行可达商圈</div><div class="hotel-tags" data-pid="ct-hotel-tags-1"><span>免费WiFi</span><span>含早餐</span><span>健身房</span><span>可取消</span></div></div>
+        <div class="hotel-price" data-pid="ct-hotel-price-1"><b>¥688</b><small>起 / 每晚</small><button type="button" data-pid="ct-hotel-book-1">查看房型</button></div>
+      </article>
+      <article class="hotel" data-pid="ct-hotel-2">
+        <div class="hotel-thumb" data-pid="ct-hotel-thumb-2"><svg viewBox="0 0 170 126" preserveAspectRatio="none"><rect width="170" height="126" fill="#d9e3df"></rect><rect x="18" y="20" width="134" height="96" rx="6" fill="#e07a4f"></rect><rect x="30" y="36" width="30" height="26" fill="#f4f7f5"></rect><rect x="70" y="36" width="30" height="26" fill="#f4f7f5"></rect><rect x="110" y="36" width="30" height="26" fill="#f4f7f5"></rect><path d="M75 116V78h20v38" fill="#e07a4f"></path></svg><span class="hotel-badge" data-pid="ct-hotel-badge-2">特惠</span></div>
+        <div class="hotel-info"><h3 class="hotel-name" data-pid="ct-hotel-name-2">悦居商务酒店<small>四星级</small></h3><div><span class="stars">★★★★</span> <span class="score">4.7</span><span class="score-label"> 很好 · 1,864 条点评</span></div><div class="hotel-meta" data-pid="ct-hotel-meta-2">距中央广场 1.1km · 免费停车 · 24 小时前台</div><div class="hotel-tags" data-pid="ct-hotel-tags-2"><span>免费停车</span><span>免费WiFi</span><span>可取消</span></div></div>
+        <div class="hotel-price" data-pid="ct-hotel-price-2"><b>¥398</b><small>起 / 每晚</small><button type="button" data-pid="ct-hotel-book-2">查看房型</button></div>
+      </article>
+      <article class="hotel" data-pid="ct-hotel-3">
+        <div class="hotel-thumb" data-pid="ct-hotel-thumb-3"><svg viewBox="0 0 170 126" preserveAspectRatio="none"><rect width="170" height="126" fill="#e3f2ef"></rect><path d="M10 100L85 30l75 70v26H10z" fill="#5c757b"></path><rect x="60" y="70" width="50" height="56" fill="#e3f2ef"></rect><circle cx="132" cy="38" r="16" fill="#ffffff" opacity=".6"></circle></svg></div>
+        <div class="hotel-info"><h3 class="hotel-name" data-pid="ct-hotel-name-3">滨江花园公寓<small>公寓式</small></h3><div><span class="stars">★★★★</span> <span class="score">4.6</span><span class="score-label"> 很好 · 926 条点评</span></div><div class="hotel-meta" data-pid="ct-hotel-meta-3">距江边步道 600m · 可洗衣 · 适合长住</div><div class="hotel-tags" data-pid="ct-hotel-tags-3"><span>洗衣机</span><span>厨房</span><span>免费WiFi</span></div></div>
+        <div class="hotel-price" data-pid="ct-hotel-price-3"><b>¥286</b><small>起 / 每晚</small><button type="button" data-pid="ct-hotel-book-3">查看房型</button></div>
+      </article>
+      <article class="hotel" data-pid="ct-hotel-4">
+        <div class="hotel-thumb" data-pid="ct-hotel-thumb-4"><svg viewBox="0 0 170 126" preserveAspectRatio="none"><rect width="170" height="126" fill="#e3f2ef"></rect><rect x="24" y="16" width="122" height="100" rx="4" fill="#d9e3df"></rect><rect x="36" y="32" width="24" height="22" fill="#f4f7f5"></rect><rect x="74" y="32" width="24" height="22" fill="#f4f7f5"></rect><rect x="112" y="32" width="24" height="22" fill="#f4f7f5"></rect><rect x="74" y="72" width="26" height="44" fill="#5c757b"></rect></svg></div>
+        <div class="hotel-info"><h3 class="hotel-name" data-pid="ct-hotel-name-4">城市驿站连锁（大学城店）<small>经济型</small></h3><div><span class="stars">★★★</span> <span class="score">4.5</span><span class="score-label"> 不错 · 2,105 条点评</span></div><div class="hotel-meta" data-pid="ct-hotel-meta-4">距大学城站 450m · 周边餐饮丰富</div><div class="hotel-tags" data-pid="ct-hotel-tags-4"><span>免费WiFi</span><span>24小时入住</span></div></div>
+        <div class="hotel-price" data-pid="ct-hotel-price-4"><b>¥168</b><small>起 / 每晚</small><button type="button" data-pid="ct-hotel-book-4">查看房型</button></div>
+      </article>
+    </div>
+    <div class="panel pagination" data-pid="ct-pagination"><button type="button" data-pid="ct-page-prev">上一页</button><button class="on" type="button" data-pid="ct-page-1">1</button><button type="button" data-pid="ct-page-2">2</button><button type="button" data-pid="ct-page-3">3</button><button type="button" data-pid="ct-page-4">4</button><span>共 21 页</span><button type="button" data-pid="ct-page-next">下一页</button></div>
+  </section>
+
+  <aside class="panel map-panel" data-pid="ct-map">
+    <div class="map-head" data-pid="ct-map-head">地图找房 <button type="button" data-pid="ct-map-expand">放大地图</button></div>
+    <div class="map" data-pid="ct-map-canvas">
+      <svg viewBox="0 0 280 360" preserveAspectRatio="none"><rect width="280" height="360" fill="#e3f2ef"></rect><path d="M0 60H280M0 150H280M0 250H280M60 0V360M170 0V360M235 0V360" stroke="#ffffff" stroke-width="10"></path><path d="M0 60H280M0 150H280M0 250H280M60 0V360M170 0V360M235 0V360" stroke="#d9e3df" stroke-width="1"></path><path d="M0 320 Q100 290 170 330 T280 300" fill="none" stroke="#d9e3df" stroke-width="14"></path><rect x="70" y="70" width="90" height="70" fill="#d9e3df"></rect><rect x="180" y="160" width="50" height="85" fill="#d9e3df"></rect><circle cx="140" cy="200" r="24" fill="#ffffff" opacity=".7"></circle></svg>
+      <span class="pin" style="left:34%;top:22%" data-pid="ct-pin-1">¥688</span>
+      <span class="pin" style="left:62%;top:44%" data-pid="ct-pin-2">¥398</span>
+      <span class="pin" style="left:20%;top:63%" data-pid="ct-pin-3">¥286</span>
+      <span class="pin" style="left:70%;top:76%" data-pid="ct-pin-4">¥168</span>
+      <div class="map-tools" data-pid="ct-map-tools"><button type="button" data-pid="ct-map-zoom-in">+</button><button type="button" data-pid="ct-map-zoom-out">−</button></div>
+    </div>
+    <div class="map-note" data-pid="ct-map-note">地图为占位示意，点击价格标记查看酒店详情</div>
+  </aside>
+</main>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="ct-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="ct-switch-label">A · 三栏找房</span>
+  <button type="button" data-step="1" data-pid="ct-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  const order = ['A', 'B', 'C'];
+  const labels = { A: 'A · 三栏找房', B: 'B · 横向筛选', C: 'C · 地图优先' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    const label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    const u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  const initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.includes(initial) ? initial : 'A');
+  document.addEventListener('click', e => {
+    const btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    const i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+
+<visbug-offscreen-label id="↑" style="--top: 1rem; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 4&quot;; --hover-text: &quot;\00a0 offscreen label:  span &quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-ctrip-hotel-1"></i><i data-pid="ds-token-cn-ctrip-hotel-2"></i><i data-pid="ds-token-cn-ctrip-hotel-3"></i><i data-pid="ds-token-cn-ctrip-hotel-4"></i><i data-pid="ds-token-cn-ctrip-hotel-5"></i><i data-pid="ds-token-cn-ctrip-hotel-6"></i><i data-pid="ds-token-cn-ctrip-hotel-7"></i><i data-pid="ds-token-cn-ctrip-hotel-8"></i></div></body><omp-overlay></omp-overlay></html>

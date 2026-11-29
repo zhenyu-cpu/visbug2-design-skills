@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钉钉管理后台 · 离线原型</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; line-height:1.5; color:#16333a; background:#f4f7f5; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.shell { min-height:100vh; display:grid; }
+.sidebar { background:#16333a; padding:var(--s3); }
+.sidebar-title { font-weight:700; color:#ffffff; padding:var(--s2) var(--s3); }
+.nav-item { display:flex; align-items:center; gap:var(--s2); padding:10px var(--s3); border-radius:6px; color:#d9e3df; cursor:pointer; margin-bottom:2px; }
+.nav-item[data-current] { background:#16333a; color:#ffffff; font-weight:600; }
+.nav-ico { width:18px; height:18px; border-radius:4px; background:#5c757b; display:grid; place-items:center; font-size:10px; }
+.workspace { min-width:0; }
+.topbar { display:flex; align-items:center; gap:var(--s3); border-bottom:1px solid #e3f2ef; padding:var(--s3) var(--s4); background:#ffffff; }
+.page-title { font-size:22px; font-weight:700; margin:0; }
+.topbar .spacer { margin-left:auto; }
+.input, .select { border:1px solid #d9e3df; border-radius:6px; padding:6px 10px; background:#ffffff; font-size:12px; }
+.btn { border:1px solid #d9e3df; background:#ffffff; border-radius:6px; padding:6px 12px; font-size:12px; }
+.btn.primary { background:#e07a4f; border-color:#e07a4f; color:#ffffff; }
+.content { padding:var(--s4); display:grid; gap:var(--s4); align-content:start; }
+.panel { border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; min-width:0; }
+.panel-head { display:flex; align-items:center; gap:var(--s2); border-bottom:1px solid #f4f7f5; }
+.panel-head h2 { font-size:15px; margin:0; }
+.panel-head .spacer { margin-left:auto; }
+.toolbar { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #f4f7f5; }
+th button { border:0; background:transparent; font-weight:600; padding:0; }
+.sort-ind { color:#5c757b; font-size:10px; margin-left:3px; }
+.pill { display:inline-block; background:#f4f7f5; color:#5c757b; border-radius:999px; padding:2px 8px; font-size:11px; }
+.pill.ok { background:#e3f2ef; color:#0b6e75; }
+.pill.warn { background:#f4f7f5; color:#e07a4f; }
+.tree { display:flex; flex-direction:column; gap:6px; }
+.tree-node { display:flex; align-items:center; gap:var(--s2); border:1px solid #e3f2ef; border-radius:6px; padding:8px 10px; }
+.tree-node.child { margin-left:var(--s4); }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+.form-row { display:flex; flex-direction:column; gap:5px; font-size:12px; }
+.form-row .input, .form-row .select { width:100%; }
+.flow { display:flex; align-items:center; gap:var(--s2); flex-wrap:wrap; }
+.flow-step { border:1px solid #d9e3df; border-radius:6px; padding:10px 14px; min-width:96px; text-align:center; }
+.flow-step.on { border-color:#e07a4f; background:#f4f7f5; }
+.flow-arrow { color:#5c757b; }
+.card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s3); }
+.app-card { border:1px solid #d9e3df; border-radius:var(--radius); cursor:pointer; }
+.app-card.selected { border-color:#e07a4f; background-color:#f4f7f5; }
+.app-ico { width:36px; height:36px; border-radius:9px; background:#e3f2ef; display:grid; place-items:center; font-weight:700; color:#5c757b; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s3); }
+.kpi { border:1px solid #d9e3df; border-radius:var(--radius); }
+.kpi span { color:#5c757b; font-size:11px; display:block; }
+.kpi b { font-size:22px; color:#e07a4f; }
+.chart { height:170px; }
+.chart svg { width:100%; height:100%; }
+.tabs { display:flex; gap:var(--s2); flex-wrap:wrap; }
+.tab { border:1px solid transparent; background:transparent; padding:6px 12px; border-radius:6px; font-size:12px; color:#5c757b; }
+.tab.on { border-color:#e07a4f; color:#e07a4f; background:#f4f7f5; }
+.pager { display:flex; gap:6px; align-items:center; }
+.modal-layer { display:none; position:fixed; inset:0; z-index:80; background:#16333a; }
+.modal-layer.open { display:grid; place-items:center; }
+.modal-box { width:min(460px,90vw); border:1px solid #d9e3df; border-radius:var(--radius); background:#ffffff; }
+.modal-foot { display:flex; justify-content:flex-end; gap:var(--s2); }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:#ffffff; border:1px solid #d9e3df; border-radius:999px; padding:5px; display:flex; align-items:center; gap:var(--s3); box-shadow:0 6px 24px #16333a; }
+.variant-switcher button { border:0; background:#f4f7f5; color:#e07a4f; border-radius:999px; padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:130px; text-align:center; }
+html[data-variant="A"] .shell { grid-template-columns:220px minmax(0,1fr); }
+html[data-variant="A"] .content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-variant="B"] .shell { grid-template-columns:64px minmax(0,1fr); }
+html[data-variant="B"] .nav-label, html[data-variant="B"] .sidebar-title span { display:none; }
+html[data-variant="B"] .nav-item { justify-content:center; }
+html[data-variant="B"] .content { grid-template-columns:repeat(3,minmax(0,1fr)); }
+html[data-variant="C"] .shell { display:flex; flex-direction:column; }
+html[data-variant="C"] .sidebar { display:flex; gap:var(--s2); overflow-x:auto; }
+html[data-variant="C"] .sidebar-title { display:none; }
+html[data-variant="C"] .nav-item { white-space:nowrap; margin:0; }
+html[data-variant="C"] .content { grid-template-columns:minmax(0,1fr); }
+html[data-variant="C"] .kpi-grid { grid-template-columns:1fr 1fr; }
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="shell" data-pid="dt-shell">
+  <aside class="sidebar" data-pid="dt-sidebar">
+    <div class="sidebar-title" data-pid="dt-sidebar-title"><span>组织管理后台</span></div>
+    <div class="nav-item" data-pid="dt-nav-contacts" data-action="nav" data-current="true"><span class="nav-ico">通</span><span class="nav-label">通讯录</span></div>
+    <div class="nav-item" data-pid="dt-nav-org" data-action="nav"><span class="nav-ico">架</span><span class="nav-label">组织架构</span></div>
+    <div class="nav-item" data-pid="dt-nav-attendance" data-action="nav"><span class="nav-ico">勤</span><span class="nav-label">考勤设置</span></div>
+    <div class="nav-item" data-pid="dt-nav-approval" data-action="nav"><span class="nav-ico">审</span><span class="nav-label">审批流</span></div>
+    <div class="nav-item" data-pid="dt-nav-apps" data-action="nav"><span class="nav-ico">用</span><span class="nav-label">应用市场</span></div>
+    <div class="nav-item" data-pid="dt-nav-dashboard" data-action="nav"><span class="nav-ico">数</span><span class="nav-label">数据看板</span></div>
+  </aside>
+  <div class="workspace" data-pid="dt-workspace">
+    <header class="topbar" data-pid="dt-topbar">
+      <h1 class="page-title" data-pid="dt-page-title">钉钉管理后台</h1>
+      <span class="pill" data-pid="dt-top-status">企业版 · 已认证</span>
+      <span class="spacer"></span>
+      <input class="input" data-pid="dt-top-search" placeholder="搜索成员、应用或审批单" aria-label="全局搜索">
+      <button class="btn" data-pid="dt-top-export" data-action="modal-open">导出报表</button>
+      <button class="btn primary" data-pid="dt-top-invite" data-action="modal-open">邀请成员</button>
+      <span class="pill" data-pid="dt-top-avatar">管</span>
+    </header>
+    <main class="content" data-pid="dt-main">
+      <section class="panel" id="dt-contacts" data-pid="dt-contacts">
+        <div class="panel-head" data-pid="dt-contacts-head"><h2>通讯录</h2><span class="spacer"></span><span class="pill" data-pid="dt-contacts-count">共 128 人</span></div>
+        <div class="toolbar" data-pid="dt-contacts-toolbar">
+          <input class="input" data-pid="dt-contact-filter" placeholder="按姓名或手机号筛选" aria-label="筛选成员">
+          <select class="select" data-pid="dt-contact-dept"><option>全部部门</option><option>产品部</option><option>运营部</option></select>
+          <select class="select" data-pid="dt-contact-status"><option>全部状态</option><option>在职</option><option>待激活</option></select>
+          <button class="btn" data-pid="dt-contact-reset">重置筛选</button>
+          <button class="btn primary" data-pid="dt-contact-add" data-action="modal-open">新增成员</button>
+        </div>
+        <div data-pid="dt-contacts-table-wrap">
+          <table data-pid="dt-contacts-table">
+            <thead><tr>
+              <th><button data-pid="dt-th-name" data-action="sort" data-dir="asc">姓名 <span class="sort-ind">▲</span></button></th>
+              <th><button data-pid="dt-th-dept" data-action="sort">部门 <span class="sort-ind">↕</span></button></th>
+              <th><button data-pid="dt-th-phone" data-action="sort">手机号 <span class="sort-ind">↕</span></button></th>
+              <th><button data-pid="dt-th-status" data-action="sort">状态 <span class="sort-ind">↕</span></button></th>
+              <th>操作</th>
+            </tr></thead>
+            <tbody>
+              <tr data-pid="dt-row-1"><td>张明</td><td>产品部</td><td>138****1024</td><td><span class="pill ok" data-pid="dt-status-1">在职</span></td><td><button class="btn" data-pid="dt-edit-1" data-action="modal-open">编辑</button></td></tr>
+              <tr data-pid="dt-row-2"><td>李晓</td><td>运营部</td><td>139****7742</td><td><span class="pill ok" data-pid="dt-status-2">在职</span></td><td><button class="btn" data-pid="dt-edit-2" data-action="modal-open">编辑</button></td></tr>
+              <tr data-pid="dt-row-3"><td>王珂</td><td>技术部</td><td>137****5518</td><td><span class="pill warn" data-pid="dt-status-3">待激活</span></td><td><button class="btn" data-pid="dt-edit-3" data-action="modal-open">编辑</button></td></tr>
+              <tr data-pid="dt-row-4"><td>陈晨</td><td>产品部</td><td>136****9031</td><td><span class="pill ok" data-pid="dt-status-4">在职</span></td><td><button class="btn" data-pid="dt-edit-4" data-action="modal-open">编辑</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager" data-pid="dt-contacts-pager"><button class="btn" data-pid="dt-page-prev">上一页</button><button class="btn" data-pid="dt-page-1">1</button><button class="btn" data-pid="dt-page-2">2</button><button class="btn" data-pid="dt-page-next">下一页</button></div>
+      </section>
+      <section class="panel" id="dt-org" data-pid="dt-org">
+        <div class="panel-head" data-pid="dt-org-head"><h2>组织架构</h2><span class="spacer"></span><button class="btn" data-pid="dt-org-add" data-action="modal-open">新增部门</button></div>
+        <div class="tree" data-pid="dt-org-tree">
+          <div class="tree-node" data-pid="dt-org-root">总公司 · 120 人 <span class="pill" data-pid="dt-org-root-tag">根部门</span></div>
+          <div class="tree-node child" data-pid="dt-org-product">产品部 · 32 人 <span class="pill" data-pid="dt-org-product-tag">已启用</span></div>
+          <div class="tree-node child" data-pid="dt-org-tech">技术部 · 48 人 <span class="pill" data-pid="dt-org-tech-tag">已启用</span></div>
+          <div class="tree-node child" data-pid="dt-org-ops">运营部 · 26 人 <span class="pill" data-pid="dt-org-ops-tag">已启用</span></div>
+          <div class="tree-node child" data-pid="dt-org-hr">人事部 · 14 人 <span class="pill" data-pid="dt-org-hr-tag">已启用</span></div>
+        </div>
+      </section>
+      <section class="panel" id="dt-attendance" data-pid="dt-attendance">
+        <div class="panel-head" data-pid="dt-attendance-head"><h2>考勤设置</h2><span class="spacer"></span><span class="pill" data-pid="dt-attendance-range">2026年11月</span></div>
+        <div class="tabs" data-pid="dt-attendance-tabs"><button class="tab on" data-pid="dt-att-tab-basic" data-action="tab" data-group="att">基础规则</button><button class="tab" data-pid="dt-att-tab-shift" data-action="tab" data-group="att">排班管理</button><button class="tab" data-pid="dt-att-tab-leave" data-action="tab" data-group="att">假期规则</button></div>
+        <div class="form-grid" data-pid="dt-attendance-form">
+          <div class="form-row" data-pid="dt-att-row-1"><span>上班时间</span><input class="input" data-pid="dt-att-start" value="09:00"></div>
+          <div class="form-row" data-pid="dt-att-row-2"><span>下班时间</span><input class="input" data-pid="dt-att-end" value="18:00"></div>
+          <div class="form-row" data-pid="dt-att-row-3"><span>考勤方式</span><select class="select" data-pid="dt-att-method"><option>定位打卡</option><option>WiFi 打卡</option></select></div>
+          <div class="form-row" data-pid="dt-att-row-4"><span>迟到宽限</span><select class="select" data-pid="dt-att-grace"><option>5 分钟</option><option>10 分钟</option></select></div>
+        </div>
+        <div class="toolbar" data-pid="dt-attendance-actions"><button class="btn primary" data-pid="dt-att-save">保存设置</button><button class="btn" data-pid="dt-att-preview" data-action="modal-open">预览规则</button></div>
+      </section>
+      <section class="panel" id="dt-approval" data-pid="dt-approval">
+        <div class="panel-head" data-pid="dt-approval-head"><h2>审批流</h2><span class="spacer"></span><button class="btn" data-pid="dt-approval-new" data-action="modal-open">新建模板</button></div>
+        <div class="flow" data-pid="dt-approval-flow"><div class="flow-step on" data-pid="dt-flow-start">发起申请</div><span class="flow-arrow" data-pid="dt-flow-arrow-1">→</span><div class="flow-step" data-pid="dt-flow-leader">直属主管</div><span class="flow-arrow" data-pid="dt-flow-arrow-2">→</span><div class="flow-step" data-pid="dt-flow-hr">人事复核</div><span class="flow-arrow" data-pid="dt-flow-arrow-3">→</span><div class="flow-step" data-pid="dt-flow-end">归档完成</div></div>
+        <div class="toolbar" data-pid="dt-approval-list"><span class="pill" data-pid="dt-approval-item-1">请假审批 · 启用中</span><span class="pill" data-pid="dt-approval-item-2">报销审批 · 启用中</span><span class="pill" data-pid="dt-approval-item-3">采购审批 · 草稿</span></div>
+      </section>
+      <section class="panel" id="dt-apps" data-pid="dt-apps">
+        <div class="panel-head" data-pid="dt-apps-head"><h2>应用市场</h2><span class="spacer"></span><input class="input" data-pid="dt-apps-search" placeholder="搜索应用" aria-label="搜索应用"></div>
+        <div class="tabs" data-pid="dt-apps-tabs"><button class="tab on" data-pid="dt-app-tab-all" data-action="tab" data-group="app">全部</button><button class="tab" data-pid="dt-app-tab-office" data-action="tab" data-group="app">办公协作</button><button class="tab" data-pid="dt-app-tab-hr" data-action="tab" data-group="app">人事管理</button></div>
+        <div class="card-grid" data-pid="dt-apps-grid">
+          <div class="app-card selected" data-pid="dt-app-1" data-action="select"><span class="app-ico" data-pid="dt-app-ico-1">日</span><div data-pid="dt-app-name-1">日程助手</div><span class="pill ok" data-pid="dt-app-status-1">已安装</span></div>
+          <div class="app-card" data-pid="dt-app-2" data-action="select"><span class="app-ico" data-pid="dt-app-ico-2">文</span><div data-pid="dt-app-name-2">文档协作</div><span class="pill" data-pid="dt-app-status-2">可安装</span></div>
+          <div class="app-card" data-pid="dt-app-3" data-action="select"><span class="app-ico" data-pid="dt-app-ico-3">会</span><div data-pid="dt-app-name-3">会议预约</div><span class="pill" data-pid="dt-app-status-3">可安装</span></div>
+          <div class="app-card" data-pid="dt-app-4" data-action="select"><span class="app-ico" data-pid="dt-app-ico-4">考</span><div data-pid="dt-app-name-4">考勤统计</div><span class="pill ok" data-pid="dt-app-status-4">已安装</span></div>
+          <div class="app-card" data-pid="dt-app-5" data-action="select"><span class="app-ico" data-pid="dt-app-ico-5">批</span><div data-pid="dt-app-name-5">审批中心</div><span class="pill" data-pid="dt-app-status-5">可安装</span></div>
+          <div class="app-card" data-pid="dt-app-6" data-action="select"><span class="app-ico" data-pid="dt-app-ico-6">报</span><div data-pid="dt-app-name-6">报表中心</div><span class="pill" data-pid="dt-app-status-6">可安装</span></div>
+        </div>
+      </section>
+      <section class="panel" id="dt-dashboard" data-pid="dt-dashboard">
+        <div class="panel-head" data-pid="dt-dashboard-head"><h2>数据看板</h2><span class="spacer"></span><select class="select" data-pid="dt-dash-range"><option>最近 7 天</option><option>最近 30 天</option></select><button class="btn" data-pid="dt-dash-refresh">刷新数据</button></div>
+        <div class="kpi-grid" data-pid="dt-dash-kpis"><div class="kpi" data-pid="dt-kpi-1"><span>活跃成员</span><b data-pid="dt-kpi-value-1">112</b></div><div class="kpi" data-pid="dt-kpi-2"><span>今日打卡率</span><b data-pid="dt-kpi-value-2">94%</b></div><div class="kpi" data-pid="dt-kpi-3"><span>待办审批</span><b data-pid="dt-kpi-value-3">18</b></div><div class="kpi" data-pid="dt-kpi-4"><span>应用安装数</span><b data-pid="dt-kpi-value-4">26</b></div></div>
+        <div class="chart" data-pid="dt-dash-chart"><svg viewBox="0 0 600 170" preserveAspectRatio="none" data-pid="dt-dash-chart-svg"><path d="M0 170H600" stroke="#d9e3df"/><path d="M0 42H600M0 84H600M0 126H600" stroke="#f4f7f5"/><rect x="25" y="96" width="38" height="74" fill="#e07a4f" opacity=".8"/><rect x="95" y="68" width="38" height="102" fill="#e07a4f" opacity=".65"/><rect x="165" y="110" width="38" height="60" fill="#e07a4f" opacity=".8"/><rect x="235" y="40" width="38" height="130" fill="#e07a4f" opacity=".9"/><rect x="305" y="82" width="38" height="88" fill="#e07a4f" opacity=".7"/><rect x="375" y="58" width="38" height="112" fill="#e07a4f" opacity=".8"/><rect x="445" y="102" width="38" height="68" fill="#e07a4f" opacity=".65"/><rect x="515" y="72" width="38" height="98" fill="#e07a4f" opacity=".8"/></svg></div>
+        <div class="toolbar" data-pid="dt-dash-legend"><span class="pill" data-pid="dt-legend-1">周一</span><span class="pill" data-pid="dt-legend-2">周三</span><span class="pill" data-pid="dt-legend-3">周五</span><span class="pill" data-pid="dt-legend-4">周日</span></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal-layer" data-pid="dt-modal-layer">
+  <div class="modal-box" data-pid="dt-modal-box">
+    <div class="panel-head" data-pid="dt-modal-head"><h2>操作确认</h2><span class="spacer"></span><button class="btn" data-pid="dt-modal-close" data-action="modal-close">关闭</button></div>
+    <div data-pid="dt-modal-body"><p data-pid="dt-modal-desc">这是一个模态框占位区域，用于展示表单或确认信息。</p><div class="form-row" data-pid="dt-modal-field"><span>名称</span><input class="input" data-pid="dt-modal-input" placeholder="请输入名称"></div></div>
+    <div class="modal-foot" data-pid="dt-modal-foot"><button class="btn" data-pid="dt-modal-cancel" data-action="modal-close">取消</button><button class="btn primary" data-pid="dt-modal-confirm" data-action="modal-close">确定</button></div>
+  </div>
+</div>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="dt-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="dt-switch-label">A · 标准后台</span>
+  <button type="button" data-step="1" data-pid="dt-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · 标准后台', B: 'B · 紧凑导航', C: 'C · 单列堆叠' };
+  function apply(v) {
+    root.dataset.variant = v;
+    var label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    var u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  var initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var step = t.closest('.variant-switcher button[data-step]');
+    if (step) {
+      var i = order.indexOf(root.dataset.variant);
+      apply(order[(i + Number(step.dataset.step) + order.length) % order.length]);
+      e.stopPropagation();
+      return;
+    }
+    var el = t.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    if (act === 'nav') {
+      var navs = document.querySelectorAll('[data-current]');
+      for (var n = 0; n < navs.length; n++) navs[n].removeAttribute('data-current');
+      el.setAttribute('data-current', 'true');
+    } else if (act === 'tab') {
+      var tabs = document.querySelectorAll('[data-tab-group="' + el.dataset.group + '"]');
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+      el.classList.add('on');
+    } else if (act === 'sort') {
+      var ind = el.querySelector('.sort-ind');
+      var dir = el.dataset.dir === 'asc' ? 'desc' : 'asc';
+      el.dataset.dir = dir;
+      if (ind) ind.textContent = dir === 'asc' ? '▲' : '▼';
+    } else if (act === 'select') {
+      var peers = el.parentElement.querySelectorAll('.app-card');
+      for (var k = 0; k < peers.length; k++) peers[k].classList.remove('selected');
+      el.classList.add('selected');
+    } else if (act === 'modal-open') {
+      var layer = document.querySelector('.modal-layer');
+      if (layer) layer.classList.add('open');
+    } else if (act === 'modal-close') {
+      var layer2 = document.querySelector('.modal-layer');
+      if (layer2) layer2.classList.remove('open');
+    }
+    e.preventDefault();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-dingtalk-admin-1"></i><i data-pid="ds-token-cn-dingtalk-admin-2"></i><i data-pid="ds-token-cn-dingtalk-admin-3"></i><i data-pid="ds-token-cn-dingtalk-admin-4"></i><i data-pid="ds-token-cn-dingtalk-admin-5"></i><i data-pid="ds-token-cn-dingtalk-admin-6"></i><i data-pid="ds-token-cn-dingtalk-admin-7"></i><i data-pid="ds-token-cn-dingtalk-admin-8"></i></div></body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product workspace · Issues</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#16333a;background:#f4f7f5;font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:#5c757b}
+.tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:8px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}
+.sidebar{border-right:1px solid #d9e3df;padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;padding:4px 8px}
+.brandmark{width:26px;height:26px;border-radius:7px;background:#5c757b;color:#ffffff;display:grid;place-items:center;font-size:12px}
+.spacechip{border:1px solid #d9e3df;border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.navgroup{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5c757b;padding:10px 8px 4px}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:7px;padding:9px 10px;text-align:left;font-size:13px}
+.navitem:hover{background:#f4f7f5}
+.navitem[data-current]{background:#f4f7f5;color:#5c757b;font-weight:700;border-left:3px solid #5c757b;padding-left:7px}
+.navitem .navbadge{margin-left:auto;background:#d9e3df;border-radius:999px;padding:0 6px;font-size:10px}
+.sidefoot{margin-top:auto;border-top:1px solid #d9e3df;padding:10px 8px;font-size:11px;color:#5c757b}
+.workspace{min-width:0}
+.topbar{height:58px;border-bottom:1px solid #d9e3df;display:flex;align-items:center;gap:12px;padding:0 20px}
+.topsearch{position:relative;width:270px}
+.topsearch input{width:100%;height:32px;border:1px solid #d9e3df;border-radius:8px;background:#ffffff;padding:0 12px 0 32px;outline:none;font-size:12px}
+.topsearch .icon{position:absolute;left:9px;top:8px;color:#5c757b}
+.select{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 10px;font-size:12px}
+.primarybtn{border:0;background:#5c757b;color:#ffffff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700}
+.ghostbtn{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px}
+.avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#5c757b);color:#ffffff;display:grid;place-items:center;font-size:9px;font-weight:700;flex:none}
+.content{padding:20px;display:flex;flex-direction:column;gap:16px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pagehead h1{font-size:30px;letter-spacing:-.6px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dual{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.card{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:16px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cardhead h2{font-size:15px;margin:0}
+.cardhead h3{font-size:13px;margin:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #d9e3df;margin-bottom:12px;overflow:auto}
+.tab{border:0;background:none;padding:8px 12px;font-size:12px;color:#5c757b;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[data-current]{color:#5c757b;border-bottom-color:#5c757b;font-weight:700}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid #d9e3df;border-radius:8px;padding:10px;margin-bottom:12px}
+.chip{border:1px solid #d9e3df;background:#ffffff;border-radius:999px;padding:4px 10px;font-size:11px}
+.chip[data-current]{background:#f4f7f5;border-color:#5c757b;color:#5c757b;font-weight:700}
+.tblwrap{overflow:auto;border:1px solid #d9e3df;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e3f2ef;white-space:nowrap}
+th{background:#f4f7f5;color:#5c757b;font-weight:600;font-size:11px}
+th button{border:0;background:none;padding:0;font-weight:600;color:#5c757b;font-size:11px}
+th button:after{content:' ↕';font-size:10px}
+th button[data-sortdir="asc"]:after{content:' ↑'}
+th button[data-sortdir="desc"]:after{content:' ↓'}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4f7f5}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;background:#f4f7f5;color:#5c757b}
+.pill.ok{background:#e3f2ef;color:#0b6e75}
+.pill.warn{background:#f4f7f5;color:#e07a4f}
+.pill.bad{background:#f4f7f5;color:#e07a4f}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:10px;overflow:auto;padding-bottom:4px}
+.column{border:1px solid #d9e3df;border-radius:8px;padding:10px;min-height:220px}
+.column h3{margin:0 0 10px;font-size:12px;display:flex;align-items:center;justify-content:space-between}
+.issue{border:1px solid #d9e3df;border-radius:7px;padding:10px;margin-bottom:8px}
+.issue .id{font-size:10px;color:#5c757b}
+.issue b{display:block;font-size:12px;margin:4px 0}
+.issue .meta{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#5c757b;margin-top:8px}
+.prio{border-radius:999px;background:#f4f7f5;padding:1px 6px;font-size:10px}
+.prio.high{background:#f4f7f5;color:#e07a4f}
+.prio.med{background:#f4f7f5;color:#e07a4f}
+.progress{height:8px;border-radius:999px;background:#e3f2ef;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:#5c757b}
+.burndown{width:100%;height:150px;border-bottom:1px solid #d9e3df}
+.member{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e3f2ef}
+.member:last-child{border-bottom:0}
+.member .info{flex:1;min-width:0}
+.member .info b{font-size:12px;display:block}
+.member .info span{font-size:10px;color:#5c757b}
+.member .load{width:80px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#5c757b}
+.field input,.field select,.field textarea{border:1px solid #d9e3df;border-radius:7px;padding:8px;background:#ffffff;font-size:12px;width:100%}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px}
+.toggle i{width:30px;height:16px;border-radius:999px;background:#d9e3df;position:relative;display:inline-block}
+.toggle i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff}
+.toggle[data-on] i{background:#5c757b}
+.toggle[data-on] i:after{left:16px}
+.pager{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.pager button{border:1px solid #d9e3df;background:#ffffff;border-radius:6px;padding:5px 10px;font-size:11px}
+.pager button[data-current]{background:#5c757b;color:#ffffff;border-color:#5c757b}
+.modal{display:none;position:fixed;inset:0;background:#16333a;z-index:120;place-items:center;padding:20px}
+.modal.is-open{display:grid}
+.modalbox{width:min(480px,100%);border:1px solid #d9e3df;background:#ffffff;border-radius:10px;padding:20px}
+.modalbox h2{margin:0 0 4px;font-size:18px}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #d9e3df;border-radius:999px;box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:#f4f7f5;border-radius:999px;padding:5px 12px;font-size:12px}
+.variant-switcher span{font-size:12px;min-width:150px;text-align:center;font-weight:700}
+html[data-variant="A"] .app{grid-template-columns:224px minmax(0,1fr)}
+html[data-variant="A"] .board{grid-template-columns:repeat(4,minmax(220px,1fr))}
+html[data-variant="B"] .app{grid-template-columns:74px minmax(0,1fr)}
+html[data-variant="B"] .nav-label,html[data-variant="B"] .navbadge{display:none}
+html[data-variant="B"] .navitem{justify-content:center;padding:10px 0}
+html[data-variant="B"] .navitem[data-current]{border-left:0;padding:10px 0}
+html[data-variant="B"] .board{grid-template-columns:repeat(2,minmax(220px,1fr))}
+html[data-variant="B"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .app{grid-template-columns:1fr}
+html[data-variant="C"] .sidebar{border-right:0;border-bottom:1px solid #d9e3df;flex-direction:row;align-items:center;flex-wrap:wrap}
+html[data-variant="C"] .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+html[data-variant="C"] .navitem{width:auto;padding:7px 10px}
+html[data-variant="C"] .navgroup,html[data-variant="C"] .sidefoot{display:none}
+html[data-variant="C"] .board{grid-template-columns:repeat(2,minmax(200px,1fr))}
+html[data-variant="C"] .dual,html[data-variant="C"] .grid2{grid-template-columns:1fr}
+html[data-variant="C"] .topbar{flex-wrap:wrap;height:auto;padding:10px 16px}
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="app" data-pid="ln-shell">
+  <aside class="sidebar" data-pid="ln-sidebar-nav">
+    <div class="brand" data-pid="ln-brand"><span class="brandmark" data-pid="ln-brandmark" style="font-weight: 900; position: relative; top: 1px;">LN</span><span class="nav-label" data-pid="ln-brand-label" style="font-weight: 900;">Product Team ·</span></div>
+    <div class="spacechip" data-pid="ln-team-chip" style="border-color: #0b6e75;"><span data-pid="ln-team-name">Core Platform</span><span class="muted" data-pid="ln-team-switch">⌄</span></div>
+    <div class="navgroup" data-pid="ln-navgroup-work">Workspace</div>
+    <nav aria-label="Workspace" data-pid="ln-nav-main">
+      <button type="button" class="navitem" data-pid="ln-nav-inbox"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg><span class="nav-label" data-pid="ln-label-inbox">Inbox</span><span class="navbadge" data-pid="ln-badge-inbox">5</span></button>
+      <button type="button" class="navitem" data-current="true" data-pid="ln-nav-issues"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 9h8M8 13h8"></path></svg><span class="nav-label" data-pid="ln-label-issues">My issues</span></button>
+      <button type="button" class="navitem" data-pid="ln-nav-projects"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h7l2 2h7v11H4z"></path></svg><span class="nav-label" data-pid="ln-label-projects">Projects</span></button>
+      <button type="button" class="navitem" data-pid="ln-nav-cycles"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6M20 4v5h-5"></path></svg><span class="nav-label" data-pid="ln-label-cycles">Cycles</span></button>
+      <button type="button" class="navitem" data-pid="ln-nav-members"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 3-5 6-5s6 2 6 5"></path></svg><span class="nav-label" data-pid="ln-label-members">Team members</span></button>
+    </nav>
+    <div class="navgroup" data-pid="ln-navgroup-view">Views</div>
+    <nav aria-label="Views" data-pid="ln-nav-views">
+      <button type="button" class="navitem" data-pid="ln-nav-all"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"></path></svg><span class="nav-label" data-pid="ln-label-all">All issues</span></button>
+      <button type="button" class="navitem" data-pid="ln-nav-bugs"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 0-6 6v4a6 6 0 0 0 12 0v-4a6 6 0 0 0-6-6z"></path></svg><span class="nav-label" data-pid="ln-label-bugs">Bugs</span></button>
+      <button type="button" class="navitem" data-pid="ln-nav-settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg><span class="nav-label" data-pid="ln-label-settings">Settings</span></button>
+    </nav>
+    <div class="sidefoot" data-pid="ln-sidebar-footer">Cycle 42 · ends Dec 8<br>Prototype workspace</div>
+  </aside>
+  <div class="workspace" data-pid="ln-workspace">
+    <header class="topbar" data-pid="ln-header">
+      <div class="row tiny muted" data-pid="ln-breadcrumb">Core Platform <span>/</span> My issues</div>
+      <div class="topsearch" data-pid="ln-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" placeholder="Search issues" aria-label="Search issues"></div>
+      <select class="select" aria-label="View mode" data-pid="ln-view-select"><option>Board view</option><option>List view</option></select>
+      <button type="button" class="ghostbtn" data-pid="ln-display-btn">Display</button>
+      <button type="button" class="primarybtn" data-modal-open="#ln-modal" data-pid="ln-new-issue">New issue</button>
+      <div class="avatar" data-pid="ln-user-avatar">AM</div>
+    </header>
+    <main class="content" data-pid="ln-content">
+      <div class="pagehead" data-pid="ln-page-head">
+        <div><h1 data-pid="ln-page-title">Product workspace</h1><div class="muted tiny" data-pid="ln-page-sub">Core Platform · cycle 42 · 18 open issues</div></div>
+        <div class="row" data-pid="ln-head-actions"><button type="button" class="ghostbtn" data-pid="ln-update-btn">Cycle update</button><button type="button" class="ghostbtn" data-pid="ln-archive-btn">Archive</button></div>
+      </div>
+
+      <section class="card" data-pid="ln-project-list">
+        <div class="cardhead" data-pid="ln-project-head"><h2 data-pid="ln-project-title">Projects</h2><button type="button" class="ghostbtn" data-modal-open="#ln-modal" data-pid="ln-project-new">New project</button></div>
+        <div class="tabs" data-pid="ln-project-tabs"><button type="button" class="tab" data-current="true" data-tab-target="#ln-panel-active" data-pid="ln-project-tab-active">Active</button><button type="button" class="tab" data-tab-target="#ln-panel-planned" data-pid="ln-project-tab-planned">Planned</button><button type="button" class="tab" data-tab-target="#ln-panel-completed" data-pid="ln-project-tab-completed">Completed</button></div>
+        <div class="tblwrap" data-pid="ln-project-wrap"><table data-pid="ln-project-grid"><thead data-pid="ln-project-thead"><tr data-pid="ln-project-hrow"><th data-pid="ln-project-th-name"><button type="button" data-sort-key="name" data-pid="ln-sort-project">Project</button></th><th data-pid="ln-project-th-lead">Lead</th><th data-pid="ln-project-th-status">Status</th><th data-pid="ln-project-th-progress"><button type="button" data-sort-key="progress" data-pid="ln-sort-progress">Progress</button></th><th data-pid="ln-project-th-target">Target</th></tr></thead><tbody data-pid="ln-project-tbody">
+          <tr data-pid="ln-prow-1"><td data-pid="ln-project1-name">Design system refresh</td><td data-pid="ln-project1-lead">Alex Morgan</td><td><span class="pill ok" data-pid="ln-project1-status">In progress</span></td><td data-pid="ln-project1-progress">72%</td><td data-pid="ln-project1-date">Dec 18, 2026</td></tr>
+          <tr data-pid="ln-prow-2"><td data-pid="ln-project2-name">Billing migration</td><td data-pid="ln-project2-lead">Sofia Ramirez</td><td><span class="pill" data-pid="ln-project2-status">Planned</span></td><td data-pid="ln-project2-progress">18%</td><td data-pid="ln-project2-date">Jan 30, 2027</td></tr>
+          <tr data-pid="ln-prow-3"><td data-pid="ln-project3-name">Onboarding revamp</td><td data-pid="ln-project3-lead">Daniel Kim</td><td><span class="pill ok" data-pid="ln-project3-status">In progress</span></td><td data-pid="ln-project3-progress">45%</td><td data-pid="ln-project3-date">Dec 8, 2026</td></tr>
+          <tr data-pid="ln-prow-4"><td data-pid="ln-project4-name">Mobile performance</td><td data-pid="ln-project4-lead">Nora Reed</td><td><span class="pill warn" data-pid="ln-project4-status">At risk</span></td><td data-pid="ln-project4-progress">31%</td><td data-pid="ln-project4-date">Jan 12, 2027</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="card" data-pid="ln-filter-section">
+        <div class="cardhead" data-pid="ln-filter-head"><h2 data-pid="ln-filter-title">Filters</h2><button type="button" class="ghostbtn" data-pid="ln-filter-reset">Reset filters</button></div>
+        <div class="filterbar" data-pid="ln-filter-bar">
+          <button type="button" class="chip" data-current="true" data-filter-set="#ln-issue-board" data-filter-value="" data-pid="ln-filter-all">All issues</button>
+          <button type="button" class="chip" data-filter-set="#ln-issue-board" data-filter-value="bug" data-pid="ln-filter-bug">Bugs</button>
+          <button type="button" class="chip" data-filter-set="#ln-issue-board" data-filter-value="feature" data-pid="ln-filter-feature">Features</button>
+          <button type="button" class="chip" data-filter-set="#ln-issue-board" data-filter-value="chore" data-pid="ln-filter-chore">Chores</button>
+          <select class="select" aria-label="Team filter" data-pid="ln-select-team"><option>All teams</option><option>Core Platform</option><option>Design</option></select>
+          <select class="select" aria-label="Priority filter" data-pid="ln-select-priority"><option>All priorities</option><option>Urgent</option><option>High</option><option>Medium</option></select>
+          <select class="select" aria-label="Assignee filter" data-pid="ln-select-assignee"><option>All assignees</option><option>My issues</option><option>Unassigned</option></select>
+          <input class="select" type="search" placeholder="Filter by title" aria-label="Filter by title" data-pid="ln-filter-input">
+        </div>
+        <div class="tabs" data-pid="ln-filter-tabs"><button type="button" class="tab" data-current="true" data-pid="ln-view-board">Board</button><button type="button" class="tab" data-pid="ln-view-list">List</button><button type="button" class="tab" data-pid="ln-view-timeline">Timeline</button></div>
+      </section>
+
+      <section data-pid="ln-issue-board">
+        <div class="cardhead" data-pid="ln-board-head"><h2 data-pid="ln-board-title">Issue board</h2><span class="tiny muted" data-pid="ln-board-sub">Drag placeholder · 18 issues</span></div>
+        <div class="board" data-pid="ln-board-grid">
+          <div class="column" data-pid="ln-col-backlog"><h3 data-pid="ln-col1-title">Backlog <span class="pill" data-pid="ln-col1-count">4</span></h3>
+            <article class="issue" data-kind="feature" data-pid="ln-issue-1"><span class="id" data-pid="ln-issue1-id">PLT-142</span><b data-pid="ln-issue1-title">Add export for cycle reports</b><div class="meta" data-pid="ln-issue1-meta"><span class="prio med" data-pid="ln-issue1-prio">Medium</span><span data-pid="ln-issue1-assignee">Unassigned</span></div></article>
+            <article class="issue" data-kind="chore" data-pid="ln-issue-2"><span class="id" data-pid="ln-issue2-id">PLT-139</span><b data-pid="ln-issue2-title">Clean up legacy API adapters</b><div class="meta" data-pid="ln-issue2-meta"><span class="prio" data-pid="ln-issue2-prio">Low</span><span data-pid="ln-issue2-assignee">Nora Reed</span></div></article>
+            <article class="issue" data-kind="bug" data-pid="ln-issue-3"><span class="id" data-pid="ln-issue3-id">PLT-137</span><b data-pid="ln-issue3-title">Sort order resets after refresh</b><div class="meta" data-pid="ln-issue3-meta"><span class="prio high" data-pid="ln-issue3-prio">High</span><span data-pid="ln-issue3-assignee">Unassigned</span></div></article>
+            <article class="issue" data-kind="feature" data-pid="ln-issue-4"><span class="id" data-pid="ln-issue4-id">PLT-133</span><b data-pid="ln-issue4-title">Saved views for teams</b><div class="meta" data-pid="ln-issue4-meta"><span class="prio med" data-pid="ln-issue4-prio">Medium</span><span data-pid="ln-issue4-assignee">Unassigned</span></div></article>
+          </div>
+          <div class="column" data-pid="ln-col-progress"><h3 data-pid="ln-col2-title">In Progress <span class="pill" data-pid="ln-col2-count">3</span></h3>
+            <article class="issue" data-kind="bug" data-pid="ln-issue-5"><span class="id" data-pid="ln-issue5-id">PLT-141</span><b data-pid="ln-issue5-title">Fix duplicate notification emails</b><div class="meta" data-pid="ln-issue5-meta"><span class="prio high" data-pid="ln-issue5-prio">High</span><span data-pid="ln-issue5-assignee">Sofia Ramirez</span></div></article>
+            <article class="issue" data-kind="feature" data-pid="ln-issue-6"><span class="id" data-pid="ln-issue6-id">PLT-138</span><b data-pid="ln-issue6-title">Token editor for design system</b><div class="meta" data-pid="ln-issue6-meta"><span class="prio med" data-pid="ln-issue6-prio">Medium</span><span data-pid="ln-issue6-assignee">Alex Morgan</span></div></article>
+            <article class="issue" data-kind="chore" data-pid="ln-issue-7"><span class="id" data-pid="ln-issue7-id">PLT-135</span><b data-pid="ln-issue7-title">Upgrade build pipeline</b><div class="meta" data-pid="ln-issue7-meta"><span class="prio med" data-pid="ln-issue7-prio">Medium</span><span data-pid="ln-issue7-assignee">Daniel Kim</span></div></article>
+          </div>
+          <div class="column" data-pid="ln-col-review"><h3 data-pid="ln-col3-title">In Review <span class="pill warn" data-pid="ln-col3-count">2</span></h3>
+            <article class="issue" data-kind="bug" data-pid="ln-issue-8"><span class="id" data-pid="ln-issue8-id">PLT-140</span><b data-pid="ln-issue8-title">Correct timezone in audit log</b><div class="meta" data-pid="ln-issue8-meta"><span class="prio high" data-pid="ln-issue8-prio">High</span><span data-pid="ln-issue8-assignee">Nora Reed</span></div></article>
+            <article class="issue" data-kind="feature" data-pid="ln-issue-9"><span class="id" data-pid="ln-issue9-id">PLT-136</span><b data-pid="ln-issue9-title">Keyboard shortcut help panel</b><div class="meta" data-pid="ln-issue9-meta"><span class="prio" data-pid="ln-issue9-prio">Low</span><span data-pid="ln-issue9-assignee">Sofia Ramirez</span></div></article>
+          </div>
+          <div class="column" data-pid="ln-col-done"><h3 data-pid="ln-col4-title">Done <span class="pill ok" data-pid="ln-col4-count">3</span></h3>
+            <article class="issue" data-kind="feature" data-pid="ln-issue-10"><span class="id" data-pid="ln-issue10-id">PLT-134</span><b data-pid="ln-issue10-title">Workspace settings page</b><div class="meta" data-pid="ln-issue10-meta"><span class="prio" data-pid="ln-issue10-prio">Low</span><span data-pid="ln-issue10-assignee">Alex Morgan</span></div></article>
+            <article class="issue" data-kind="chore" data-pid="ln-issue-11"><span class="id" data-pid="ln-issue11-id">PLT-132</span><b data-pid="ln-issue11-title">Update dependency versions</b><div class="meta" data-pid="ln-issue11-meta"><span class="prio" data-pid="ln-issue11-prio">Low</span><span data-pid="ln-issue11-assignee">Daniel Kim</span></div></article>
+            <article class="issue" data-kind="bug" data-pid="ln-issue-12"><span class="id" data-pid="ln-issue12-id">PLT-131</span><b data-pid="ln-issue12-title">Fix broken avatar fallback</b><div class="meta" data-pid="ln-issue12-meta"><span class="prio med" data-pid="ln-issue12-prio">Medium</span><span data-pid="ln-issue12-assignee">Nora Reed</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <div class="dual">
+        <section class="card" data-pid="ln-cycle-progress">
+          <div class="cardhead" data-pid="ln-cycle-head"><h2 data-pid="ln-cycle-title">Cycle progress</h2><span class="pill" data-pid="ln-cycle-label">Cycle 42 · 11 days left</span></div>
+          <div class="grid2" data-pid="ln-cycle-stats"><div class="tiny" data-pid="ln-cycle-stat1">Scope <b data-pid="ln-cycle-value1">42 issues</b></div><div class="tiny" data-pid="ln-cycle-stat2">Completed <b data-pid="ln-cycle-value2">24 issues</b></div><div class="tiny" data-pid="ln-cycle-stat3">In progress <b data-pid="ln-cycle-value3">8 issues</b></div><div class="tiny" data-pid="ln-cycle-stat4">Target <b data-pid="ln-cycle-value4">Dec 8, 2026</b></div></div>
+          <div class="progress" style="margin-top:12px" data-pid="ln-cycle-track"><i style="width:57%" data-pid="ln-cycle-fill"></i></div>
+          <svg class="burndown" viewBox="0 0 320 150" preserveAspectRatio="none" style="margin-top:14px" data-pid="ln-burndown-svg"><g stroke="#e3f2ef" data-pid="ln-burndown-grid"><path d="M0 30h320M0 75h320M0 120h320"></path></g><polyline points="0,25 40,42 80,58 120,72 160,84 200,102 240,118 280,130 320,138" fill="none" stroke="#5c757b" stroke-width="3" data-pid="ln-burndown-line"></polyline><polyline points="0,25 40,55 80,80 120,105 160,125 200,140 240,145 280,148 320,150" fill="none" stroke="#d9e3df" stroke-width="2" data-pid="ln-burndown-target"></polyline></svg>
+          <div class="tiny muted" data-pid="ln-burndown-note">Remaining scope vs ideal burndown</div>
+        </section>
+        <section class="card" data-pid="ln-team-members">
+          <div class="cardhead" data-pid="ln-members-head"><h2 data-pid="ln-members-title">Team members</h2><button type="button" class="ghostbtn" data-modal-open="#ln-modal" data-pid="ln-members-invite">Invite</button></div>
+          <div class="member" data-pid="ln-member-1"><div class="avatar" data-pid="ln-member1-avatar">AM</div><div class="info"><b data-pid="ln-member1-name">Alex Morgan</b><span data-pid="ln-member1-role">Product lead · 6 active issues</span></div><div class="load" data-pid="ln-member1-load"><div class="progress" data-pid="ln-member1-track"><i style="width:72%" data-pid="ln-member1-fill"></i></div></div></div>
+          <div class="member" data-pid="ln-member-2"><div class="avatar" data-pid="ln-member2-avatar">SR</div><div class="info"><b data-pid="ln-member2-name">Sofia Ramirez</b><span data-pid="ln-member2-role">Engineer · 4 active issues</span></div><div class="load" data-pid="ln-member2-load"><div class="progress" data-pid="ln-member2-track"><i style="width:54%" data-pid="ln-member2-fill"></i></div></div></div>
+          <div class="member" data-pid="ln-member-3"><div class="avatar" data-pid="ln-member3-avatar">DK</div><div class="info"><b data-pid="ln-member3-name">Daniel Kim</b><span data-pid="ln-member3-role">Engineer · 5 active issues</span></div><div class="load" data-pid="ln-member3-load"><div class="progress" data-pid="ln-member3-track"><i style="width:63%" data-pid="ln-member3-fill"></i></div></div></div>
+          <div class="member" data-pid="ln-member-4"><div class="avatar" data-pid="ln-member4-avatar">TW</div><div class="info"><b data-pid="ln-member4-name">Nora Reed</b><span data-pid="ln-member4-role">Designer · 3 active issues</span></div><div class="load" data-pid="ln-member4-load"><div class="progress" data-pid="ln-member4-track"><i style="width:41%" data-pid="ln-member4-fill"></i></div></div></div>
+          <div class="pager" data-pid="ln-member-pager"><button type="button" data-pid="ln-page-prev">Previous</button><button type="button" data-current="true" data-pid="ln-page-1">1</button><button type="button" data-pid="ln-page-next">Next</button></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="ln-modal" data-pid="ln-modal" role="dialog" aria-modal="true" aria-label="New issue">
+  <div class="modalbox" data-pid="ln-modal-box">
+    <div class="spread" data-pid="ln-modal-head"><h2 data-pid="ln-modal-title">Create an issue</h2><button type="button" class="ghostbtn" data-modal-close="" data-pid="ln-modal-close">Close</button></div>
+    <p class="muted tiny" data-pid="ln-modal-desc">Add a new issue to the current cycle.</p>
+    <form data-pid="ln-issue-form">
+      <div class="formgrid" data-pid="ln-issue-grid">
+        <label class="field" data-pid="ln-field-title">Title<input type="text" placeholder="Issue title" data-pid="ln-input-title"></label>
+        <label class="field" data-pid="ln-field-kind">Type<select data-pid="ln-select-kind"><option>Bug</option><option>Feature</option><option>Chore</option></select></label>
+        <label class="field" data-pid="ln-field-priority">Priority<select data-pid="ln-modal-select-priority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+        <label class="field" data-pid="ln-field-assignee">Assignee<select data-pid="ln-modal-select-assignee"><option>Unassigned</option><option>Alex Morgan</option><option>Sofia Ramirez</option></select></label>
+      </div>
+      <label class="field" style="margin-top:10px" data-pid="ln-field-desc">Description<textarea rows="2" placeholder="Add context for the team" data-pid="ln-input-desc"></textarea></label>
+      <label class="toggle" style="margin-top:10px" data-on="" data-pid="ln-toggle-cycle"><i></i>Add to current cycle</label>
+      <div class="modalfoot" data-pid="ln-modal-foot"><button type="button" class="ghostbtn" data-modal-close="" data-pid="ln-modal-cancel">Cancel</button><button type="button" class="primarybtn" data-modal-close="" data-pid="ln-modal-submit">Create issue</button></div>
+    </form>
+  </div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="ln-vswitch">
+  <button type="button" data-step="-1" data-pid="ln-vprev">上一个</button>
+  <span id="variant-label">A · Four-column board</span>
+  <button type="button" data-step="1" data-pid="ln-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Four-column board',B:'B · Two-column board',C:'C · Stacked views'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector(open.getAttribute('data-modal-open'));if(m)m.classList.add('is-open');return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var box=close.closest('.modal');if(box)box.classList.remove('is-open');return;}
+    var nav=t.closest('.navitem');
+    if(nav){var all=document.querySelectorAll('.navitem');for(var j=0;j<all.length;j++)all[j].removeAttribute('data-current');nav.setAttribute('data-current','true');return;}
+    var tab=t.closest('.tab[data-tab-target]');
+    if(tab){var tabs=tab.parentNode.querySelectorAll('.tab');for(var k=0;k<tabs.length;k++)tabs[k].removeAttribute('data-current');tab.setAttribute('data-current','true');var panel=document.querySelector(tab.getAttribute('data-tab-target'));if(panel)panel.hidden=false;return;}
+    var view=t.closest('.filterbar ~ .tabs .tab');
+    if(view){var vt=view.parentNode.querySelectorAll('.tab');for(var a=0;a<vt.length;a++)vt[a].removeAttribute('data-current');view.setAttribute('data-current','true');return;}
+    var chip=t.closest('.chip[data-filter-set]');
+    if(chip){var scope=chip.parentNode;var peers=scope.querySelectorAll('.chip');for(var n=0;n<peers.length;n++)peers[n].removeAttribute('data-current');chip.setAttribute('data-current','true');var board=document.querySelector(chip.getAttribute('data-filter-set'));if(board){var v=chip.getAttribute('data-filter-value');board.setAttribute('data-filter',v||'');var cards=board.querySelectorAll('.issue');for(var r=0;r<cards.length;r++)cards[r].hidden=!!v&&cards[r].getAttribute('data-kind')!==v;}return;}
+    var sort=t.closest('button[data-sort-key]');
+    if(sort){var dir=sort.getAttribute('data-sortdir')==='asc'?'desc':'asc';sort.setAttribute('data-sortdir',dir);return;}
+    var toggle=t.closest('.toggle');
+    if(toggle){if(toggle.hasAttribute('data-on'))toggle.removeAttribute('data-on');else toggle.setAttribute('data-on','');return;}
+    var pgr=t.closest('.pager button');
+    if(pgr){var pb=pgr.parentNode.querySelectorAll('button');for(var p=0;p<pb.length;p++)pb[p].removeAttribute('data-current');pgr.setAttribute('data-current','true');}
+  },true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-linear-workspace-1"></i><i data-pid="ds-token-en-linear-workspace-2"></i><i data-pid="ds-token-en-linear-workspace-3"></i><i data-pid="ds-token-en-linear-workspace-4"></i><i data-pid="ds-token-en-linear-workspace-5"></i><i data-pid="ds-token-en-linear-workspace-6"></i><i data-pid="ds-token-en-linear-workspace-7"></i><i data-pid="ds-token-en-linear-workspace-8"></i></div></body><omp-overlay></omp-overlay></html>

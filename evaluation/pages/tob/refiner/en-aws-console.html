@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud console · offline prototype</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; color: #16333a; background: #f4f7f5; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.icon { width: 15px; height: 15px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; }
+.muted { color: #5c757b; font-size: 12px; }
+.topbar { background: #16333a; color: #ffffff; min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 8px 18px; position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+.brand { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand-mark { width: 26px; height: 26px; background: #e07a4f; border-radius: 6px; color: #16333a; display: grid; place-items: center; font-size: 12px; }
+.search { flex: 1; max-width: 360px; background: #16333a; border: 1px solid #5c757b; border-radius: 4px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
+.search input { background: transparent; border: 0; outline: 0; color: #ffffff; flex: 1; min-width: 0; }
+.top-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.top-btn { border: 1px solid #5c757b; border-radius: 4px; color: #ffffff; background: #16333a; padding: 6px 10px; font-size: 12px; }
+.primary-btn { background: #e07a4f; color: #16333a; border-radius: 4px; padding: 7px 13px; font-weight: 700; }
+.services { background: #ffffff; border-bottom: 1px solid #d9e3df; display: flex; gap: 8px; padding: 8px 18px; overflow-x: auto; }
+.service-link { border: 1px solid #d9e3df; border-radius: 999px; padding: 6px 12px; white-space: nowrap; font-size: 12px; }
+.service-link[data-current] { background: #e3f2ef; border-color: #0b6e75; color: #0b6e75; font-weight: 700; }
+.shell { max-width: 1500px; margin: 0 auto; padding: 16px 18px 32px; }
+.page-title { font-size: 30px; margin: 2px 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.kpi { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; }
+.kpi-label { font-size: 12px; color: #5c757b; }
+.kpi-value { font-size: 26px; font-weight: 700; color: #0b6e75; margin-top: 5px; }
+.lower { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 14px; margin-top: 14px; }
+.panel { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; min-width: 0; }
+.panel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+.panel h3 { margin: 0; font-size: 15px; }
+.filter-input, .filter-select { border: 1px solid #d9e3df; border-radius: 4px; padding: 5px 8px; font-size: 12px; background: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 5px; border-bottom: 1px solid #e3f2ef; }
+th button { color: #0b6e75; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+th button[data-sort="asc"] .icon { transform: rotate(180deg); }
+.status { background: #e3f2ef; color: #0b6e75; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+.status.stopped { background: #f4f7f5; color: #5c757b; }
+.chart { width: 100%; height: auto; display: block; }
+.tabs { display: flex; gap: 12px; border-bottom: 1px solid #d9e3df; margin: 14px 0 0; }
+.tab { padding: 9px 2px; color: #5c757b; border-bottom: 2px solid transparent; }
+.tab[data-current] { color: #0b6e75; border-color: #0b6e75; font-weight: 700; }
+.billing-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e3f2ef; font-size: 13px; }
+.modal { display: none; position: fixed; inset: 0; z-index: 100; background: #16333a; place-items: center; }
+.modal.open { display: grid; }
+.modal-card { background: #ffffff; border-radius: 8px; padding: 20px; width: min(460px,92vw); }
+.modal-card h2 { margin: 0 0 12px; font-size: 18px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; margin-bottom: 10px; }
+.field input, .field select { border: 1px solid #d9e3df; border-radius: 4px; padding: 7px 9px; }
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 8px; background: #16333a; color: #ffffff; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: 999px; }
+html[data-variant="A"] .shell { display: block; }
+html[data-variant="A"] .lower { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+html[data-variant="B"] .shell { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 14px; }
+html[data-variant="B"] .services { grid-column: 1; grid-row: 1; flex-direction: column; border-bottom: 0; background: #ffffff; }
+html[data-variant="B"] .service-link { border-radius: 4px; }
+html[data-variant="B"] .shell > .page-title, html[data-variant="B"] .kpis, html[data-variant="B"] .tabs, html[data-variant="B"] .lower { grid-column: 2; }
+html[data-variant="B"] .lower { grid-template-columns: 1fr; }
+html[data-variant="B"] .kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .lower { grid-template-columns: 1fr; }
+html[data-variant="C"] .services { flex-wrap: wrap; }
+html[data-variant="C"] .topbar { position: static; }
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="topbar" data-pid="aws-topbar">
+  <div class="brand" data-pid="aws-brand"><span class="brand-mark">C</span><span>CloudOps Console</span></div>
+  <button class="top-btn" data-pid="aws-services-button" type="button" style="font-weight: 500; position: relative; top: 1px; border-color: #0b6e75;">Services ☰</button>
+  <label class="search" data-pid="aws-global-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search services and resources"></label>
+  <select class="top-btn" data-pid="aws-region" aria-label="Region"><option>US East (N. Virginia)</option><option>US West (Oregon)</option><option>EU West (Ireland)</option><option>Asia Pacific (Singapore)</option></select>
+  <div class="top-actions" data-pid="aws-top-actions"><button class="top-btn" data-pid="aws-billing-button" type="button" style="font-weight: 500;">Billing ·</button><button class="top-btn" data-pid="aws-account" type="button">account@example.com ▾</button><button class="primary-btn" data-pid="aws-create" data-action="modal-open" type="button">Create resource</button></div>
+</header>
+
+<nav class="services" data-pid="aws-services-menu">
+  <button class="service-link" data-pid="aws-service-ec2" data-action="nav" data-current="true" type="button">EC2</button>
+  <button class="service-link" data-pid="aws-service-s3" data-action="nav" type="button">S3</button>
+  <button class="service-link" data-pid="aws-service-rds" data-action="nav" type="button">RDS</button>
+  <button class="service-link" data-pid="aws-service-lambda" data-action="nav" type="button">Lambda</button>
+  <button class="service-link" data-pid="aws-service-vpc" data-action="nav" type="button">VPC</button>
+  <button class="service-link" data-pid="aws-service-iam" data-action="nav" type="button">IAM</button>
+  <button class="service-link" data-pid="aws-service-cloudwatch" data-action="nav" type="button">CloudWatch</button>
+</nav>
+
+<div class="shell" data-pid="aws-shell">
+  <h1 class="page-title" data-pid="aws-page-title">Resource overview</h1>
+  <section class="kpis" data-pid="aws-overview">
+    <div class="kpi" data-pid="aws-kpi-instances"><div class="kpi-label">Running instances</div><div class="kpi-value">12</div><div class="muted">Across 3 availability zones</div></div>
+    <div class="kpi" data-pid="aws-kpi-storage"><div class="kpi-label">Storage used</div><div class="kpi-value">4.8 TB</div><div class="muted">62% of quota</div></div>
+    <div class="kpi" data-pid="aws-kpi-requests"><div class="kpi-label">Requests today</div><div class="kpi-value">1.2M</div><div class="muted">▲ 6% vs yesterday</div></div>
+    <div class="kpi" data-pid="aws-kpi-alerts"><div class="kpi-label">Open alerts</div><div class="kpi-value">3</div><div class="muted">1 critical, 2 warnings</div></div>
+  </section>
+
+  <nav class="tabs" data-pid="aws-tabs"><button class="tab" data-pid="aws-tab-overview" data-action="tab" data-current="true" type="button">Overview</button><button class="tab" data-pid="aws-tab-instances" data-action="tab" type="button">Instances</button><button class="tab" data-pid="aws-tab-security" data-action="tab" type="button">Security</button><button class="tab" data-pid="aws-tab-logs" data-action="tab" type="button">Logs</button></nav>
+
+  <div class="lower" data-pid="aws-lower">
+    <section class="panel" data-pid="aws-ec2-table">
+      <div class="panel-head"><h3>EC2 instances</h3><input class="filter-input" data-pid="aws-filter-instance" type="search" placeholder="Filter by name or ID"><select class="filter-select" data-pid="aws-filter-state"><option>All states</option><option>Running</option><option>Stopped</option></select></div>
+      <table data-pid="aws-instance-table">
+        <thead><tr><th><button data-pid="aws-sort-name" data-action="sort" type="button">Name <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6-6 6 6"></path></svg></button></th><th><button data-pid="aws-sort-type" data-action="sort" type="button">Type</button></th><th><button data-pid="aws-sort-state" data-action="sort" type="button">State</button></th><th><button data-pid="aws-sort-az" data-action="sort" type="button">Zone</button></th></tr></thead>
+        <tbody><tr data-pid="aws-instance-1"><td>web-prod-01</td><td>t3.large</td><td><span class="status">Running</span></td><td>us-east-1a</td></tr><tr data-pid="aws-instance-2"><td>web-prod-02</td><td>t3.large</td><td><span class="status">Running</span></td><td>us-east-1b</td></tr><tr data-pid="aws-instance-3"><td>batch-worker</td><td>m5.xlarge</td><td><span class="status stopped">Stopped</span></td><td>us-east-1c</td></tr><tr data-pid="aws-instance-4"><td>reporting-db</td><td>r5.large</td><td><span class="status">Running</span></td><td>us-east-1a</td></tr></tbody>
+      </table>
+    </section>
+    <section class="panel" data-pid="aws-monitor-chart">
+      <div class="panel-head"><h3>CPU utilization</h3><select class="filter-select" data-pid="aws-chart-period"><option>Last 1 hour</option><option>Last 24 hours</option><option>Last 7 days</option></select></div>
+      <svg class="chart" viewBox="0 0 320 160" role="img" aria-label="CPU utilization line chart"><path d="M10 140h300M10 95h300M10 50h300" stroke="#e3f2ef"></path><polyline points="20,115 60,90 100,105 140,65 180,80 220,45 260,70 300,40" fill="none" stroke="#0b6e75" stroke-width="3"></polyline><circle cx="220" cy="45" r="4" fill="#e07a4f"></circle></svg>
+      <div class="muted">Average 38% · Peak 71%</div>
+    </section>
+  </div>
+
+  <section class="panel" data-pid="aws-billing" style="margin-top:14px">
+    <div class="panel-head"><h3>Billing summary</h3><button data-pid="aws-billing-details" type="button">View detailed bill</button></div>
+    <div class="billing-row" data-pid="aws-bill-1"><span>EC2 compute</span><strong>$1,284.20</strong></div>
+    <div class="billing-row" data-pid="aws-bill-2"><span>Storage &amp; backups</span><strong>$318.75</strong></div>
+    <div class="billing-row" data-pid="aws-bill-3"><span>Data transfer</span><strong>$96.40</strong></div>
+    <div class="billing-row" data-pid="aws-bill-4"><span>Estimated month total</span><strong>$1,699.35</strong></div>
+    <svg class="chart" viewBox="0 0 320 90" role="img" aria-label="Billing bar chart"><path d="M5 80h310" stroke="#d9e3df"></path><rect x="15" y="45" width="28" height="35" fill="#0b6e75" opacity=".7"></rect><rect x="60" y="30" width="28" height="50" fill="#0b6e75" opacity=".7"></rect><rect x="105" y="55" width="28" height="25" fill="#0b6e75" opacity=".7"></rect><rect x="150" y="20" width="28" height="60" fill="#0b6e75"></rect><rect x="195" y="40" width="28" height="40" fill="#0b6e75" opacity=".7"></rect><rect x="240" y="35" width="28" height="45" fill="#0b6e75" opacity=".7"></rect></svg>
+  </section>
+</div>
+
+<div class="modal" data-action="modal" data-pid="aws-modal">
+  <div class="modal-card" data-pid="aws-modal-card"><h2>Create resource</h2><form data-pid="aws-modal-form"><label class="field">Resource name<input data-pid="aws-form-name" type="text" placeholder="e.g. web-stage-01"></label><label class="field">Instance type<select data-pid="aws-form-type"><option>t3.small</option><option>t3.large</option><option>m5.xlarge</option></select></label><label class="field">Region<select data-pid="aws-form-region"><option>US East (N. Virginia)</option><option>EU West (Ireland)</option></select></label><div style="display:flex;gap:8px"><button class="primary-btn" data-pid="aws-modal-launch" type="button">Launch</button><button data-pid="aws-modal-close" data-action="modal-close" type="button">Cancel</button></div></form></div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Standard console</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A','B','C'];
+  var labels = { A:'A · Standard console', B:'B · Services sidebar', C:'C · Compact stack' };
+  function apply(v) { document.documentElement.dataset.variant = v; document.getElementById('variant-label').textContent = labels[v]; var u = new URL(location.href); u.searchParams.set('variant', v); history.replaceState(null, '', u); }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var sw = t.closest('.variant-switcher button[data-step]');
+    if (sw) { var i = order.indexOf(document.documentElement.dataset.variant); apply(order[(i + Number(sw.dataset.step) + order.length) % order.length]); e.stopPropagation(); return; }
+    var nav = t.closest('[data-action="nav"]');
+    if (nav) { document.querySelectorAll('[data-action="nav"]').forEach(function (el) { el.removeAttribute('data-current'); }); nav.setAttribute('data-current', 'true'); return; }
+    var tab = t.closest('[data-action="tab"]');
+    if (tab) { tab.parentElement.querySelectorAll('[data-action="tab"]').forEach(function (el) { el.removeAttribute('data-current'); }); tab.setAttribute('data-current', 'true'); return; }
+    var open = t.closest('[data-action="modal-open"]');
+    if (open) { var m = document.querySelector('[data-action="modal"]'); if (m) m.classList.add('open'); return; }
+    var close = t.closest('[data-action="modal-close"]');
+    if (close) { var m2 = document.querySelector('[data-action="modal"]'); if (m2) m2.classList.remove('open'); return; }
+    var sort = t.closest('[data-action="sort"]');
+    if (sort) { var dir = sort.getAttribute('data-sort') === 'asc' ? 'desc' : 'asc'; document.querySelectorAll('[data-action="sort"]').forEach(function (el) { el.removeAttribute('data-sort'); }); sort.setAttribute('data-sort', dir); }
+  }, true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-aws-console-1"></i><i data-pid="ds-token-en-aws-console-2"></i><i data-pid="ds-token-en-aws-console-3"></i><i data-pid="ds-token-en-aws-console-4"></i><i data-pid="ds-token-en-aws-console-5"></i><i data-pid="ds-token-en-aws-console-6"></i><i data-pid="ds-token-en-aws-console-7"></i><i data-pid="ds-token-en-aws-console-8"></i></div></body><omp-overlay></omp-overlay></html>

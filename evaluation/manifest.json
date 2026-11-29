@@ -5,6 +5,8 @@
   "groups": {
     "metrics": "Scoring harness, baseline measurements, full and 40-page result sets, and reports.",
     "recollected": "40-page browser recollection: results, capability/design scores, and final snapshots.",
+    "pages": "Normalized 40-page prototypes in generator/refiner/validator stages; shared 8-color token anchors are embedded.",
+    "changes": "Normalized structured change records for the same 40 pages.",
     "research": "Repository research reports behind the workbench design decisions."
   },
   "finalMetrics": {

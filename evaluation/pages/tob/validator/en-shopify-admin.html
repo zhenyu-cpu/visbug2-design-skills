@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store admin · Orders</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#16333a;background:#f4f7f5;font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:#5c757b}
+.tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:8px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}
+.sidebar{border-right:1px solid #d9e3df;padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;padding:4px 8px}
+.brandmark{width:26px;height:26px;border-radius:7px;background:#0b6e75;color:#ffffff;display:grid;place-items:center;font-size:12px}
+.spacechip{border:1px solid #d9e3df;border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.navgroup{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5c757b;padding:10px 8px 4px}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:7px;padding:9px 10px;text-align:left;font-size:13px}
+.navitem:hover{background:#f4f7f5}
+.navitem[data-current]{background:#e3f2ef;color:#0b6e75;font-weight:700;border-left:3px solid #0b6e75;padding-left:7px}
+.navitem .navbadge{margin-left:auto;background:#d9e3df;border-radius:999px;padding:0 6px;font-size:10px}
+.sidefoot{margin-top:auto;border-top:1px solid #d9e3df;padding:10px 8px;font-size:11px;color:#5c757b}
+.workspace{min-width:0}
+.topbar{height:58px;border-bottom:1px solid #d9e3df;display:flex;align-items:center;gap:12px;padding:0 20px}
+.topsearch{position:relative;width:260px}
+.topsearch input{width:100%;height:32px;border:1px solid #d9e3df;border-radius:8px;background:#ffffff;padding:0 12px 0 32px;outline:none;font-size:12px}
+.topsearch .icon{position:absolute;left:9px;top:8px;color:#5c757b}
+.select{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 10px;font-size:12px}
+.primarybtn{border:0;background:#0b6e75;color:#ffffff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700}
+.ghostbtn{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#0b6e75);color:#ffffff;display:grid;place-items:center;font-size:10px;font-weight:700}
+.content{padding:20px;display:flex;flex-direction:column;gap:16px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pagehead h1{font-size:30px;letter-spacing:-.6px;margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dual{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.card{border:1px solid #d9e3df;background:#ffffff;border-radius:8px;padding:16px;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cardhead h2{font-size:15px;margin:0}
+.cardhead h3{font-size:13px;margin:0}
+.kpi .klabel{font-size:11px;color:#5c757b}
+.kpi .kvalue{font-size:26px;font-weight:750;color:#0b6e75;margin:4px 0}
+.kpi .kdelta{font-size:11px;color:#0b6e75}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #d9e3df;margin-bottom:12px;overflow:auto}
+.tab{border:0;background:none;padding:8px 12px;font-size:12px;color:#5c757b;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[data-current]{color:#0b6e75;border-bottom-color:#0b6e75;font-weight:700}
+.filterrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid #d9e3df;background:#ffffff;border-radius:999px;padding:4px 10px;font-size:11px}
+.chip[data-current]{background:#e3f2ef;border-color:#0b6e75;color:#0b6e75;font-weight:700}
+.tblwrap{overflow:auto;border:1px solid #d9e3df;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e3f2ef;white-space:nowrap}
+th{background:#f4f7f5;color:#5c757b;font-weight:600;font-size:11px}
+th button{border:0;background:none;padding:0;font-weight:600;color:#5c757b;font-size:11px}
+th button:after{content:' ↕';font-size:10px}
+th button[data-sortdir="asc"]:after{content:' ↑'}
+th button[data-sortdir="desc"]:after{content:' ↓'}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f4f7f5}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;background:#e3f2ef;color:#0b6e75}
+.pill.ok{background:#e3f2ef;color:#0b6e75}
+.pill.warn{background:#f4f7f5;color:#e07a4f}
+.pill.bad{background:#f4f7f5;color:#e07a4f}
+.money{font-variant-numeric:tabular-nums;font-weight:600}
+.pager{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.pager button{border:1px solid #d9e3df;background:#ffffff;border-radius:6px;padding:5px 10px;font-size:11px}
+.pager button[data-current]{background:#0b6e75;color:#ffffff;border-color:#0b6e75}
+.bars{height:120px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #d9e3df}
+.bars i{flex:1;background:#d9e3df;border-radius:4px 4px 0 0;display:block}
+.bars i:nth-child(3n){background:#0b6e75}
+.stockrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e3f2ef}
+.stockrow:last-child{border-bottom:0}
+.stockname{min-width:130px;font-size:12px;font-weight:600}
+.stocktrack{flex:1;height:8px;border-radius:999px;background:#e3f2ef;overflow:hidden}
+.stocktrack i{display:block;height:100%;background:#0b6e75}
+.stocktrack i.low{background:#e07a4f}
+.campaign{border:1px solid #d9e3df;border-radius:8px;padding:12px;margin-bottom:10px}
+.campaign h4{margin:0 0 4px;font-size:13px}
+.campaign p{margin:0 0 8px;font-size:11px;color:#5c757b}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#5c757b}
+.field input,.field select,.field textarea{border:1px solid #d9e3df;border-radius:7px;padding:8px;background:#ffffff;font-size:12px;width:100%}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px}
+.toggle i{width:30px;height:16px;border-radius:999px;background:#d9e3df;position:relative;display:inline-block}
+.toggle i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#ffffff}
+.toggle[data-on] i{background:#0b6e75}
+.toggle[data-on] i:after{left:16px}
+.modal{display:none;position:fixed;inset:0;background:#16333a;z-index:120;place-items:center;padding:20px}
+.modal.is-open{display:grid}
+.modalbox{width:min(480px,100%);border:1px solid #d9e3df;background:#ffffff;border-radius:10px;padding:20px}
+.modalbox h2{margin:0 0 4px;font-size:18px}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #d9e3df;border-radius:999px;box-shadow:0 8px 28px #16333a;padding:6px 8px}
+.variant-switcher button{border:0;background:#f4f7f5;border-radius:999px;padding:5px 12px;font-size:12px}
+.variant-switcher span{font-size:12px;min-width:150px;text-align:center;font-weight:700}
+html[data-variant="A"] .app{grid-template-columns:224px minmax(0,1fr)}
+html[data-variant="A"] .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-variant="B"] .app{grid-template-columns:74px minmax(0,1fr)}
+html[data-variant="B"] .nav-label,html[data-variant="B"] .navbadge{display:none}
+html[data-variant="B"] .navitem{justify-content:center;padding:10px 0}
+html[data-variant="B"] .navitem[data-current]{border-left:0;padding:10px 0}
+html[data-variant="B"] .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="B"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .app{grid-template-columns:1fr}
+html[data-variant="C"] .sidebar{border-right:0;border-bottom:1px solid #d9e3df;flex-direction:row;align-items:center;flex-wrap:wrap}
+html[data-variant="C"] .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+html[data-variant="C"] .navitem{width:auto;padding:7px 10px}
+html[data-variant="C"] .navgroup,html[data-variant="C"] .sidefoot{display:none}
+html[data-variant="C"] .grid4,html[data-variant="C"] .grid2,html[data-variant="C"] .dual{grid-template-columns:1fr}
+html[data-variant="C"] .topbar{flex-wrap:wrap;height:auto;padding:10px 16px}
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="app" data-pid="sh-shell">
+  <aside class="sidebar" data-pid="sh-left-navigation">
+    <div class="brand" data-pid="sh-brand"><span class="brandmark" data-pid="sh-brandmark" style="font-weight: 900; position: relative; top: 1px;">SH</span><span class="nav-label" data-pid="sh-brand-label" style="font-weight: 900;">Store Admin ·</span></div>
+    <div class="spacechip" data-pid="sh-store-chip" style="border-color: #0b6e75;"><span data-pid="sh-store-name">Orchard Supply</span><span class="muted" data-pid="sh-store-switch">⌄</span></div>
+    <div class="navgroup" data-pid="sh-navgroup-sell">Sell</div>
+    <nav aria-label="Main" data-pid="sh-nav-main">
+      <button type="button" class="navitem" data-current="true" data-pid="sh-nav-orders"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h14l-1 16H6zM9 8h6M9 12h6"/></svg><span class="nav-label" data-pid="sh-label-orders">Orders</span><span class="navbadge" data-pid="sh-badge-orders">12</span></button>
+      <button type="button" class="navitem" data-pid="sh-nav-products"><svg class="icon" viewBox="0 0 24 24"><path d="M3 8h18l-2 12H5zM8 8V5h8v3"/></svg><span class="nav-label" data-pid="sh-label-products">Products</span></button>
+      <button type="button" class="navitem" data-pid="sh-nav-inventory"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM7 7V4h10v3M3 12h18"/></svg><span class="nav-label" data-pid="sh-label-inventory">Inventory</span><span class="navbadge" data-pid="sh-badge-inventory">4</span></button>
+      <button type="button" class="navitem" data-pid="sh-nav-customers"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg><span class="nav-label" data-pid="sh-label-customers">Customers</span></button>
+    </nav>
+    <div class="navgroup" data-pid="sh-navgroup-grow">Grow</div>
+    <nav aria-label="Grow" data-pid="sh-nav-grow">
+      <button type="button" class="navitem" data-pid="sh-nav-marketing"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11v2h4l5 4V7L7 11zM16 9c2 2 2 4 0 6"/></svg><span class="nav-label" data-pid="sh-label-marketing">Marketing</span></button>
+      <button type="button" class="navitem" data-pid="sh-nav-analytics"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-5 4 3 5-8"/></svg><span class="nav-label" data-pid="sh-label-analytics">Analytics</span></button>
+      <button type="button" class="navitem" data-pid="sh-nav-settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="nav-label" data-pid="sh-label-settings">Settings</span></button>
+    </nav>
+    <div class="sidefoot" data-pid="sh-sidebar-footer">Store status: active<br>Help center · Keyboard shortcuts</div>
+  </aside>
+  <div class="workspace" data-pid="sh-workspace">
+    <header class="topbar" data-pid="sh-header">
+      <div class="row tiny muted" data-pid="sh-breadcrumb">Store <span>/</span> Orders</div>
+      <div class="topsearch" data-pid="sh-search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search orders, products" aria-label="Search"></div>
+      <select class="select" aria-label="Store view" data-pid="sh-view-select"><option>All locations</option><option>Main store</option><option>Online store</option></select>
+      <button type="button" class="ghostbtn" data-pid="sh-notify-btn">Notifications</button>
+      <button type="button" class="primarybtn" data-modal-open="#sh-modal" data-pid="sh-add-btn">Add product</button>
+      <div class="avatar" data-pid="sh-user-avatar">MK</div>
+    </header>
+    <main class="content" data-pid="sh-content">
+      <div class="pagehead" data-pid="sh-page-head">
+        <div><h1 data-pid="sh-page-title">Store overview</h1><div class="muted tiny" data-pid="sh-page-sub">Today · Nov 27, 2026 · all locations</div></div>
+        <div class="row" data-pid="sh-head-actions"><button type="button" class="ghostbtn" data-pid="sh-export-btn">Export</button><button type="button" class="ghostbtn" data-pid="sh-customize-btn">Customize</button></div>
+      </div>
+
+      <section class="grid4" data-pid="sh-analytics-section">
+        <article class="card kpi" data-pid="sh-kpi-1"><div class="klabel" data-pid="sh-kpi1-label">Gross sales</div><div class="kvalue" data-pid="sh-kpi1-value">$86,420</div><div class="kdelta" data-pid="sh-kpi1-delta">↑ 9.6% vs last month</div></article>
+        <article class="card kpi" data-pid="sh-kpi-2"><div class="klabel" data-pid="sh-kpi2-label">Orders</div><div class="kvalue" data-pid="sh-kpi2-value">1,204</div><div class="kdelta" data-pid="sh-kpi2-delta">↑ 5.2% vs last month</div></article>
+        <article class="card kpi" data-pid="sh-kpi-3"><div class="klabel" data-pid="sh-kpi3-label">Conversion rate</div><div class="kvalue" data-pid="sh-kpi3-value">3.14%</div><div class="kdelta" data-pid="sh-kpi3-delta">↑ 0.4 pts</div></article>
+        <article class="card kpi" data-pid="sh-kpi-4"><div class="klabel" data-pid="sh-kpi4-label">Average order value</div><div class="kvalue" data-pid="sh-kpi4-value">$71.78</div><div class="kdelta" data-pid="sh-kpi4-delta">↑ 2.1% vs last month</div></article>
+      </section>
+
+      <section class="card" data-pid="sh-order-list">
+        <div class="cardhead" data-pid="sh-order-head"><h2 data-pid="sh-order-title">Orders</h2><button type="button" class="ghostbtn" data-pid="sh-order-viewall">View all orders</button></div>
+        <div class="tabs" role="tablist" data-pid="sh-order-tabs">
+          <button type="button" class="tab" data-current="true" data-tab-target="#sh-panel-open" data-pid="sh-tab-open">Open</button>
+          <button type="button" class="tab" data-tab-target="#sh-panel-unfulfilled" data-pid="sh-tab-unfulfilled">Unfulfilled</button>
+          <button type="button" class="tab" data-tab-target="#sh-panel-paid" data-pid="sh-tab-paid">Paid</button>
+          <button type="button" class="tab" data-tab-target="#sh-panel-archived" data-pid="sh-tab-archived">Archived</button>
+        </div>
+        <div class="filterrow" data-pid="sh-order-filters">
+          <button type="button" class="chip" data-current="true" data-filter-set="#sh-order-table" data-filter-value="" data-pid="sh-filter-all">All</button>
+          <button type="button" class="chip" data-filter-set="#sh-order-table" data-filter-value="unfulfilled" data-pid="sh-filter-unfulfilled">Unfulfilled</button>
+          <button type="button" class="chip" data-filter-set="#sh-order-table" data-filter-value="fulfilled" data-pid="sh-filter-fulfilled">Fulfilled</button>
+          <button type="button" class="chip" data-filter-set="#sh-order-table" data-filter-value="cancelled" data-pid="sh-filter-cancelled">Cancelled</button>
+          <input class="select" type="search" placeholder="Filter by order or customer" aria-label="Filter orders" data-pid="sh-order-filter-input">
+        </div>
+        <div class="tblwrap" data-pid="sh-order-table"><table data-pid="sh-order-grid"><thead data-pid="sh-order-thead"><tr data-pid="sh-order-hrow"><th data-pid="sh-order-th-order"><button type="button" data-sort-key="order" data-pid="sh-sort-order">Order</button></th><th data-pid="sh-order-th-date"><button type="button" data-sort-key="date" data-pid="sh-sort-date">Date</button></th><th data-pid="sh-order-th-customer">Customer</th><th data-pid="sh-order-th-total"><button type="button" data-sort-key="total" data-pid="sh-sort-total">Total</button></th><th data-pid="sh-order-th-payment">Payment</th><th data-pid="sh-order-th-fulfillment">Fulfillment</th></tr></thead><tbody data-pid="sh-order-tbody">
+          <tr data-row-status="unfulfilled" data-pid="sh-orow-1"><td data-pid="sh-o1-id">#1042</td><td data-pid="sh-o1-date">Nov 27, 2026</td><td data-pid="sh-o1-customer">Maya Patel</td><td class="money" data-pid="sh-o1-total">$148.00</td><td><span class="pill ok" data-pid="sh-o1-payment">Paid</span></td><td><span class="pill warn" data-pid="sh-o1-fulfillment">Unfulfilled</span></td></tr>
+          <tr data-row-status="fulfilled" data-pid="sh-orow-2"><td data-pid="sh-o2-id">#1041</td><td data-pid="sh-o2-date">Nov 26, 2026</td><td data-pid="sh-o2-customer">Theo Kim</td><td class="money" data-pid="sh-o2-total">$92.50</td><td><span class="pill ok" data-pid="sh-o2-payment">Paid</span></td><td><span class="pill ok" data-pid="sh-o2-fulfillment">Fulfilled</span></td></tr>
+          <tr data-row-status="unfulfilled" data-pid="sh-orow-3"><td data-pid="sh-o3-id">#1040</td><td data-pid="sh-o3-date">Nov 26, 2026</td><td data-pid="sh-o3-customer">Nora Reed</td><td class="money" data-pid="sh-o3-total">$310.75</td><td><span class="pill warn" data-pid="sh-o3-payment">Pending</span></td><td><span class="pill warn" data-pid="sh-o3-fulfillment">Unfulfilled</span></td></tr>
+          <tr data-row-status="fulfilled" data-pid="sh-orow-4"><td data-pid="sh-o4-id">#1039</td><td data-pid="sh-o4-date">Nov 25, 2026</td><td data-pid="sh-o4-customer">Jordan Silva</td><td class="money" data-pid="sh-o4-total">$75.20</td><td><span class="pill ok" data-pid="sh-o4-payment">Paid</span></td><td><span class="pill ok" data-pid="sh-o4-fulfillment">Fulfilled</span></td></tr>
+          <tr data-row-status="cancelled" data-pid="sh-orow-5"><td data-pid="sh-o5-id">#1038</td><td data-pid="sh-o5-date">Nov 24, 2026</td><td data-pid="sh-o5-customer">Elena Brooks</td><td class="money" data-pid="sh-o5-total">$204.00</td><td><span class="pill bad" data-pid="sh-o5-payment">Refunded</span></td><td><span class="pill bad" data-pid="sh-o5-fulfillment">Cancelled</span></td></tr>
+          <tr data-row-status="fulfilled" data-pid="sh-orow-6"><td data-pid="sh-o6-id">#1037</td><td data-pid="sh-o6-date">Nov 24, 2026</td><td data-pid="sh-o6-customer">Daniel Kim</td><td class="money" data-pid="sh-o6-total">$58.40</td><td><span class="pill ok" data-pid="sh-o6-payment">Paid</span></td><td><span class="pill ok" data-pid="sh-o6-fulfillment">Fulfilled</span></td></tr>
+        </tbody></table></div>
+        <div class="pager" data-pid="sh-order-pager"><button type="button" data-pid="sh-page-prev">Previous</button><button type="button" data-current="true" data-pid="sh-page-1">1</button><button type="button" data-pid="sh-page-2">2</button><button type="button" data-pid="sh-page-next">Next</button></div>
+      </section>
+
+      <div class="dual">
+        <section class="card" data-pid="sh-product-list">
+          <div class="cardhead" data-pid="sh-product-head"><h2 data-pid="sh-product-title">Products</h2><button type="button" class="ghostbtn" data-modal-open="#sh-modal" data-pid="sh-product-add">Add product</button></div>
+          <div class="filterrow" data-pid="sh-product-filters"><button type="button" class="chip" data-current="true" data-pid="sh-product-filter-active">Active</button><button type="button" class="chip" data-pid="sh-product-filter-draft">Draft</button><button type="button" class="chip" data-pid="sh-product-filter-archived">Archived</button></div>
+          <div class="tblwrap" data-pid="sh-product-wrap"><table data-pid="sh-product-grid"><thead data-pid="sh-product-thead"><tr data-pid="sh-product-hrow"><th data-pid="sh-product-th-name"><button type="button" data-sort-key="name" data-pid="sh-sort-product-name">Product</button></th><th data-pid="sh-product-th-sku">SKU</th><th data-pid="sh-product-th-price"><button type="button" data-sort-key="price" data-pid="sh-sort-price">Price</button></th><th data-pid="sh-product-th-status">Status</th></tr></thead><tbody data-pid="sh-product-tbody">
+            <tr data-pid="sh-prow-1"><td data-pid="sh-p1-name">Everyday notebook</td><td data-pid="sh-p1-sku">NB-001</td><td class="money" data-pid="sh-p1-price">$18.00</td><td><span class="pill ok" data-pid="sh-p1-status">Active</span></td></tr>
+            <tr data-pid="sh-prow-2"><td data-pid="sh-p2-name">Canvas tote</td><td data-pid="sh-p2-sku">CT-014</td><td class="money" data-pid="sh-p2-price">$34.00</td><td><span class="pill ok" data-pid="sh-p2-status">Active</span></td></tr>
+            <tr data-pid="sh-prow-3"><td data-pid="sh-p3-name">Ceramic mug</td><td data-pid="sh-p3-sku">CM-022</td><td class="money" data-pid="sh-p3-price">$22.50</td><td><span class="pill warn" data-pid="sh-p3-status">Draft</span></td></tr>
+            <tr data-pid="sh-prow-4"><td data-pid="sh-p4-name">Desk organizer</td><td data-pid="sh-p4-sku">DO-009</td><td class="money" data-pid="sh-p4-price">$46.00</td><td><span class="pill ok" data-pid="sh-p4-status">Active</span></td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="card" data-pid="sh-inventory-status">
+          <div class="cardhead" data-pid="sh-inventory-head"><h2 data-pid="sh-inventory-title">Inventory status</h2><span class="pill warn" data-pid="sh-inventory-alert">4 low</span></div>
+          <div class="stockrow" data-pid="sh-stock-1"><span class="stockname" data-pid="sh-stock1-name">Everyday notebook</span><span class="stocktrack" data-pid="sh-stock1-track"><i style="width:82%" data-pid="sh-stock1-fill"></i></span><span class="tiny" data-pid="sh-stock1-count">164 in stock</span></div>
+          <div class="stockrow" data-pid="sh-stock-2"><span class="stockname" data-pid="sh-stock2-name">Canvas tote</span><span class="stocktrack" data-pid="sh-stock2-track"><i class="low" style="width:18%" data-pid="sh-stock2-fill"></i></span><span class="tiny" data-pid="sh-stock2-count">9 in stock</span></div>
+          <div class="stockrow" data-pid="sh-stock-3"><span class="stockname" data-pid="sh-stock3-name">Ceramic mug</span><span class="stocktrack" data-pid="sh-stock3-track"><i class="low" style="width:11%" data-pid="sh-stock3-fill"></i></span><span class="tiny" data-pid="sh-stock3-count">6 in stock</span></div>
+          <div class="stockrow" data-pid="sh-stock-4"><span class="stockname" data-pid="sh-stock4-name">Desk organizer</span><span class="stocktrack" data-pid="sh-stock4-track"><i style="width:64%" data-pid="sh-stock4-fill"></i></span><span class="tiny" data-pid="sh-stock4-count">48 in stock</span></div>
+          <div class="stockrow" data-pid="sh-stock-5"><span class="stockname" data-pid="sh-stock5-name">Linen planner</span><span class="stocktrack" data-pid="sh-stock5-track"><i style="width:45%" data-pid="sh-stock5-fill"></i></span><span class="tiny" data-pid="sh-stock5-count">31 in stock</span></div>
+        </section>
+      </div>
+
+      <div class="dual">
+        <section class="card" data-pid="sh-marketing-section">
+          <div class="cardhead" data-pid="sh-marketing-head"><h2 data-pid="sh-marketing-title">Marketing</h2><button type="button" class="ghostbtn" data-modal-open="#sh-modal" data-pid="sh-campaign-new">New campaign</button></div>
+          <div class="campaign" data-pid="sh-campaign-1"><div class="spread" data-pid="sh-campaign1-head"><h4 data-pid="sh-campaign1-name">Autumn welcome email</h4><span class="pill ok" data-pid="sh-campaign1-status">Active</span></div><p data-pid="sh-campaign1-desc">Sent 4,200 recipients · 28% open rate · started Nov 12</p><div class="row" data-pid="sh-campaign1-actions"><button type="button" class="ghostbtn" data-pid="sh-campaign1-view">View report</button><button type="button" class="ghostbtn" data-pid="sh-campaign1-pause">Pause</button></div></div>
+          <div class="campaign" data-pid="sh-campaign-2"><div class="spread" data-pid="sh-campaign2-head"><h4 data-pid="sh-campaign2-name">Weekend discount code</h4><span class="pill warn" data-pid="sh-campaign2-status">Scheduled</span></div><p data-pid="sh-campaign2-desc">Starts Nov 29 · 15% off selected collections</p><div class="row" data-pid="sh-campaign2-actions"><button type="button" class="ghostbtn" data-pid="sh-campaign2-edit">Edit</button><button type="button" class="ghostbtn" data-pid="sh-campaign2-preview">Preview</button></div></div>
+          <div class="campaign" data-pid="sh-campaign-3"><div class="spread" data-pid="sh-campaign3-head"><h4 data-pid="sh-campaign3-name">Restock announcement</h4><span class="pill" data-pid="sh-campaign3-status">Draft</span></div><p data-pid="sh-campaign3-desc">Audience: returning customers · not sent yet</p><div class="row" data-pid="sh-campaign3-actions"><button type="button" class="ghostbtn" data-pid="sh-campaign3-edit">Edit</button><button type="button" class="ghostbtn" data-pid="sh-campaign3-send">Send test</button></div></div>
+        </section>
+        <section class="card" data-pid="sh-analytics-report">
+          <div class="cardhead" data-pid="sh-report-head"><h2 data-pid="sh-report-title">Analytics report</h2><select class="select" aria-label="Report period" data-pid="sh-report-period"><option>Last 30 days</option><option>Last 90 days</option></select></div>
+          <div class="bars" data-pid="sh-report-bars"><i style="height:38%" data-pid="sh-report-bar-1"></i><i style="height:52%" data-pid="sh-report-bar-2"></i><i style="height:44%" data-pid="sh-report-bar-3"></i><i style="height:68%" data-pid="sh-report-bar-4"></i><i style="height:59%" data-pid="sh-report-bar-5"></i><i style="height:83%" data-pid="sh-report-bar-6"></i><i style="height:72%" data-pid="sh-report-bar-7"></i><i style="height:91%" data-pid="sh-report-bar-8"></i><i style="height:66%" data-pid="sh-report-bar-9"></i><i style="height:78%" data-pid="sh-report-bar-10"></i></div>
+          <div class="tiny muted" style="margin-top:8px" data-pid="sh-report-note">Sessions by week · compare with previous period</div>
+          <div class="formgrid" style="margin-top:12px" data-pid="sh-report-stats"><div class="tiny" data-pid="sh-report-stat-1">Sessions <b data-pid="sh-report-value-1">38,204</b></div><div class="tiny" data-pid="sh-report-stat-2">Bounce rate <b data-pid="sh-report-value-2">41.2%</b></div><div class="tiny" data-pid="sh-report-stat-3">New customers <b data-pid="sh-report-value-3">612</b></div><div class="tiny" data-pid="sh-report-stat-4">Returning <b data-pid="sh-report-value-4">1,082</b></div></div>
+        </section>
+      </div>
+
+      <section class="card" data-pid="sh-settings">
+        <div class="cardhead" data-pid="sh-settings-head"><h2 data-pid="sh-settings-title">Settings</h2><button type="button" class="primarybtn" data-pid="sh-settings-save">Save changes</button></div>
+        <form data-pid="sh-settings-form">
+          <div class="formgrid" data-pid="sh-settings-grid">
+            <label class="field" data-pid="sh-field-store">Store name<input type="text" value="Orchard Supply" data-pid="sh-input-store"></label>
+            <label class="field" data-pid="sh-field-currency">Currency<select data-pid="sh-select-currency"><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — Pound</option></select></label>
+            <label class="field" data-pid="sh-field-timezone">Time zone<select data-pid="sh-select-timezone"><option>(GMT-06:00) Central Time</option><option>(GMT-08:00) Pacific Time</option></select></label>
+            <label class="field" data-pid="sh-field-email">Notification email<input type="email" value="ops@orchard.example" data-pid="sh-input-email"></label>
+          </div>
+          <div class="row" style="margin-top:12px;gap:20px" data-pid="sh-settings-toggles"><label class="toggle" data-on data-pid="sh-toggle-orders"><i></i>Order notifications</label><label class="toggle" data-pid="sh-toggle-stock"><i></i>Low stock alerts</label><label class="toggle" data-on data-pid="sh-toggle-marketing"><i></i>Marketing emails</label></div>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="sh-modal" data-pid="sh-modal" role="dialog" aria-modal="true" aria-label="Add product">
+  <div class="modalbox" data-pid="sh-modal-box">
+    <div class="spread" data-pid="sh-modal-head"><h2 data-pid="sh-modal-title">Add a product</h2><button type="button" class="ghostbtn" data-modal-close data-pid="sh-modal-close">Close</button></div>
+    <p class="muted tiny" data-pid="sh-modal-desc">Prototype form with placeholder values.</p>
+    <form data-pid="sh-add-form">
+      <div class="formgrid" data-pid="sh-add-grid">
+        <label class="field" data-pid="sh-add-field-name">Title<input type="text" placeholder="Product title" data-pid="sh-add-input-name"></label>
+        <label class="field" data-pid="sh-add-field-sku">SKU<input type="text" placeholder="SKU-000" data-pid="sh-add-input-sku"></label>
+        <label class="field" data-pid="sh-add-field-price">Price<input type="number" placeholder="0.00" data-pid="sh-add-input-price"></label>
+        <label class="field" data-pid="sh-add-field-qty">Quantity<input type="number" placeholder="0" data-pid="sh-add-input-qty"></label>
+      </div>
+      <label class="field" style="margin-top:10px" data-pid="sh-add-field-desc">Description<textarea rows="2" placeholder="Short product description" data-pid="sh-add-input-desc"></textarea></label>
+      <label class="toggle" style="margin-top:10px" data-on data-pid="sh-add-toggle-active"><i></i>Active in storefront</label>
+      <div class="modalfoot" data-pid="sh-modal-foot"><button type="button" class="ghostbtn" data-modal-close data-pid="sh-modal-cancel">Cancel</button><button type="button" class="primarybtn" data-modal-close data-pid="sh-modal-submit">Add product</button></div>
+    </form>
+  </div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换" data-pid="sh-vswitch">
+  <button type="button" data-step="-1" data-pid="sh-vprev">上一个</button>
+  <span id="variant-label">A · Sidebar layout</span>
+  <button type="button" data-step="1" data-pid="sh-vnext">下一个</button>
+</nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · Sidebar layout',B:'B · Compact rail',C:'C · Stacked views'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var el=document.getElementById('variant-label');
+    if(el) el.textContent=labels[v]||v;
+    try{var u=new URL(location.href);u.searchParams.set('variant',v);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(q)>=0?q:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector(open.getAttribute('data-modal-open'));if(m)m.classList.add('is-open');return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var box=close.closest('.modal');if(box)box.classList.remove('is-open');return;}
+    var nav=t.closest('.navitem');
+    if(nav){var all=document.querySelectorAll('.navitem');for(var j=0;j<all.length;j++)all[j].removeAttribute('data-current');nav.setAttribute('data-current','true');return;}
+    var tab=t.closest('.tab[data-tab-target]');
+    if(tab){var tabs=tab.parentNode.querySelectorAll('.tab');for(var k=0;k<tabs.length;k++)tabs[k].removeAttribute('data-current');tab.setAttribute('data-current','true');var panel=document.querySelector(tab.getAttribute('data-tab-target'));if(panel)panel.hidden=false;return;}
+    var chip=t.closest('.chip[data-filter-set]');
+    if(chip){var scope=chip.parentNode;var peers=scope.querySelectorAll('.chip');for(var n=0;n<peers.length;n++)peers[n].removeAttribute('data-current');chip.setAttribute('data-current','true');var table=document.querySelector(chip.getAttribute('data-filter-set'));if(table){var v=chip.getAttribute('data-filter-value');table.setAttribute('data-filter',v||'');var rows=table.querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++)rows[r].hidden=!!v&&rows[r].getAttribute('data-row-status')!==v;}return;}
+    var chip2=t.closest('.filterrow > .chip:not([data-filter-set])');
+    if(chip2){var sib=chip2.parentNode.querySelectorAll('.chip');for(var a=0;a<sib.length;a++)sib[a].removeAttribute('data-current');chip2.setAttribute('data-current','true');return;}
+    var sort=t.closest('button[data-sort-key]');
+    if(sort){var dir=sort.getAttribute('data-sortdir')==='asc'?'desc':'asc';sort.setAttribute('data-sortdir',dir);return;}
+    var toggle=t.closest('.toggle');
+    if(toggle){if(toggle.hasAttribute('data-on'))toggle.removeAttribute('data-on');else toggle.setAttribute('data-on','');return;}
+    var pgr=t.closest('.pager button');
+    if(pgr){var pb=pgr.parentNode.querySelectorAll('button');for(var p=0;p<pb.length;p++)pb[p].removeAttribute('data-current');pgr.setAttribute('data-current','true');}
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-shopify-admin-1"></i><i data-pid="ds-token-en-shopify-admin-2"></i><i data-pid="ds-token-en-shopify-admin-3"></i><i data-pid="ds-token-en-shopify-admin-4"></i><i data-pid="ds-token-en-shopify-admin-5"></i><i data-pid="ds-token-en-shopify-admin-6"></i><i data-pid="ds-token-en-shopify-admin-7"></i><i data-pid="ds-token-en-shopify-admin-8"></i></div></body>
+</html>

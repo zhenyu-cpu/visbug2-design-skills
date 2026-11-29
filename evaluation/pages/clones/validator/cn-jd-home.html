@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>京东首页 - 原型演示</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:13px/1.55 var(--font);color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1220px,calc(100% - 32px));margin:0 auto}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* 顶部导航 */
+.topbar{height:32px;background:#f4f7f5;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.topbar .wrap{height:100%;display:flex;align-items:center;gap:var(--s4)}
+.jd-loc{display:flex;align-items:center;gap:var(--s1);padding-right:var(--s4);border-right:1px solid #d9e3df}
+.jd-loc b{color:var(--primary)}
+.toplinks{display:flex;align-items:center;gap:var(--s4)}
+.toplinks a:hover{color:var(--primary)}
+.toplinks .login{color:var(--primary);font-weight:700}
+.toplinks .reg{margin-left:calc(-1 * var(--s3))}
+.topright{margin-left:auto;display:flex;gap:var(--s4);align-items:center}
+
+/* 搜索 */
+.searcharea{background:var(--surface);padding:var(--s5) 0 var(--s4)}
+.searcharea .wrap{display:flex;align-items:center;gap:var(--s5)}
+.jd-logo{font-size:36px;font-weight:900;color:var(--primary);letter-spacing:-2px;white-space:nowrap;line-height:1}
+.jd-logo small{display:block;font-size:9px;font-weight:600;letter-spacing:5px;color:var(--muted);margin-top:var(--s1)}
+.searchzone{flex:1;max-width:680px}
+.searchform{display:flex;height:44px;border:2px solid var(--primary);border-radius:4px;overflow:hidden}
+.searchform input{flex:1;min-width:0;border:0;outline:0;padding:0 var(--s3);font-size:14px}
+.searchform button{border:0;background:var(--primary);color:#ffffff;width:100px;font-weight:700;font-size:15px}
+.searchform button:hover{background:#e07a4f}
+.hotwords{display:flex;gap:var(--s4);margin-top:var(--s2);color:var(--muted);font-size:12px;flex-wrap:wrap}
+.hotwords a:first-child{color:var(--primary)}
+.jd-cartbox{width:120px;height:44px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;gap:var(--s2);color:var(--primary);background:#f4f7f5;flex:none}
+.navbar{border-bottom:2px solid var(--primary);background:#ffffff}
+.navbar .wrap{height:46px;display:flex;align-items:center;gap:var(--s5);overflow:hidden}
+.navbar .all{background:var(--primary);color:#ffffff;height:100%;padding:0 var(--s4);display:flex;align-items:center;gap:var(--s2);font-weight:600;flex:none}
+.navbar nav{display:flex;gap:var(--s5);align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
+.navbar nav a:hover{color:var(--primary)}
+.navbar .promo{margin-left:auto;color:var(--primary);font-weight:700;white-space:nowrap}
+
+/* 主体结构：轮播 + 侧栏 */
+.hero{display:grid;gap:var(--s3);grid-template-columns:190px minmax(0,1fr) 250px;grid-template-areas:"cats banner side";margin-top:var(--s4);align-items:stretch}
+.catmenu{grid-area:cats;background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s2) 0}
+.catmenu h3{margin:0;padding:var(--s2) var(--s3);font-size:13px;border-bottom:1px solid var(--line)}
+.catmenu ul{list-style:none;margin:0;padding:0}
+.catmenu li{padding:5px var(--s3);font-size:12px;display:flex;justify-content:space-between;gap:var(--s2);white-space:nowrap;overflow:hidden}
+.catmenu li:hover{background:var(--primary-soft);color:var(--primary)}
+.catmenu li span{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.banner{grid-area:banner;min-height:372px;border-radius:var(--radius);overflow:hidden;position:relative;background:linear-gradient(125deg,#f4f7f5 0%,#d9e3df 45%,#d9e3df 100%);display:flex;align-items:center}
+.banner-art{position:absolute;inset:0;overflow:hidden}
+.banner-art svg{width:100%;height:100%}
+.banner-copy{position:relative;z-index:2;padding:var(--s6);max-width:66%}
+.banner-kicker{display:inline-block;background:#ffffff;color:var(--primary);border-radius:var(--radius-pill);padding:3px 12px;font-size:12px;font-weight:700}
+.banner-copy h2{margin:var(--s3) 0 var(--s2);font-size:38px;line-height:1.2;letter-spacing:1px;color:#16333a}
+.banner-copy p{margin:0 0 var(--s4);font-size:14px;color:#e07a4f}
+.banner-copy button{border:0;background:var(--primary);color:#ffffff;border-radius:var(--radius-pill);padding:var(--s2) var(--s5);font-weight:700}
+.banner-dots{position:absolute;bottom:var(--s3);left:50%;transform:translateX(-50%);display:flex;gap:var(--s2);z-index:3}
+.banner-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#ffffff;padding:0}
+.banner-dots button.on{width:26px;border-radius:var(--radius-pill);background:var(--primary)}
+.banner-nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:54px;border:0;background:#16333a;color:#ffffff;font-size:20px;z-index:3}
+.banner-prev{left:0;border-radius:0 var(--radius-pill) var(--radius-pill) 0}
+.banner-next{right:0;border-radius:var(--radius-pill) 0 0 var(--radius-pill)}
+.sidepanel{grid-area:side;display:flex;flex-direction:column;gap:var(--s3)}
+.logincard{background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);text-align:center}
+.login-avatar{width:54px;height:54px;border-radius:50%;margin:0 auto var(--s2);background:linear-gradient(135deg,#d9e3df,#e07a4f);display:grid;place-items:center;color:#ffffff;font-weight:800}
+.logincard p{margin:0 0 var(--s3);color:var(--muted);font-size:12px}
+.login-btns{display:flex;gap:var(--s2)}
+.login-btns button{flex:1;border:0;border-radius:4px;padding:7px 0;font-weight:700}
+.login-btns button:first-child{background:var(--primary);color:#ffffff}
+.login-btns button:last-child{background:#ffffff;border:1px solid var(--primary);color:var(--primary)}
+.newscard{background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);flex:1}
+.newscard h4{margin:0 0 var(--s2);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:var(--s2)}
+.newscard ul{list-style:none;margin:0;padding:0}
+.newscard li{font-size:12px;padding:4px 0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.newscard li:hover{color:var(--primary)}
+.promotile{background:linear-gradient(135deg,#f4f7f5,#e3f2ef);border-radius:var(--radius);padding:var(--s3);font-size:12px;color:#5c757b;display:flex;justify-content:space-between;align-items:center}
+
+/* 分类入口 */
+.entry{background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);margin-top:var(--s3);padding:var(--s4) var(--s2);display:grid;grid-template-columns:repeat(10,1fr);gap:var(--s2)}
+.entry a{display:flex;flex-direction:column;align-items:center;gap:var(--s2);font-size:12px}
+.entry a:hover{color:var(--primary)}
+.entry-icon{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f4f7f5,#d9e3df);color:var(--primary)}
+.entry-icon svg{width:28px;height:28px}
+.entry a:nth-child(2n) .entry-icon{background:linear-gradient(135deg,#f4f7f5,#e3f2ef);color:#5c757b}
+.entry a:nth-child(3n) .entry-icon{background:linear-gradient(135deg,#f4f7f5,#d9e3df);color:#5c757b}
+
+/* 秒杀楼层 */
+.seckill{margin-top:var(--s4);background:linear-gradient(180deg,#f4f7f5,#ffffff);border:1px solid #d9e3df;border-radius:var(--radius);padding:var(--s4)}
+.sk-head{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s3)}
+.sk-title{font-size:22px;font-weight:900;color:var(--primary);margin:0;display:flex;align-items:center;gap:var(--s2)}
+.sk-title small{font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:var(--radius-pill);padding:2px 8px}
+.sk-timer{display:flex;align-items:center;gap:var(--s1);font-size:12px;color:var(--muted)}
+.sk-timer b{background:var(--ink);color:#ffffff;border-radius:3px;padding:3px 5px;font-size:13px}
+.sk-more{margin-left:auto;color:var(--primary);font-size:12px;font-weight:600}
+.sk-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3)}
+.sk-item{background:#ffffff;border:1px solid #d9e3df;border-radius:var(--radius);padding:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
+.sk-thumb{height:96px;border-radius:5px;background:linear-gradient(135deg,#f4f7f5,#d9e3df);display:grid;place-items:center;color:var(--primary)}
+.sk-thumb svg{width:54px;height:54px}
+.sk-item .t{font-size:12px;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sk-price{color:var(--primary);font-weight:800;font-size:16px}
+.sk-price del{color:var(--muted);font-weight:400;font-size:11px;margin-left:var(--s2)}
+.sk-bar{height:5px;background:#d9e3df;border-radius:var(--radius-pill);overflow:hidden}
+.sk-bar i{display:block;width:64%;height:100%;background:var(--primary)}
+
+/* 推荐楼层 */
+.floor{margin-top:var(--s4);background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.floor-head{display:flex;align-items:center;gap:var(--s4);border-bottom:1px solid var(--line);padding-bottom:var(--s3)}
+.floor-head h3{margin:0;font-size:20px}
+.floor-tabs{display:flex;gap:var(--s2)}
+.floor-tabs a{padding:4px var(--s3);border-radius:var(--radius-pill);color:var(--muted)}
+.floor-tabs a.on{background:var(--primary);color:#ffffff}
+.floor-link{margin-left:auto;color:var(--muted);font-size:12px}
+.floor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.fcard{display:flex;gap:var(--s3);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s2);overflow:hidden}
+.fcard .pic{width:88px;height:88px;flex:none;border-radius:5px;background:linear-gradient(135deg,#f4f7f5,#e3f2ef);display:grid;place-items:center;color:#5c757b}
+.fcard .pic svg{width:52px;height:52px}
+.fcard .info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fcard .info b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard .info span{font-size:11px;color:var(--muted)}
+.fcard .info strong{color:var(--primary);font-size:15px}
+
+/* 商品卡片 */
+.product-section{margin-top:var(--s4);background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.product-head{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
+.product-head h3{margin:0;font-size:20px}
+.product-head span{color:var(--muted);font-size:12px}
+.product-head nav{margin-left:auto;display:flex;gap:var(--s4);font-size:12px}
+.product-head nav a.on{color:var(--primary);font-weight:700}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3)}
+.pcard{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#ffffff;transition:box-shadow .18s,transform .18s}
+.pcard:hover{box-shadow:0 8px 20px #16333a;transform:translateY(-2px)}
+.pthumb{aspect-ratio:1;background:linear-gradient(135deg,#f4f7f5,#d9e3df);display:grid;place-items:center;color:#e07a4f}
+.pthumb svg{width:62%;height:62%}
+.pthumb.b{background:linear-gradient(135deg,#f4f7f5,#e3f2ef);color:#5c757b}
+.pthumb.c{background:linear-gradient(135deg,#f4f7f5,#e3f2ef);color:#5c757b}
+.pthumb.d{background:linear-gradient(135deg,#f4f7f5,#d9e3df);color:#5c757b}
+.pinfo{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.ptitle{height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
+.pprice{font-size:19px;font-weight:800;color:var(--primary)}
+.pprice small{font-size:11px;color:var(--muted);font-weight:400;margin-left:var(--s2)}
+.pmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.tag{display:inline-block;font-size:10px;color:var(--primary);background:var(--primary-soft);border-radius:2px;padding:0 4px}
+
+/* 侧边工具条 */
+.sidetool{position:fixed;right:14px;top:35%;z-index:200;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px #16333a;overflow:hidden;display:flex;flex-direction:column}
+.sidetool a{width:44px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line)}
+.sidetool a:last-child{border-bottom:0}
+.sidetool a:hover{background:var(--primary);color:#ffffff}
+.sidetool svg{width:18px;height:18px}
+
+/* 页脚 */
+.footer{margin-top:var(--s5);background:#ffffff;border-top:1px solid var(--line);padding:var(--s5) 0}
+.fcols{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4)}
+.fcol h5{margin:0 0 var(--s2);font-size:14px}
+.fcol a{display:block;color:var(--muted);font-size:12px;padding:2px 0}
+.fcopy{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:var(--s5);padding-top:var(--s4)}
+
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:var(--s2);background:#16333a;color:#ffffff;padding:var(--s2) var(--s3);border-radius:var(--radius-pill);box-shadow:0 8px 24px #16333a;font-size:12px}
+.variant-switcher button{border:0;background:#ffffff;color:#ffffff;border-radius:var(--radius-pill);padding:5px 12px}
+.variant-switcher button:hover{background:var(--primary)}
+.variant-switcher span{min-width:120px;text-align:center;white-space:nowrap}
+
+/* 结构变体 */
+html[data-variant="A"] .hero{grid-template-columns:190px minmax(0,1fr) 250px;grid-template-areas:"cats banner side"}
+html[data-variant="B"] .hero{grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"cats cats" "banner side"}
+html[data-variant="B"] .catmenu ul{display:flex;overflow-x:auto;gap:var(--s4)}
+html[data-variant="B"] .catmenu li{padding:6px 0;flex-direction:column;gap:0}
+html[data-variant="B"] .catmenu li span{display:none}
+html[data-variant="B"] .catmenu h3{display:none}
+html[data-variant="B"] .sk-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-variant="B"] .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-variant="B"] .entry{grid-template-columns:repeat(5,1fr)}
+html[data-variant="B"] .floor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="C"] .hero{grid-template-columns:minmax(0,1fr) 210px;grid-template-areas:"banner side" "cats cats"}
+html[data-variant="C"] .banner{min-height:400px}
+html[data-variant="C"] .banner-copy h2{font-size:46px}
+html[data-variant="C"] .catmenu ul{display:flex;flex-wrap:wrap;gap:var(--s2)}
+html[data-variant="C"] .catmenu li{border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px 10px;background:var(--paper)}
+html[data-variant="C"] .catmenu li span{display:none}
+html[data-variant="C"] .catmenu h3{display:none}
+html[data-variant="C"] .sk-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-variant="C"] .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-variant="C"] .pthumb svg{width:70%;height:70%}
+html[data-variant="C"] .fcols{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){
+ .hero,.hero[style]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"banner" "cats" "side"!important}
+ .sk-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .entry{grid-template-columns:repeat(5,1fr)}
+ .sidetool{display:none}
+}
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="jd-phone" viewBox="0 0 100 100"><rect x="32" y="12" width="36" height="76" rx="7" fill="currentColor"/><rect x="37" y="20" width="26" height="56" fill="#ffffff" opacity=".45"/></symbol><symbol id="jd-laptop" viewBox="0 0 100 100"><rect x="18" y="26" width="64" height="42" rx="4" fill="currentColor"/><path d="M10 74h80l-6-6H16z" fill="currentColor" opacity=".7"/></symbol><symbol id="jd-bag" viewBox="0 0 100 100"><rect x="22" y="34" width="56" height="52" rx="7" fill="currentColor"/><path d="M36 36V27a14 14 0 0 1 28 0v9" fill="none" stroke="currentColor" stroke-width="6"/></symbol><symbol id="jd-shirt" viewBox="0 0 100 100"><path d="M34 16 18 24 10 44l14 6 5-10v44h42V40l5 10 14-6-8-20-16-8-8 8H42z" fill="currentColor"/></symbol><symbol id="jd-fridge" viewBox="0 0 100 100"><rect x="28" y="12" width="44" height="76" rx="6" fill="currentColor"/><path d="M28 42h44" stroke="#ffffff" stroke-width="4"/><path d="M38 24v10M38 52v12" stroke="#ffffff" stroke-width="4" opacity=".8"/></symbol><symbol id="jd-cosmetic" viewBox="0 0 100 100"><rect x="36" y="36" width="28" height="48" rx="5" fill="currentColor"/><rect x="41" y="18" width="18" height="18" rx="3" fill="currentColor"/></symbol><symbol id="jd-food" viewBox="0 0 100 100"><circle cx="50" cy="52" r="34" fill="currentColor"/><circle cx="50" cy="52" r="22" fill="#ffffff" opacity=".45"/><path d="M50 18v12" stroke="#ffffff" stroke-width="4"/></symbol><symbol id="jd-book" viewBox="0 0 100 100"><rect x="22" y="18" width="56" height="64" rx="3" fill="currentColor"/><path d="M50 20v60" stroke="#ffffff" stroke-width="4" opacity=".55"/></symbol><symbol id="jd-shoe" viewBox="0 0 100 100"><path d="M12 66c10-2 18-16 24-26l11 9 9 11c13 4 23 6 32 12v9H12z" fill="currentColor"/></symbol><symbol id="jd-gift" viewBox="0 0 100 100"><rect x="18" y="42" width="64" height="42" rx="4" fill="currentColor"/><path d="M12 34h76v12H12z" fill="currentColor" opacity=".8"/><path d="M50 34v50M50 34c-20 0-24-20-10-20 8 0 10 20 10 20zm0 0c20 0 24-20 10-20-8 0-10 20-10 20z" fill="none" stroke="#ffffff" stroke-width="4"/></symbol><symbol id="jd-cart" viewBox="0 0 100 100"><path d="M14 22h14l10 44h44l10-32H36" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="46" cy="80" r="7" fill="currentColor"/><circle cx="76" cy="80" r="7" fill="currentColor"/></symbol><symbol id="jd-star" viewBox="0 0 100 100"><path d="m50 12 11 26 28 3-21 19 6 28-24-14-24 14 6-28L11 41l28-3z" fill="currentColor"/></symbol><symbol id="jd-service" viewBox="0 0 100 100"><path d="M22 54V44a28 28 0 0 1 56 0v10" fill="none" stroke="currentColor" stroke-width="8"/><rect x="16" y="50" width="16" height="28" rx="6" fill="currentColor"/><rect x="68" y="50" width="16" height="28" rx="6" fill="currentColor"/></symbol><symbol id="jd-up" viewBox="0 0 100 100"><path d="m50 22 32 34H66v24H34V56H18z" fill="currentColor"/></symbol></svg>
+<svg class="sprite" aria-hidden="true"><symbol id="jd-head" viewBox="0 0 100 100"><path d="M25 56V46a25 25 0 0 1 50 0v10" fill="none" stroke="currentColor" stroke-width="8"/><rect x="17" y="52" width="17" height="30" rx="7" fill="currentColor"/><rect x="66" y="52" width="17" height="30" rx="7" fill="currentColor"/></symbol><symbol id="jd-cup" viewBox="0 0 100 100"><path d="M27 28h44l-5 56H32z" fill="currentColor"/><path d="M71 40h8a11 11 0 0 1 0 22h-7" fill="none" stroke="currentColor" stroke-width="7"/></symbol></svg>
+
+<header class="topbar" data-pid="jd-topbar"><div class="wrap">
+  <span class="jd-loc" data-pid="jd-location">送至：<b>北京朝阳区</b></span>
+  <div class="toplinks" data-pid="jd-toplinks">
+    <a href="#" class="login" data-pid="jd-login-link" style="font-weight: 800; position: relative; top: 1px;">你好，请登录</a><a href="#" class="reg" data-pid="jd-reg-link" style="font-weight: 500;">免费注册 ·</a>
+    <a href="#" data-pid="jd-top-order">我的订单</a><a href="#" data-pid="jd-top-mine">我的京东</a><a href="#" data-pid="jd-top-vip">京东会员</a><a href="#" data-pid="jd-top-buy">企业采购</a><a href="#" data-pid="jd-top-service">客户服务</a>
+  </div>
+  <div class="topright" data-pid="jd-topright"><a href="#" data-pid="jd-top-phone">手机京东</a><a href="#" data-pid="jd-top-site">网站导航</a></div>
+</div></header>
+
+<section class="searcharea" data-pid="jd-search-area"><div class="wrap">
+  <div class="jd-logo" data-pid="jd-logo">京东<small>JD.COM</small></div>
+  <div class="searchzone">
+    <form class="searchform" data-pid="jd-search-form" style="border-color: #0b6e75;" onsubmit="return false">
+      <input type="text" value="夏季清凉好物" aria-label="搜索商品" data-pid="jd-search-input">
+      <button type="submit" data-pid="jd-search-btn">搜索</button>
+    </form>
+    <div class="hotwords" data-pid="jd-hotwords"><a href="#" data-pid="jd-hot-1">空调</a><a href="#" data-pid="jd-hot-2">蓝牙耳机</a><a href="#" data-pid="jd-hot-3">防晒霜</a><a href="#" data-pid="jd-hot-4">露营装备</a><a href="#" data-pid="jd-hot-5">学生电脑</a></div>
+  </div>
+  <a href="#" class="jd-cartbox" data-pid="jd-cart-box"><svg width="22" height="22" aria-hidden="true"><use href="#jd-cart"/></svg> 我的购物车 <b>3</b></a>
+</div></section>
+
+<nav class="navbar" data-pid="jd-navbar"><div class="wrap">
+  <span class="all" data-pid="jd-nav-all">☰ 全部商品分类</span>
+  <nav data-pid="jd-navlinks"><a href="#" data-pid="jd-nav-1">秒杀</a><a href="#" data-pid="jd-nav-2">优惠券</a><a href="#" data-pid="jd-nav-3">PLUS 会员</a><a href="#" data-pid="jd-nav-4">品牌闪购</a><a href="#" data-pid="jd-nav-5">京东超市</a><a href="#" data-pid="jd-nav-6">京东生鲜</a><a href="#" data-pid="jd-nav-7">京东国际</a><a href="#" data-pid="jd-nav-8">京东金融</a></nav>
+  <span class="promo" data-pid="jd-nav-promo">新人专享 · 满 199 减 100</span>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero" data-pid="jd-hero">
+    <aside class="catmenu" data-pid="jd-catmenu"><h3>商品分类</h3><ul data-pid="jd-catlist">
+      <li data-pid="jd-cat-1">家用电器 <span>空调 电视 冰箱</span></li><li data-pid="jd-cat-2">手机 / 运营商 <span>数码 配件</span></li><li data-pid="jd-cat-3">电脑 / 办公 <span>笔记本 外设</span></li><li data-pid="jd-cat-4">家居 / 家具 <span>家纺 厨具</span></li><li data-pid="jd-cat-5">男装 / 女装 <span>童装 内衣</span></li><li data-pid="jd-cat-6">美妆 / 个护 <span>护肤 彩妆</span></li><li data-pid="jd-cat-7">女鞋 / 箱包 <span>钟表 珠宝</span></li><li data-pid="jd-cat-8">运动 / 户外 <span>健身 露营</span></li><li data-pid="jd-cat-9">食品 / 生鲜 <span>零食 饮料</span></li><li data-pid="jd-cat-10">图书 / 文娱 <span>教育 音像</span></li>
+    </ul></aside>
+    <div class="banner" data-pid="jd-banner">
+      <div class="banner-art" data-pid="jd-banner-art"><svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="660" cy="90" r="180" fill="#ffffff" opacity=".28"/><circle cx="700" cy="300" r="130" fill="#ffffff" opacity=".22"/><path d="M430 300 540 120l120 180z" fill="#ffffff" opacity=".24"/><rect x="520" y="190" width="180" height="120" rx="16" fill="#ffffff" opacity=".35"/><circle cx="600" cy="250" r="32" fill="#e07a4f" opacity=".55"/></svg></div>
+      <button class="banner-nav banner-prev" type="button" aria-label="上一张" data-pid="jd-banner-prev">‹</button>
+      <div class="banner-copy" data-pid="jd-banner-copy"><span class="banner-kicker" data-pid="jd-banner-kicker">夏日焕新季</span><h2 data-pid="jd-banner-title">清凉好物 一站购齐</h2><p data-pid="jd-banner-desc">精选爆款低至 5 折 · 领券再减 · 部分地区次日达</p><button type="button" data-pid="jd-banner-cta">立即选购</button></div>
+      <button class="banner-nav banner-next" type="button" aria-label="下一张" data-pid="jd-banner-next">›</button>
+      <div class="banner-dots" data-pid="jd-banner-dots"><button type="button" class="on" aria-label="第1张" data-pid="jd-dot-1"></button><button type="button" aria-label="第2张" data-pid="jd-dot-2"></button><button type="button" aria-label="第3张" data-pid="jd-dot-3"></button></div>
+    </div>
+    <aside class="sidepanel" data-pid="jd-sidepanel">
+      <div class="logincard" data-pid="jd-login-card"><div class="login-avatar" data-pid="jd-login-avatar">JD</div><p>Hi~ 欢迎来到京东</p><div class="login-btns" data-pid="jd-login-btns"><button type="button" data-pid="jd-login-btn">登录</button><button type="button" data-pid="jd-register-btn">注册</button></div></div>
+      <div class="newscard" data-pid="jd-news-card"><h4>京东快报</h4><ul data-pid="jd-news-list"><li data-pid="jd-news-1">暑期数码专场 爆款直降</li><li data-pid="jd-news-2">生鲜冷链次日达覆盖扩容</li><li data-pid="jd-news-3">会员日专属券限时领取</li></ul></div>
+      <div class="promotile" data-pid="jd-promo-tile"><span>白条分期<br>12 期免息</span><svg width="34" height="34" aria-hidden="true"><use href="#jd-gift"/></svg></div>
+    </aside>
+  </section>
+
+  <section class="entry" data-pid="jd-entry" aria-label="分类入口">
+    <a href="#" data-pid="jd-entry-1"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-phone"/></svg></span>手机数码</a>
+    <a href="#" data-pid="jd-entry-2"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-laptop"/></svg></span>电脑办公</a>
+    <a href="#" data-pid="jd-entry-3"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-fridge"/></svg></span>家用电器</a>
+    <a href="#" data-pid="jd-entry-4"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-shirt"/></svg></span>服饰鞋包</a>
+    <a href="#" data-pid="jd-entry-5"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-cosmetic"/></svg></span>美妆护肤</a>
+    <a href="#" data-pid="jd-entry-6"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-food"/></svg></span>食品生鲜</a>
+    <a href="#" data-pid="jd-entry-7"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-bag"/></svg></span>箱包配饰</a>
+    <a href="#" data-pid="jd-entry-8"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-shoe"/></svg></span>运动户外</a>
+    <a href="#" data-pid="jd-entry-9"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-book"/></svg></span>图书文娱</a>
+    <a href="#" data-pid="jd-entry-10"><span class="entry-icon"><svg aria-hidden="true"><use href="#jd-gift"/></svg></span>礼品卡券</a>
+  </section>
+
+  <section class="seckill" data-pid="jd-seckill">
+    <div class="sk-head" data-pid="jd-skill-head">
+      <h3 class="sk-title" data-pid="jd-skill-title">京东秒杀 <small>10:00 场</small></h3>
+      <div class="sk-timer" data-pid="jd-skill-timer">距结束 <b>02</b>:<b>36</b>:<b>18</b></div>
+      <a href="#" class="sk-more" data-pid="jd-skill-more">更多秒杀 ›</a>
+    </div>
+    <div class="sk-items" data-pid="jd-skill-items">
+      <div class="sk-item" data-pid="jd-skill-item-1"><div class="sk-thumb"><svg aria-hidden="true"><use href="#jd-phone"/></svg></div><div class="t">轻薄智能手机 8+256G 全网通</div><div class="sk-price">¥1,299 <del>¥1,899</del></div><div class="sk-bar"><i></i></div></div>
+      <div class="sk-item" data-pid="jd-skill-item-2"><div class="sk-thumb"><svg aria-hidden="true"><use href="#jd-head"/></svg></div><div class="t">无线降噪耳机 长续航运动款</div><div class="sk-price">¥299 <del>¥499</del></div><div class="sk-bar"><i style="width:78%"></i></div></div>
+      <div class="sk-item" data-pid="jd-skill-item-3"><div class="sk-thumb"><svg aria-hidden="true"><use href="#jd-cosmetic"/></svg></div><div class="t">清爽防晒套装 户外通勤两用</div><div class="sk-price">¥89 <del>¥168</del></div><div class="sk-bar"><i style="width:45%"></i></div></div>
+      <div class="sk-item" data-pid="jd-skill-item-4"><div class="sk-thumb"><svg aria-hidden="true"><use href="#jd-bag"/></svg></div><div class="t">大容量双肩背包 防泼水减负</div><div class="sk-price">¥129 <del>¥239</del></div><div class="sk-bar"><i style="width:62%"></i></div></div>
+      <div class="sk-item" data-pid="jd-skill-item-5"><div class="sk-thumb"><svg aria-hidden="true"><use href="#jd-cup"/></svg></div><div class="t">便携保温杯 316 不锈钢材质</div><div class="sk-price">¥59 <del>¥99</del></div><div class="sk-bar"><i style="width:91%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="floor" data-pid="jd-floor">
+    <div class="floor-head" data-pid="jd-floor-head"><h3 data-pid="jd-floor-title">品质好物馆</h3><div class="floor-tabs" data-pid="jd-floor-tabs"><a href="#" class="on" data-pid="jd-floor-tab-1">热门推荐</a><a href="#" data-pid="jd-floor-tab-2">新品首发</a><a href="#" data-pid="jd-floor-tab-3">口碑好物</a><a href="#" data-pid="jd-floor-tab-4">限时特惠</a></div><a href="#" class="floor-link" data-pid="jd-floor-more">查看全部 ›</a></div>
+    <div class="floor-grid" data-pid="jd-floor-grid">
+      <div class="fcard" data-pid="jd-fcard-1"><div class="pic"><svg aria-hidden="true"><use href="#jd-laptop"/></svg></div><div class="info"><b>轻薄笔记本 14 英寸</b><span>2.8K 屏 · 长续航</span><strong>¥4,299</strong><span>已有 1.2 万人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-2"><div class="pic"><svg aria-hidden="true"><use href="#jd-fridge"/></svg></div><div class="info"><b>变频风冷无霜冰箱</b><span>一级能效 · 静音</span><strong>¥2,899</strong><span>已有 8,412 人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-3"><div class="pic"><svg aria-hidden="true"><use href="#jd-cosmetic"/></svg></div><div class="info"><b>温和洁面护肤套装</b><span>补水保湿 · 不紧绷</span><strong>¥219</strong><span>已有 3.6 万人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-4"><div class="pic"><svg aria-hidden="true"><use href="#jd-food"/></svg></div><div class="info"><b>每日坚果礼盒装</b><span>新鲜直达 · 30 袋</span><strong>¥99</strong><span>已有 2.1 万人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-5"><div class="pic"><svg aria-hidden="true"><use href="#jd-shoe"/></svg></div><div class="info"><b>透气跑步鞋 减震款</b><span>轻量回弹 · 多色</span><strong>¥329</strong><span>已有 9,806 人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-6"><div class="pic"><svg aria-hidden="true"><use href="#jd-book"/></svg></div><div class="info"><b>经典名著精装套装</b><span>全六册 · 注释版</span><strong>¥158</strong><span>已有 6,320 人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-7"><div class="pic"><svg aria-hidden="true"><use href="#jd-gift"/></svg></div><div class="info"><b>创意礼品卡 多种面额</b><span>即买即用 · 电子卡</span><strong>¥200</strong><span>已有 1.8 万人评价</span></div></div>
+      <div class="fcard" data-pid="jd-fcard-8"><div class="pic"><svg aria-hidden="true"><use href="#jd-bag"/></svg></div><div class="info"><b>通勤托特包 大容量</b><span>头层牛皮 · 多隔层</span><strong>¥469</strong><span>已有 4,120 人评价</span></div></div>
+    </div>
+  </section>
+
+  <section class="product-section" data-pid="jd-products">
+    <div class="product-head" data-pid="jd-product-head"><h3 data-pid="jd-product-title">为你推荐</h3><span data-pid="jd-product-sub">根据你的浏览偏好推荐</span><nav data-pid="jd-product-nav"><a href="#" class="on" data-pid="jd-product-tab-1">综合</a><a href="#" data-pid="jd-product-tab-2">新品</a><a href="#" data-pid="jd-product-tab-3">销量</a><a href="#" data-pid="jd-product-tab-4">价格</a></nav></div>
+    <div class="product-grid" data-pid="jd-product-grid">
+      <article class="pcard" data-pid="jd-pcard-1"><div class="pthumb" data-pid="jd-pthumb-1"><svg aria-hidden="true"><use href="#jd-phone"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-1">智能手机 高清大屏 超长续航 全网通 5G</div><div class="pprice" data-pid="jd-pprice-1">¥1,899 <small>券后 ¥1,699</small></div><div class="pmeta" data-pid="jd-pmeta-1"><span>2.4万+ 评价</span><span class="tag">自营</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-2"><div class="pthumb b" data-pid="jd-pthumb-2"><svg aria-hidden="true"><use href="#jd-cosmetic"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-2">清爽控油洗面奶 温和洁面深层清洁不紧绷</div><div class="pprice" data-pid="jd-pprice-2">¥69 <small>买二送一</small></div><div class="pmeta" data-pid="jd-pmeta-2"><span>5.1万+ 评价</span><span class="tag">秒杀</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-3"><div class="pthumb c" data-pid="jd-pthumb-3"><svg aria-hidden="true"><use href="#jd-shirt"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-3">冰丝短袖衬衫男 夏季薄款宽松速干外套</div><div class="pprice" data-pid="jd-pprice-3">¥129 <small>满 199 减 100</small></div><div class="pmeta" data-pid="jd-pmeta-3"><span>8,620 评价</span><span class="tag">自营</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-4"><div class="pthumb d" data-pid="jd-pthumb-4"><svg aria-hidden="true"><use href="#jd-food"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-4">每日坚果混合装 健康零食大礼包 30 小袋</div><div class="pprice" data-pid="jd-pprice-4">¥89 <small>第 2 件半价</small></div><div class="pmeta" data-pid="jd-pmeta-4"><span>3.8万+ 评价</span><span class="tag">生鲜</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-5"><div class="pthumb" data-pid="jd-pthumb-5"><svg aria-hidden="true"><use href="#jd-bag"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-5">轻便双肩包男 大容量通勤电脑包防泼水</div><div class="pprice" data-pid="jd-pprice-5">¥159 <small>限时特惠</small></div><div class="pmeta" data-pid="jd-pmeta-5"><span>1.2万+ 评价</span><span class="tag">新品</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-6"><div class="pthumb b" data-pid="jd-pthumb-6"><svg aria-hidden="true"><use href="#jd-laptop"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-6">轻薄笔记本电脑 高性能办公学习游戏本</div><div class="pprice" data-pid="jd-pprice-6">¥4,299 <small>12 期免息</small></div><div class="pmeta" data-pid="jd-pmeta-6"><span>6,410 评价</span><span class="tag">自营</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-7"><div class="pthumb c" data-pid="jd-pthumb-7"><svg aria-hidden="true"><use href="#jd-shoe"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-7">运动跑步鞋男女同款 减震透气休闲鞋</div><div class="pprice" data-pid="jd-pprice-7">¥329 <small>券后 ¥279</small></div><div class="pmeta" data-pid="jd-pmeta-7"><span>2.7万+ 评价</span><span class="tag">爆款</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-8"><div class="pthumb d" data-pid="jd-pthumb-8"><svg aria-hidden="true"><use href="#jd-book"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-8">精装文学读物套装 经典名著全六册礼盒</div><div class="pprice" data-pid="jd-pprice-8">¥158 <small>满 100 减 20</small></div><div class="pmeta" data-pid="jd-pmeta-8"><span>9,320 评价</span><span class="tag">自营</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-9"><div class="pthumb" data-pid="jd-pthumb-9"><svg aria-hidden="true"><use href="#jd-fridge"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-9">家用变频冰箱 风冷无霜一级能效大容量</div><div class="pprice" data-pid="jd-pprice-9">¥2,899 <small>以旧换新</small></div><div class="pmeta" data-pid="jd-pmeta-9"><span>4,106 评价</span><span class="tag">自营</span></div></div></article>
+      <article class="pcard" data-pid="jd-pcard-10"><div class="pthumb b" data-pid="jd-pthumb-10"><svg aria-hidden="true"><use href="#jd-gift"/></svg></div><div class="pinfo"><div class="ptitle" data-pid="jd-ptitle-10">电子礼品卡 多面额可选 生日节日礼物</div><div class="pprice" data-pid="jd-pprice-10">¥200 <small>即买即用</small></div><div class="pmeta" data-pid="jd-pmeta-10"><span>1.8万+ 评价</span><span class="tag">卡券</span></div></div></article>
+    </div>
+  </section>
+</div>
+
+<aside class="sidetool" data-pid="jd-sidetool">
+  <a href="#" data-pid="jd-tool-cart"><svg aria-hidden="true"><use href="#jd-cart"/></svg>购物车</a>
+  <a href="#" data-pid="jd-tool-fav"><svg aria-hidden="true"><use href="#jd-star"/></svg>收藏</a>
+  <a href="#" data-pid="jd-tool-service"><svg aria-hidden="true"><use href="#jd-service"/></svg>客服</a>
+  <a href="#" data-pid="jd-tool-feedback"><svg aria-hidden="true"><use href="#jd-book"/></svg>反馈</a>
+  <a href="#" data-pid="jd-tool-top"><svg aria-hidden="true"><use href="#jd-up"/></svg>顶部</a>
+</aside>
+
+<footer class="footer" data-pid="jd-footer"><div class="wrap">
+  <div class="fcols">
+    <div class="fcol" data-pid="jd-fcol-1"><h5>购物指南</h5><a href="#">购物流程</a><a href="#">会员介绍</a><a href="#">生活旅行</a><a href="#">常见问题</a></div>
+    <div class="fcol" data-pid="jd-fcol-2"><h5>配送方式</h5><a href="#">上门自提</a><a href="#">211 限时达</a><a href="#">配送服务查询</a><a href="#">海外配送</a></div>
+    <div class="fcol" data-pid="jd-fcol-3"><h5>支付方式</h5><a href="#">货到付款</a><a href="#">在线支付</a><a href="#">分期付款</a><a href="#">公司转账</a></div>
+    <div class="fcol" data-pid="jd-fcol-4"><h5>售后服务</h5><a href="#">售后政策</a><a href="#">价格保护</a><a href="#">退款说明</a><a href="#">返修/退换货</a></div>
+    <div class="fcol" data-pid="jd-fcol-5"><h5>特色服务</h5><a href="#">夺宝岛</a><a href="#">DIY 装机</a><a href="#">京东卡</a><a href="#">京东 E 卡</a></div>
+  </div>
+  <div class="fcopy" data-pid="jd-copyright">原型演示页面 · 占位内容 · 仅用于界面结构验证</div>
+</div></footer>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · 三栏首页</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · 三栏首页',B:'B · 分类横排',C:'C · 横幅焦点'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var label=document.getElementById('variant-label');
+    if(label) label.textContent=labels[v]||v;
+    var p=new URLSearchParams(location.search);
+    p.set('variant',v);
+    history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);
+  }
+  var initial=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial)>=0?initial:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-jd-home-1"></i><i data-pid="ds-token-cn-jd-home-2"></i><i data-pid="ds-token-cn-jd-home-3"></i><i data-pid="ds-token-cn-jd-home-4"></i><i data-pid="ds-token-cn-jd-home-5"></i><i data-pid="ds-token-cn-jd-home-6"></i><i data-pid="ds-token-cn-jd-home-7"></i><i data-pid="ds-token-cn-jd-home-8"></i></div></body>
+</html>

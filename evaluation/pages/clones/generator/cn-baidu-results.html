@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜索结果页 - 原型演示</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:13px/1.6 var(--font);color:var(--ink);background:var(--surface)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+
+/* 搜索框 */
+.utility{height:30px;background:#f4f7f5;border-bottom:1px solid #f4f7f5;color:var(--muted);font-size:12px}
+.utility .wrap{height:100%;display:flex;align-items:center;justify-content:flex-end;gap:var(--s4)}
+.utility a:hover{color:var(--accent)}
+.head{padding:var(--s5) 0 var(--s3)}
+.head .wrap{display:flex;align-items:flex-start;gap:var(--s5)}
+.bd-logo{font-size:34px;font-weight:900;color:var(--accent);letter-spacing:-1px;line-height:48px;white-space:nowrap}
+.bd-logo small{font-size:11px;font-weight:600;color:var(--primary);margin-left:var(--s2);letter-spacing:2px;vertical-align:middle}
+.searchcol{flex:1;max-width:720px}
+.searchform{height:46px;border:2px solid var(--accent);border-radius:10px;display:flex;align-items:center;background:#ffffff;overflow:hidden}
+.searchform input{flex:1;min-width:0;border:0;outline:0;padding:0 var(--s3);font-size:15px}
+.iconbtn{border:0;background:transparent;color:var(--muted);padding:0 var(--s2);display:grid;place-items:center}
+.iconbtn:hover{color:var(--accent)}
+.iconbtn svg{width:19px;height:19px}
+.searchbtn{height:100%;border:0;background:var(--accent);color:#ffffff;font-size:15px;font-weight:700;padding:0 var(--s5)}
+.searchbtn:hover{background:#0b6e75}
+.hotquery{display:flex;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s2);color:var(--muted);font-size:12px}
+.hotquery a:first-child{color:var(--primary)}
+.hotquery a:hover{color:var(--accent)}
+.head-side{width:170px;display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);height:48px;color:var(--muted);font-size:12px}
+.head-side button{border:1px solid var(--line);background:#ffffff;border-radius:var(--radius-pill);padding:6px 12px}
+
+/* 导航标签 */
+.tabs{border-bottom:1px solid var(--line)}
+.tabs .wrap{height:48px;display:flex;align-items:center;gap:var(--s5)}
+.tabs a{font-size:14px;height:100%;display:flex;align-items:center;border-bottom:3px solid transparent;padding:0 2px;color:#16333a}
+.tabs a.on{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.tab-tools{margin-left:auto;display:flex;gap:var(--s4);align-items:center;color:var(--muted);font-size:12px}
+
+/* 结果布局 */
+.layout{display:grid;grid-template-columns:minmax(0,720px) 340px;grid-template-areas:"results knowledge";gap:var(--s6);padding:var(--s5) 0 var(--s6);align-items:start}
+.results{grid-area:results;min-width:0}
+.resultcount{color:var(--muted);font-size:12px;margin-bottom:var(--s4)}
+.result{padding-bottom:var(--s5);margin-bottom:var(--s4);border-bottom:1px solid #f4f7f5}
+.result:last-child{border-bottom:0}
+.rtitle{font-size:18px;line-height:1.4;color:#0b6e75;font-weight:600;margin:0 0 var(--s2)}
+.rtitle:hover{text-decoration:underline}
+.rtitle em{font-style:normal;color:var(--primary)}
+.rsource{display:flex;align-items:center;gap:var(--s2);font-size:12px;color:#0b6e75;margin-bottom:var(--s2)}
+.rsource .favicon{width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:#0b6e75;font-size:10px;font-weight:800}
+.rsource span{color:var(--muted)}
+.rsnippet{font-size:13px;color:#16333a;line-height:1.75}
+.rsnippet em{font-style:normal;color:var(--primary)}
+.rmeta{display:flex;gap:var(--s4);margin-top:var(--s2);font-size:12px;color:var(--muted)}
+.rmeta a{color:var(--accent)}
+.adflag{border:1px solid #d9e3df;color:var(--muted);border-radius:3px;padding:0 4px;font-size:10px;margin-left:var(--s2);font-weight:400}
+.sitelinks{display:flex;gap:var(--s4);margin-top:var(--s2);font-size:12px;color:var(--accent);flex-wrap:wrap}
+.richitem{display:flex;gap:var(--s4);align-items:stretch}
+.richthumb{width:150px;height:92px;flex:none;border-radius:var(--radius);background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:#5c757b;position:relative;overflow:hidden}
+.richthumb svg{width:46px;height:46px}
+.richthumb span{position:absolute;right:var(--s1);bottom:var(--s1);background:#16333a;color:#ffffff;font-size:10px;padding:1px 4px;border-radius:3px}
+
+/* 知识卡片 */
+.knowledge{grid-area:knowledge;background:#ffffff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 20px #16333a;overflow:hidden;position:sticky;top:var(--s4)}
+.k-head{padding:var(--s4);display:flex;gap:var(--s3);align-items:center;border-bottom:1px solid var(--line)}
+.k-avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:#0b6e75;font-size:22px;font-weight:800;flex:none}
+.k-head h3{margin:0;font-size:19px}
+.k-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.k-tabs{display:flex;border-bottom:1px solid var(--line)}
+.k-tabs a{flex:1;text-align:center;padding:var(--s2) 0;font-size:12px;color:var(--muted);border-bottom:2px solid transparent}
+.k-tabs a.on{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+.k-body{padding:var(--s4)}
+.k-desc{font-size:13px;line-height:1.8;color:#16333a;margin:0 0 var(--s3)}
+.k-attrs{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2);background:#f4f7f5;border-radius:var(--radius);padding:var(--s3);font-size:12px}
+.k-attrs div{display:flex;flex-direction:column;gap:2px}
+.k-attrs b{color:var(--ink);font-weight:600}
+.k-attrs span{color:var(--muted)}
+.k-chart{margin-top:var(--s3);border-top:1px solid var(--line);padding-top:var(--s3)}
+.k-chart h4{margin:0 0 var(--s2);font-size:13px}
+.k-chart svg{width:100%;height:92px;display:block}
+.k-related{margin-top:var(--s3);border-top:1px solid var(--line);padding-top:var(--s3)}
+.k-related h4{margin:0 0 var(--s2);font-size:13px}
+.k-related a{display:block;color:var(--accent);font-size:12px;padding:3px 0}
+.k-actions{display:flex;gap:var(--s2);padding:0 var(--s4) var(--s4)}
+.k-actions button{flex:1;border:1px solid var(--line);background:#ffffff;border-radius:var(--radius-pill);padding:6px 0;font-size:12px;color:var(--muted)}
+.k-actions button:first-child{border-color:var(--accent);color:var(--accent)}
+
+/* 相关搜索 */
+.related{background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);margin-top:var(--s4)}
+.related h3{margin:0 0 var(--s3);font-size:16px}
+.related .chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.related a{border:1px solid var(--line);background:#f4f7f5;border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;color:#0b6e75}
+.related a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 分页 */
+.pager{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s5);flex-wrap:wrap}
+.pager a,.pager button{border:1px solid var(--line);border-radius:5px;min-width:36px;height:36px;padding:0 var(--s2);display:grid;place-items:center;color:#0b6e75;background:#ffffff}
+.pager a.cur{background:var(--accent);border-color:var(--accent);color:#ffffff;font-weight:700}
+.pager input{width:52px;height:36px;border:1px solid var(--line);border-radius:5px;text-align:center;outline:0}
+.pager .pnote{color:var(--muted);font-size:12px;margin-left:var(--s2)}
+
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:var(--s2);background:#16333a;color:#ffffff;padding:var(--s2) var(--s3);border-radius:var(--radius-pill);box-shadow:0 8px 24px #16333a;font-size:12px}
+.variant-switcher button{border:0;background:#ffffff;color:#ffffff;border-radius:var(--radius-pill);padding:5px 12px}
+.variant-switcher button:hover{background:var(--accent)}
+.variant-switcher span{min-width:120px;text-align:center;white-space:nowrap}
+
+/* 结构变体 */
+html[data-variant="A"] .layout{grid-template-columns:minmax(0,720px) 340px;grid-template-areas:"results knowledge"}
+html[data-variant="B"] .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"knowledge" "results";gap:var(--s4)}
+html[data-variant="B"] .knowledge{position:static;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-areas:"head tabs" "body body" "actions actions"}
+html[data-variant="B"] .k-head{grid-area:head;border-bottom:0}
+html[data-variant="B"] .k-tabs{grid-area:tabs;border-bottom:0;align-items:center}
+html[data-variant="B"] .k-body{grid-area:body;display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s4)}
+html[data-variant="B"] .k-desc{grid-column:1/-1}
+html[data-variant="B"] .k-chart,html[data-variant="B"] .k-related{margin-top:0;border-top:0;padding-top:0}
+html[data-variant="B"] .k-actions{grid-area:actions;padding-top:0}
+html[data-variant="B"] .related .chips{display:grid;grid-template-columns:repeat(4,1fr)}
+html[data-variant="B"] .rtitle{font-size:20px}
+html[data-variant="C"] .layout{grid-template-columns:300px minmax(0,1fr);grid-template-areas:"knowledge results"}
+html[data-variant="C"] .knowledge{position:static}
+html[data-variant="C"] .resultcount{display:none}
+html[data-variant="C"] .result{border-bottom:1px dashed var(--line);padding-bottom:var(--s4)}
+html[data-variant="C"] .rtitle{font-size:16px}
+html[data-variant="C"] .richitem{flex-direction:column}
+html[data-variant="C"] .richthumb{width:100%;height:150px}
+html[data-variant="C"] .related .chips{display:grid;grid-template-columns:repeat(2,1fr)}
+html[data-variant="C"] .head .wrap{flex-wrap:wrap;gap:var(--s3)}
+html[data-variant="C"] .head-side{display:none}
+@media(max-width:980px){
+ .layout,.layout[style]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"knowledge" "results"!important}
+ .knowledge{position:static}
+ .head-side{display:none}
+}
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="bd-search" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="currentColor" stroke-width="8"/><path d="m62 62 24 24" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></symbol><symbol id="bd-camera" viewBox="0 0 100 100"><rect x="12" y="28" width="76" height="54" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="55" r="15" fill="none" stroke="currentColor" stroke-width="7"/><path d="M32 28l6-10h24l6 10" fill="none" stroke="currentColor" stroke-width="7"/></symbol><symbol id="bd-mic" viewBox="0 0 100 100"><rect x="38" y="12" width="24" height="48" rx="12" fill="none" stroke="currentColor" stroke-width="7"/><path d="M24 50a26 26 0 0 0 52 0M50 76v12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol><symbol id="bd-play" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="currentColor" opacity=".85"/><path d="m42 32 28 18-28 18z" fill="#ffffff"/></symbol><symbol id="bd-gear" viewBox="0 0 100 100"><circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="7"/><path d="M50 10v12M50 78v12M10 50h12M78 50h12M22 22l9 9M69 69l9 9M78 22l-9 9M31 69l-9 9" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol></svg>
+
+<div class="utility" data-pid="bd-utility"><div class="wrap"><a href="#" data-pid="bd-util-news">新闻</a><a href="#" data-pid="bd-util-video">视频</a><a href="#" data-pid="bd-util-map">地图</a><a href="#" data-pid="bd-util-library">文库</a><a href="#" data-pid="bd-util-login">登录</a><a href="#" data-pid="bd-util-setting">设置</a></div></div>
+
+<header class="head" data-pid="bd-search-area"><div class="wrap">
+  <div class="bd-logo" data-pid="bd-logo">搜索<small>SEARCH</small></div>
+  <div class="searchcol">
+    <form class="searchform" data-pid="bd-search-form" onsubmit="return false">
+      <input type="text" value="夏季旅行目的地推荐" aria-label="搜索关键词" data-pid="bd-search-input">
+      <button type="button" class="iconbtn" aria-label="按图搜索" data-pid="bd-camera-btn"><svg aria-hidden="true"><use href="#bd-camera"/></svg></button>
+      <button type="button" class="iconbtn" aria-label="语音搜索" data-pid="bd-mic-btn"><svg aria-hidden="true"><use href="#bd-mic"/></svg></button>
+      <button type="submit" class="searchbtn" data-pid="bd-search-btn">搜索一下</button>
+    </form>
+    <div class="hotquery" data-pid="bd-hotqueries"><a href="#" data-pid="bd-hot-1">避暑旅游城市</a><a href="#" data-pid="bd-hot-2">海边度假攻略</a><a href="#" data-pid="bd-hot-3">高铁票预订</a><a href="#" data-pid="bd-hot-4">亲子露营地</a><a href="#" data-pid="bd-hot-5">机票特价查询</a></div>
+  </div>
+  <div class="head-side" data-pid="bd-head-side"><button type="button" data-pid="bd-btn-advanced">高级搜索</button><button type="button" data-pid="bd-btn-preference">偏好设置</button></div>
+</div></header>
+
+<nav class="tabs" data-pid="bd-nav-tabs"><div class="wrap">
+  <a href="#" class="on" data-pid="bd-tab-1">网页</a><a href="#" data-pid="bd-tab-2">图片</a><a href="#" data-pid="bd-tab-3">视频</a><a href="#" data-pid="bd-tab-4">资讯</a><a href="#" data-pid="bd-tab-5">地图</a><a href="#" data-pid="bd-tab-6">文库</a><a href="#" data-pid="bd-tab-7">贴吧</a><a href="#" data-pid="bd-tab-8">更多</a>
+  <div class="tab-tools" data-pid="bd-tab-tools"><span data-pid="bd-time-filter">时间：全部</span><span data-pid="bd-result-filter">筛选条件</span><svg width="16" height="16" aria-hidden="true"><use href="#bd-gear"/></svg></div>
+</div></nav>
+
+<div class="wrap layout">
+  <section class="results" data-pid="bd-results">
+    <div class="resultcount" data-pid="bd-result-count">找到相关结果约 12,800,000 个 · 用时 0.32 秒</div>
+
+    <article class="result" data-pid="bd-result-1"><h3 class="rtitle" data-pid="bd-title-1">2026 <em>夏季旅行目的地</em>推荐：十条值得收藏的清凉路线</h3><div class="rsource" data-pid="bd-source-1"><span class="favicon">旅</span>旅行参考网 <span>· 2026-06-18 · 官方认证</span></div><div class="rsnippet" data-pid="bd-snippet-1">炎炎夏日适合去哪里？本文整理了避暑山地、滨海小城与草原徒步三条主题线路，包含交通、住宿预算与当地美食建议，适合周末短途及亲子出行参考。</div><div class="sitelinks" data-pid="bd-sitelinks-1"><a href="#">海滨线路</a><a href="#">山地避暑</a><a href="#">亲子路线</a></div></article>
+
+    <article class="result" data-pid="bd-result-2"><h3 class="rtitle" data-pid="bd-title-2">海边度假攻略 - 露营、冲浪与日落拍摄全指南</h3><div class="rsource" data-pid="bd-source-2"><span class="favicon">游</span>城市生活指南 <span>· 2026-05-30</span></div><div class="rsnippet" data-pid="bd-snippet-2">从营地选址到潮汐查询，一份给新手的海边度假清单。建议避开周末高峰，携带防晒与轻量帐篷，并提前了解当地露营规定与安全提示。</div><div class="rmeta" data-pid="bd-meta-2"><span>相关：露营装备清单</span><a href="#">查看详情 ›</a></div></article>
+
+    <article class="result richitem" data-pid="bd-result-3"><div class="richthumb" data-pid="bd-thumb-3"><svg aria-hidden="true"><use href="#bd-play"/></svg><span>03:42</span></div><div><h3 class="rtitle" data-pid="bd-title-3">视频 · 三分钟看懂高铁沿线小城怎么玩</h3><div class="rsource" data-pid="bd-source-3"><span class="favicon">视</span>出行观察 <span>· 2026-06-02</span></div><div class="rsnippet" data-pid="bd-snippet-3">跟着镜头走一趟沿线小城：清晨的早市、午后的老街、傍晚的江边步道。视频附带完整路线地图与花费明细，方便直接照着走。</div></div></article>
+
+    <article class="result" data-pid="bd-result-4"><h3 class="rtitle" data-pid="bd-title-4">亲子露营地怎么选？五个安全又省心的地方</h3><div class="rsource" data-pid="bd-source-4"><span class="favicon">家</span>家庭周末 <span>· 2026-04-21</span></div><div class="rsnippet" data-pid="bd-snippet-4">带孩子露营最重要的是卫生、水源和应急交通。这里按城市周边两小时车程筛选了五处营地，并附上打车与医院距离等实用信息。</div><div class="rmeta" data-pid="bd-meta-4"><span>来源：家庭周末 · 1.2 万次阅读</span></div></article>
+
+    <article class="result" data-pid="bd-result-5"><h3 class="rtitle" data-pid="bd-title-5">机票特价查询技巧：提前多久订票更划算</h3><div class="rsource" data-pid="bd-source-5"><span class="favicon">航</span>出行经济观察 <span>· 2026-06-11</span></div><div class="rsnippet" data-pid="bd-snippet-5">对比多条航线后发现，错峰出发的票价通常更低。本文用图表展示了提前 15 天、30 天与 60 天订票的价格差异，并提醒留意退改规则。</div><div class="sitelinks" data-pid="bd-sitelinks-5"><a href="#">国内航线</a><a href="#">国际航线</a></div></article>
+
+    <article class="result" data-pid="bd-result-6"><h3 class="rtitle" data-pid="bd-title-6">避暑山地徒步路线推荐 <em>夏季旅行</em>必备清单<span class="adflag">广告</span></h3><div class="rsource" data-pid="bd-source-6"><span class="favicon">户</span>户外装备优选 <span>· 推广</span></div><div class="rsnippet" data-pid="bd-snippet-6">轻量冲锋衣、速干裤与防滑徒步鞋是山地线路的基础装备。页面提供装备对比表和选购建议，相关产品均来自合作商家。</div></article>
+
+    <article class="result" data-pid="bd-result-7"><h3 class="rtitle" data-pid="bd-title-7">周末两日游行程模板：城市周边怎么安排不赶路</h3><div class="rsource" data-pid="bd-source-7"><span class="favicon">周</span>周末计划 <span>· 2026-03-19</span></div><div class="rsnippet" data-pid="bd-snippet-7">把第一天留给自然风景，第二天安排古镇与市集，晚上提前返程。文中给出四套可直接套用的时间表，适合情侣与朋友结伴。</div><div class="rmeta" data-pid="bd-meta-7"><span>收藏 2,304</span><a href="#">分享</a></div></article>
+
+    <article class="result" data-pid="bd-result-8"><h3 class="rtitle" data-pid="bd-title-8">旅行预算怎么做？一份通用的支出分类表</h3><div class="rsource" data-pid="bd-source-8"><span class="favicon">财</span>生活账本 <span>· 2026-05-06</span></div><div class="rsnippet" data-pid="bd-snippet-8">交通、住宿、餐饮、门票与备用金五大类，配上简单的记账表格，就能快速估算一次旅行的总花费。附常见城市消费水平参考区间。</div></article>
+
+    <section class="related" data-pid="bd-related"><h3 data-pid="bd-related-title">相关搜索</h3><div class="chips" data-pid="bd-related-chips"><a href="#" data-pid="bd-related-1">夏季避暑好去处</a><a href="#" data-pid="bd-related-2">海边度假城市排名</a><a href="#" data-pid="bd-related-3">亲子游路线推荐</a><a href="#" data-pid="bd-related-4">高铁沿线旅游景点</a><a href="#" data-pid="bd-related-5">露营装备清单</a><a href="#" data-pid="bd-related-6">特价机票查询</a><a href="#" data-pid="bd-related-7">周末两日游攻略</a><a href="#" data-pid="bd-related-8">旅行预算表模板</a></div></section>
+
+    <nav class="pager" data-pid="bd-pagination" aria-label="分页">
+      <a href="#" data-pid="bd-page-prev">上一页</a>
+      <a href="#" class="cur" data-pid="bd-page-1">1</a><a href="#" data-pid="bd-page-2">2</a><a href="#" data-pid="bd-page-3">3</a><a href="#" data-pid="bd-page-4">4</a><a href="#" data-pid="bd-page-5">5</a><a href="#" data-pid="bd-page-6">6</a><a href="#" data-pid="bd-page-7">7</a><a href="#" data-pid="bd-page-8">8</a><a href="#" data-pid="bd-page-9">9</a><a href="#" data-pid="bd-page-10">10</a>
+      <a href="#" data-pid="bd-page-next">下一页</a>
+      <input type="text" value="1" aria-label="跳转页码" data-pid="bd-jump-page">
+      <button type="button" data-pid="bd-jump-btn">跳转</button>
+      <span class="pnote" data-pid="bd-page-note">共约 12,800 页结果</span>
+    </nav>
+  </section>
+
+  <aside class="knowledge" data-pid="bd-knowledge">
+    <div class="k-head" data-pid="bd-k-head"><div class="k-avatar" data-pid="bd-k-avatar">旅</div><div><h3 data-pid="bd-k-title">夏季旅行</h3><p data-pid="bd-k-subtitle">旅游出行 · 热门搜索词条</p></div></div>
+    <div class="k-tabs" data-pid="bd-k-tabs"><a href="#" class="on" data-pid="bd-k-tab-1">概览</a><a href="#" data-pid="bd-k-tab-2">路线</a><a href="#" data-pid="bd-k-tab-3">问答</a></div>
+    <div class="k-body" data-pid="bd-k-body">
+      <p class="k-desc" data-pid="bd-k-desc">夏季旅行通常指 6 月至 8 月期间的短途或长途出行，常见主题包括避暑、海滨度假、山地徒步与亲子露营。出行前建议关注天气、交通票价与景区预约信息。</p>
+      <div class="k-attrs" data-pid="bd-k-attrs">
+        <div><b>热门月份</b><span>7 月 - 8 月</span></div><div><b>出行时长</b><span>2 至 5 天</span></div>
+        <div><b>热门主题</b><span>避暑 / 海滨</span></div><div><b>适合人群</b><span>家庭 / 朋友</span></div>
+      </div>
+      <div class="k-chart" data-pid="bd-k-chart"><h4 data-pid="bd-k-chart-title">近 7 天搜索热度</h4><svg viewBox="0 0 280 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82H280" stroke="#e3f2ef" stroke-width="2"/><path d="M4 70L44 58 84 64 124 34 164 42 204 22 244 30 276 14" fill="none" stroke="#0b6e75" stroke-width="3"/><path d="M4 70L44 58 84 64 124 34 164 42 204 22 244 30 276 14V90H4z" fill="#0b6e75" opacity=".08"/></svg></div>
+      <div class="k-related" data-pid="bd-k-related"><h4 data-pid="bd-k-related-title">大家还在搜</h4><a href="#" data-pid="bd-k-rel-1">夏季国内旅游排行榜</a><a href="#" data-pid="bd-k-rel-2">避暑胜地十大推荐</a><a href="#" data-pid="bd-k-rel-3">海边旅行注意事项</a></div>
+    </div>
+    <div class="k-actions" data-pid="bd-k-actions"><button type="button" data-pid="bd-k-action-1">关注词条</button><button type="button" data-pid="bd-k-action-2">分享卡片</button></div>
+  </aside>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · 双栏结果</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · 双栏结果',B:'B · 宽栏概览',C:'C · 知识左置'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var label=document.getElementById('variant-label');
+    if(label) label.textContent=labels[v]||v;
+    var p=new URLSearchParams(location.search);
+    p.set('variant',v);
+    history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);
+  }
+  var initial=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial)>=0?initial:'A');
+  document.addEventListener('click',function(e){
+    var btn=e.target instanceof Element?e.target.closest('.variant-switcher button[data-step]'):null;
+    if(!btn) return;
+    var i=order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i+Number(btn.dataset.step)+order.length)%order.length]);
+    e.stopPropagation();
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-baidu-results-1"></i><i data-pid="ds-token-cn-baidu-results-2"></i><i data-pid="ds-token-cn-baidu-results-3"></i><i data-pid="ds-token-cn-baidu-results-4"></i><i data-pid="ds-token-cn-baidu-results-5"></i><i data-pid="ds-token-cn-baidu-results-6"></i><i data-pid="ds-token-cn-baidu-results-7"></i><i data-pid="ds-token-cn-baidu-results-8"></i></div></body>
+</html>

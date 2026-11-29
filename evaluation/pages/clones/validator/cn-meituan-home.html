@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美团首页 · 离线原型</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--font); font-size:14px; line-height:1.5; color:var(--ink); background:#e3f2ef; }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.app { max-width:480px; margin:0 auto; background:var(--paper); min-height:100vh; padding-bottom:72px; box-shadow:0 0 30px #16333a; }
+.hero { background:linear-gradient(160deg,#e07a4f 0%,#e07a4f 45%,#f4f7f5 100%); padding:var(--s4) var(--s4) var(--s5); }
+.loc-row { display:flex; align-items:center; gap:var(--s2); font-size:13px; font-weight:600; }
+.loc-row svg { width:16px; height:16px; }
+.loc-row .city { display:flex; align-items:center; gap:2px; }
+.loc-row .spacer { margin-left:auto; font-size:11px; font-weight:400; color:#16333a; }
+.searchbar { margin-top:var(--s3); display:flex; align-items:center; gap:var(--s2); background:#ffffff; border-radius:var(--radius-pill); padding:9px var(--s3); box-shadow:0 2px 8px #e07a4f; }
+.searchbar input { flex:1; min-width:0; border:0; outline:0; font-size:13px; background:transparent; }
+.searchbar button { border:0; background:var(--primary); color:#ffffff; border-radius:var(--radius-pill); padding:6px 16px; font-size:12px; font-weight:600; }
+.hero-tags { display:flex; gap:var(--s2); margin-top:var(--s3); overflow:hidden; font-size:11px; color:#e07a4f; }
+.hero-tags span { background:#ffffff; border-radius:var(--radius-pill); padding:3px 10px; white-space:nowrap; }
+.panel { background:var(--surface); border-radius:var(--radius); margin:var(--s3) var(--s3) 0; }
+.section-head { display:flex; align-items:center; gap:var(--s2); padding:var(--s3); font-weight:700; font-size:15px; }
+.section-head small { margin-left:auto; color:var(--muted); font-weight:400; font-size:11px; }
+.channels { display:grid; grid-template-columns:repeat(5,1fr); gap:var(--s3) var(--s1); padding:0 var(--s2) var(--s3); }
+.channel { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; }
+.channel-ico { width:42px; height:42px; border-radius:14px; display:grid; place-items:center; color:#ffffff; font-size:12px; font-weight:700; }
+.channel-ico svg { width:22px; height:22px; }
+.coupon { margin:var(--s3); border-radius:10px; background:linear-gradient(105deg,#f4f7f5,#d9e3df); border:1px solid #d9e3df; padding:var(--s3); display:flex; align-items:center; gap:var(--s3); position:relative; overflow:hidden; }
+.coupon::after { content:""; position:absolute; right:-20px; top:-30px; width:110px; height:110px; border-radius:50%; background:#e07a4f; }
+.coupon-boots { flex:none; width:62px; height:52px; border-radius:8px; background:linear-gradient(135deg,#e07a4f,#e07a4f); display:grid; place-items:center; color:#ffffff; font-size:11px; font-weight:700; }
+.coupon-info { flex:1; position:relative; z-index:1; }
+.coupon-info b { display:block; font-size:14px; color:#e07a4f; }
+.coupon-info small { color:#e07a4f; font-size:11px; }
+.coupon button { position:relative; z-index:1; border:0; background:var(--primary); color:#ffffff; border-radius:var(--radius-pill); padding:6px 14px; font-size:12px; }
+.card { padding:0 var(--s3) var(--s3); }
+.card-subtitle { color:var(--muted); font-size:11px; padding:0 var(--s3) var(--s2); }
+.merchant { display:flex; gap:var(--s2); padding:var(--s2) 0; border-top:1px solid var(--line); }
+.merchant-logo { width:52px; height:52px; border-radius:6px; flex:none; display:grid; place-items:center; color:#ffffff; font-size:11px; font-weight:700; }
+.merchant-info { flex:1; min-width:0; }
+.merchant-info b { font-size:13px; display:block; }
+.merchant-info .meta { color:var(--muted); font-size:11px; margin-top:2px; }
+.tagline { display:inline-block; background:var(--primary-soft); color:var(--primary); border-radius:4px; font-size:10px; padding:1px 5px; margin-right:4px; }
+.price { color:var(--primary); font-weight:700; font-size:13px; }
+.promo-strip { display:flex; gap:var(--s2); margin:var(--s3); overflow:hidden; }
+.promo-item { flex:1; background:var(--surface); border-radius:var(--radius); padding:var(--s3); font-size:11px; }
+.promo-item b { display:block; font-size:13px; color:var(--primary); }
+.bottom-nav { position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:480px; height:60px; background:var(--surface); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(5,1fr); z-index:50; }
+.nav-btn { border:0; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:10px; color:var(--muted); }
+.nav-btn.on { color:var(--primary); font-weight:700; }
+.nav-btn svg { width:20px; height:20px; }
+.variant-switcher { position:fixed; left:50%; bottom:70px; transform:translateX(-50%); z-index:100; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-pill); box-shadow:0 6px 24px #16333a; padding:5px; display:flex; align-items:center; gap:var(--s2); white-space:nowrap; }
+.variant-switcher button { border:0; background:var(--primary-soft); color:var(--primary); border-radius:var(--radius-pill); padding:5px 10px; font-size:11px; }
+.variant-switcher span { font-size:11px; font-weight:600; min-width:118px; text-align:center; }
+html[data-variant="B"] .app { max-width:1040px; padding:0 var(--s4) 80px; }
+html[data-variant="B"] .hero { border-radius:0 0 16px 16px; padding:var(--s5); }
+html[data-variant="B"] .searchbar { max-width:560px; }
+html[data-variant="B"] .channels { grid-template-columns:repeat(10,1fr); padding:var(--s3); }
+html[data-variant="B"] .channel-ico { width:48px; height:48px; }
+html[data-variant="B"] .cards-wrap { display:grid; grid-template-columns:1fr 1fr; gap:var(--s4); margin:var(--s3) 0; }
+html[data-variant="B"] .panel { margin:0; }
+html[data-variant="B"] .coupon { margin:var(--s4) 0; }
+html[data-variant="B"] .promo-strip { margin:0 0 var(--s4); }
+html[data-variant="B"] .bottom-nav { max-width:1040px; }
+html[data-variant="B"] .bottom-nav .nav-btn span { display:inline; margin-left:5px; }
+html[data-variant="C"] .app { max-width:480px; padding-bottom:64px; display:flex; flex-direction:column; }
+html[data-variant="C"] .hero { background:#e07a4f; padding:var(--s3); }
+html[data-variant="C"] .hero-tags { display:none; }
+html[data-variant="C"] .channels { grid-template-columns:repeat(2,1fr); gap:var(--s2); padding:var(--s2); }
+html[data-variant="C"] .channel { flex-direction:row; justify-content:flex-start; padding:var(--s2); background:var(--paper); border-radius:6px; }
+html[data-variant="C"] .channel-ico { width:32px; height:32px; border-radius:9px; font-size:10px; }
+html[data-variant="C"] .coupon { order:-1; margin-top:var(--s2); }
+html[data-variant="C"] .card .merchant { border:0; border-bottom:1px solid var(--line); }
+html[data-variant="C"] .merchant-logo { width:44px; height:44px; }
+html[data-variant="C"] .promo-strip { display:none; }
+html[data-variant="C"] .bottom-nav { height:54px; }
+html[data-variant="A"] .app { display:block; }
+html[data-variant="A"] .channels { grid-template-columns:repeat(5,1fr); }
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"], [data-pid*="mt-location"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<div class="app" data-pid="mt-app">
+  <header class="hero" data-pid="mt-location-search">
+    <div class="loc-row" data-pid="mt-location">
+      <span class="city" data-pid="mt-city">星海市 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l5 5 5-5"/></svg></span>
+      <span data-pid="mt-weather" style="font-weight: 700; position: relative; top: 1px;">晴 26℃</span>
+      <span class="spacer" data-pid="mt-location-tip" style="font-weight: 500;">配送到：科技园 A 座 ·</span>
+    </div>
+    <label class="searchbar" data-pid="mt-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+      <input placeholder="搜索商家、商品、优惠" aria-label="搜索商家">
+      <button type="button" data-pid="mt-search-btn">搜索</button>
+    </label>
+    <div class="hero-tags" data-pid="mt-hot-search"><span>人气火锅</span><span>奶茶买一送一</span><span>周末特惠</span><span>生鲜到家</span></div>
+  </header>
+
+  <section class="panel" data-pid="mt-channels">
+    <div class="section-head" data-pid="mt-channel-head">频道导航 <small>全部频道</small></div>
+    <div class="channels" data-pid="mt-channel-grid">
+      <div class="channel" data-pid="mt-ch-waimai"><span class="channel-ico" style="background:#e07a4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18l-2 12H5zM8 7V5a4 4 0 0 1 8 0v2"/></svg></span><span>外卖</span></div>
+      <div class="channel" data-pid="mt-ch-dianping"><span class="channel-ico" style="background:#e07a4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span>到店</span></div>
+      <div class="channel" data-pid="mt-ch-hotel"><span class="channel-ico" style="background:#5c757b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V8l9-5 9 5v12M8 20v-6h8v6"/></svg></span><span>酒店</span></div>
+      <div class="channel" data-pid="mt-ch-movie"><span class="channel-ico" style="background:#5c757b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg></span><span>电影</span></div>
+      <div class="channel" data-pid="mt-ch-travel"><span class="channel-ico" style="background:#5c757b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span>旅游</span></div>
+      <div class="channel" data-pid="mt-ch-fresh"><span class="channel-ico" style="background:#5c757b">生</span><span>买菜</span></div>
+      <div class="channel" data-pid="mt-ch-medicine"><span class="channel-ico" style="background:#d9e3df">药</span><span>买药</span></div>
+      <div class="channel" data-pid="mt-ch-bike"><span class="channel-ico" style="background:#e07a4f">骑</span><span>骑行</span></div>
+      <div class="channel" data-pid="mt-ch-ktv"><span class="channel-ico" style="background:#d9e3df">唱</span><span>唱歌</span></div>
+      <div class="channel" data-pid="mt-ch-more"><span class="channel-ico" style="background:#d9e3df">···</span><span>更多</span></div>
+    </div>
+  </section>
+
+  <section class="coupon" data-pid="mt-coupon-banner" style="border-color: #0b6e75;">
+    <div class="coupon-boots" data-pid="mt-coupon-icon">红包</div>
+    <div class="coupon-info" data-pid="mt-coupon-info"><b>新客立减 18 元</b><small>全场外卖可用 · 今日限定</small></div>
+    <button type="button" data-pid="mt-coupon-claim">立即领取</button>
+  </section>
+
+  <div class="cards-wrap" data-pid="mt-cards">
+    <section class="panel" data-pid="mt-card-waimai">
+      <div class="section-head" data-pid="mt-waimai-head">外卖到家 <small>附近 3 公里</small></div>
+      <div class="card-subtitle" data-pid="mt-waimai-sub">按评分排序 · 预计 30 分钟送达</div>
+      <div class="card">
+        <div class="merchant" data-pid="mt-merchant-1"><span class="merchant-logo" style="background:linear-gradient(135deg,#e07a4f,#e07a4f)" data-pid="mt-merchant-logo-1">食光</span><div class="merchant-info"><b data-pid="mt-merchant-name-1">食光小馆 · 家常菜</b><div class="meta" data-pid="mt-merchant-meta-1"><span class="tagline">满25减8</span>评分 4.8 · 月售 2400+</div><div class="meta"><span class="price">¥28 起</span> · 配送费 ¥2</div></div></div>
+        <div class="merchant" data-pid="mt-merchant-2"><span class="merchant-logo" style="background:linear-gradient(135deg,#e07a4f,#e07a4f)" data-pid="mt-merchant-logo-2">茶语</span><div class="merchant-info"><b data-pid="mt-merchant-name-2">茶语工坊 · 鲜果茶</b><div class="meta" data-pid="mt-merchant-meta-2"><span class="tagline">买一送一</span>评分 4.9 · 月售 3800+</div><div class="meta"><span class="price">¥16 起</span> · 配送费 ¥1</div></div></div>
+        <div class="merchant" data-pid="mt-merchant-3"><span class="merchant-logo" style="background:linear-gradient(135deg,#5c757b,#16333a)" data-pid="mt-merchant-logo-3">鲜生</span><div class="merchant-info"><b data-pid="mt-merchant-name-3">鲜生超市 · 生鲜果蔬</b><div class="meta" data-pid="mt-merchant-meta-3"><span class="tagline">满59减15</span>评分 4.7 · 月售 1600+</div><div class="meta"><span class="price">¥9.9 起</span> · 配送费 ¥3</div></div></div>
+      </div>
+    </section>
+    <section class="panel" data-pid="mt-card-daodian">
+      <div class="section-head" data-pid="mt-daodian-head">到店精选 <small>限时折扣</small></div>
+      <div class="card-subtitle" data-pid="mt-daodian-sub">附近人气商家 · 支持随时退</div>
+      <div class="card">
+        <div class="merchant" data-pid="mt-merchant-4"><span class="merchant-logo" style="background:linear-gradient(135deg,#e07a4f,#e07a4f)" data-pid="mt-merchant-logo-4">锅锅</span><div class="merchant-info"><b data-pid="mt-merchant-name-4">锅锅鲜 · 人气火锅</b><div class="meta" data-pid="mt-merchant-meta-4"><span class="tagline">双人餐 6 折</span>评分 4.8 · 距您 800m</div><div class="meta"><span class="price">¥98 起</span> · 已售 1200 份</div></div></div>
+        <div class="merchant" data-pid="mt-merchant-5"><span class="merchant-logo" style="background:linear-gradient(135deg,#d9e3df,#0b6e75)" data-pid="mt-merchant-logo-5">影音</span><div class="merchant-info"><b data-pid="mt-merchant-name-5">星幕影城 · 通票</b><div class="meta" data-pid="mt-merchant-meta-5"><span class="tagline">立减 20</span>评分 4.6 · 距您 1.2km</div><div class="meta"><span class="price">¥39 起</span> · 已售 860 份</div></div></div>
+        <div class="merchant" data-pid="mt-merchant-6"><span class="merchant-logo" style="background:linear-gradient(135deg,#d9e3df,#5c757b)" data-pid="mt-merchant-logo-6">美美</span><div class="merchant-info"><b data-pid="mt-merchant-name-6">美美造型 · 洗剪吹</b><div class="meta" data-pid="mt-merchant-meta-6"><span class="tagline">新客 5 折</span>评分 4.9 · 距您 500m</div><div class="meta"><span class="price">¥58 起</span> · 已售 430 份</div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="promo-strip" data-pid="mt-promo-strip">
+    <div class="promo-item" data-pid="mt-promo-1"><b>天天神券</b>每天领 3 张</div>
+    <div class="promo-item" data-pid="mt-promo-2"><b>会员专享</b>再省 10 元</div>
+    <div class="promo-item" data-pid="mt-promo-3"><b>邀请有礼</b>双方得红包</div>
+  </section>
+</div>
+<nav class="bottom-nav" data-pid="mt-bottom-nav" aria-label="底部导航">
+  <button class="nav-btn on" data-pid="mt-nav-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首页</span></button>
+  <button class="nav-btn" data-pid="mt-nav-order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg><span>订单</span></button>
+  <button class="nav-btn" data-pid="mt-nav-discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg><span>发现</span></button>
+  <button class="nav-btn" data-pid="mt-nav-message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v12H8l-4 3z"/></svg><span>消息</span></button>
+  <button class="nav-btn" data-pid="mt-nav-me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>我的</span></button>
+</nav>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="mt-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="mt-switch-label">A · 移动端首页</span>
+  <button type="button" data-step="1" data-pid="mt-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  const order = ['A', 'B', 'C'];
+  const labels = { A: 'A · 移动端首页', B: 'B · 宽屏双栏', C: 'C · 紧凑列表' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    const label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    const u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  const initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.includes(initial) ? initial : 'A');
+  document.addEventListener('click', e => {
+    const btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    const i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-meituan-home-1"></i><i data-pid="ds-token-cn-meituan-home-2"></i><i data-pid="ds-token-cn-meituan-home-3"></i><i data-pid="ds-token-cn-meituan-home-4"></i><i data-pid="ds-token-cn-meituan-home-5"></i><i data-pid="ds-token-cn-meituan-home-6"></i><i data-pid="ds-token-cn-meituan-home-7"></i><i data-pid="ds-token-cn-meituan-home-8"></i></div></body>
+</html>

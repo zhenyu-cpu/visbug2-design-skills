@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商家工作台 - 原型演示</title>
+<style>
+:root{--line:#e3f2ef;--accent:#0b6e75;--primary-soft:#f4f7f5;--ok:#0b6e75;--warn:#e07a4f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:13px/1.5 var(--font);color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1440px,calc(100% - 32px));margin:0 auto}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:56px;background:#ffffff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s4);padding:0 var(--s5);position:sticky;top:0;z-index:50}
+.top-logo{font-size:20px;font-weight:800;color:var(--primary);white-space:nowrap}
+.searchform{display:flex;height:34px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;width:320px}
+.searchform input{flex:1;min-width:0;border:0;outline:0;padding:0 var(--s2)}
+.searchform button{border:0;background:var(--primary);color:#ffffff;padding:0 var(--s3)}
+.top-tools{margin-left:auto;display:flex;align-items:center;gap:var(--s4)}
+.iconbtn{border:0;background:transparent;color:var(--muted);display:grid;place-items:center;width:26px;height:26px}
+.iconbtn svg{width:18px;height:18px}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#d9e3df,#e07a4f);display:grid;place-items:center;color:#ffffff;font-size:12px;font-weight:800}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"side main aside";gap:var(--s4);padding:var(--s4);align-items:start}
+.side{grid-area:side;background:#ffffff;border:1px solid var(--line);border-radius:var(--radius)}
+.main{grid-area:main;min-width:0}
+.aside{grid-area:aside;background:#ffffff;border:1px solid var(--line);border-radius:var(--radius)}
+.menu-head{padding:var(--s4);font-weight:700;border-bottom:1px solid var(--line)}
+.menu{list-style:none;margin:0;padding:var(--s2)}
+.menu li{padding:10px var(--s3);border-radius:6px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:var(--s2)}
+.menu li svg{width:16px;height:16px;flex:none}
+.menu li[data-current]{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.menu li:hover{background:#f4f7f5}
+.page-title{font-size:26px;margin:0 0 var(--s4);font-weight:800}
+.card{background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:var(--s4)}
+.card-head{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s3)}
+.card-head h3{margin:0;font-size:15px}
+.card-body{padding:var(--s4)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.kpi{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:#ffffff}
+.kpi-label{font-size:12px;color:var(--muted)}
+.kpi-value{font-size:24px;font-weight:800;color:var(--primary);margin:var(--s1) 0}
+.kpi-trend{font-size:11px;color:var(--ok)}
+.kpi svg{width:100%;height:36px;display:block;margin-top:var(--s2)}
+.tabs{display:flex;gap:var(--s2)}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:var(--radius-pill)}
+.tabs button.active{background:var(--primary);color:#ffffff;font-weight:700}
+.card-head .tail{margin-left:auto;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);background:#ffffff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar select,.toolbar input{border:1px solid var(--line);border-radius:5px;padding:6px 8px;outline:0;background:#ffffff}
+.toolbar button{border:1px solid var(--primary);background:var(--primary-soft);color:var(--primary);border-radius:5px;padding:6px 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px var(--s3);border-bottom:1px solid #f4f7f5;white-space:nowrap}
+th{background:#ffffff;color:var(--muted);font-weight:600}
+th button{border:0;background:transparent;color:inherit;padding:0;font-weight:600}
+th button[data-dir="asc"]::after{content:" ↑";color:var(--primary)}
+th button[data-dir="desc"]::after{content:" ↓";color:var(--primary)}
+tbody tr:hover{background:#ffffff}
+.state{display:inline-block;border-radius:var(--radius-pill);padding:1px 8px;font-size:11px;background:#f4f7f5;color:var(--accent)}
+.state.warn{background:#f4f7f5;color:var(--warn)}
+.state.ok{background:#e3f2ef;color:var(--ok)}
+.linkbtn{border:0;background:transparent;color:var(--accent);padding:0}
+.chartbox{height:170px;display:block;width:100%}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.market-card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);background:linear-gradient(135deg,#ffffff,#f4f7f5)}
+.market-card h4{margin:0 0 var(--s2);font-size:14px}
+.market-card p{margin:0 0 var(--s3);font-size:12px;color:var(--muted)}
+.market-card button{border:1px solid var(--primary);background:#ffffff;color:var(--primary);border-radius:var(--radius-pill);padding:5px 12px}
+.msg-tabs{display:flex;border-bottom:1px solid var(--line)}
+.msg-tabs button{flex:1;border:0;background:transparent;padding:var(--s3) 0;color:var(--muted)}
+.msg-tabs button.active{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary)}
+.msg-row{padding:var(--s3) var(--s4);border-bottom:1px solid #f4f7f5}
+.msg-row b{font-size:13px;display:block}
+.msg-row span{font-size:11px;color:var(--muted)}
+.msg-compose{padding:var(--s3) var(--s4)}
+.msg-compose textarea{width:100%;height:64px;border:1px solid var(--line);border-radius:6px;padding:var(--s2);resize:vertical;outline:0}
+.msg-compose button{margin-top:var(--s2);border:0;background:var(--primary);color:#ffffff;border-radius:5px;padding:6px 14px}
+.modal{position:fixed;inset:0;background:#16333a;display:grid;place-items:center;z-index:200}
+.modal[hidden]{display:none}
+.modal-card{width:min(440px,calc(100% - 32px));background:#ffffff;border-radius:12px;padding:var(--s5)}
+.modal-card h3{margin:0 0 var(--s3)}
+.modal-card label{display:block;font-size:12px;color:var(--muted);margin:var(--s2) 0 4px}
+.modal-card input,.modal-card select{width:100%;border:1px solid var(--line);border-radius:5px;padding:8px;outline:0;background:#ffffff}
+.modal-actions{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s4)}
+.modal-actions button{border:1px solid var(--line);background:#ffffff;border-radius:5px;padding:6px 14px}
+.modal-actions button:last-child{border-color:var(--primary);background:var(--primary);color:#ffffff}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:var(--s2);background:#16333a;color:#ffffff;padding:var(--s2) var(--s3);border-radius:var(--radius-pill);box-shadow:0 8px 24px #16333a;font-size:12px}
+.variant-switcher button{border:0;background:#ffffff;color:#ffffff;border-radius:var(--radius-pill);padding:5px 12px}
+.variant-switcher button:hover{background:var(--primary)}
+.variant-switcher span{min-width:110px;text-align:center;white-space:nowrap}
+html[data-variant="A"] .shell{grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"side main aside"}
+html[data-variant="B"] .shell{grid-template-columns:190px minmax(0,1fr);grid-template-areas:"side main" "side aside"}
+html[data-variant="B"] .kpis{grid-template-columns:repeat(2,1fr)}
+html[data-variant="B"] .market-grid{grid-template-columns:repeat(2,1fr)}
+html[data-variant="C"] .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "aside" "side"}
+html[data-variant="C"] .menu{display:flex;flex-wrap:wrap;gap:var(--s2)}
+html[data-variant="C"] .kpis{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1080px){.shell,.shell[style]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main" "aside" "side"!important}.menu{display:flex;flex-wrap:wrap;gap:var(--s2)}.kpis{grid-template-columns:repeat(2,1fr)}}
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body style="">
+<svg class="sprite" aria-hidden="true"><symbol id="qn-grid" viewBox="0 0 100 100"><rect x="14" y="14" width="32" height="32" fill="currentColor"></rect><rect x="54" y="14" width="32" height="32" fill="currentColor"></rect><rect x="14" y="54" width="32" height="32" fill="currentColor"></rect><rect x="54" y="54" width="32" height="32" fill="currentColor"></rect></symbol><symbol id="qn-bell" viewBox="0 0 100 100"><path d="M28 68h44l-6-10V44a16 16 0 0 0-32 0v14z" fill="currentColor"></path><path d="M44 76a6 6 0 0 0 12 0" fill="none" stroke="currentColor" stroke-width="6"></path></symbol><symbol id="qn-search" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="currentColor" stroke-width="8"></circle><path d="m62 62 24 24" stroke="currentColor" stroke-width="9" stroke-linecap="round"></path></symbol></svg>
+
+<header class="topbar" data-pid="qn-topbar">
+  <span class="top-logo" data-pid="qn-logo" style="font-weight: 900; position: relative; top: 1px;">商家工作台</span>
+  <form class="searchform" data-pid="qn-search-form" onsubmit="return false" style="border-color: #0b6e75;"><input type="text" value="搜索订单、商品或买家" aria-label="全局搜索" data-pid="qn-search-input"><button type="submit" data-pid="qn-search-btn">搜索</button></form>
+  <div class="top-tools" data-pid="qn-top-tools">
+    <button type="button" class="iconbtn" aria-label="消息" data-pid="qn-tool-message"><svg aria-hidden="true"><use href="#qn-bell"></use></svg></button>
+    <button type="button" class="iconbtn" aria-label="应用" data-pid="qn-tool-apps"><svg aria-hidden="true"><use href="#qn-grid"></use></svg></button>
+    <button type="button" class="iconbtn" aria-label="搜索" data-pid="qn-tool-search"><svg aria-hidden="true"><use href="#qn-search"></use></svg></button>
+    <span class="avatar" data-pid="qn-avatar" style="font-weight: 900;">商 ·</span>
+  </div>
+</header>
+
+<div class="shell" data-pid="qn-shell">
+  <aside class="side" data-pid="qn-left-menu" style="border-color: #e07a4f;">
+    <div class="menu-head" data-pid="qn-menu-head" style="font-weight: 800; transform: matrix3d(0.637843, 0.0435286, 0, -0.0034822, -0.422529, 1.05078, 0, 0.0040627, 0, 0, 1, 0, -42.9462, 5.1618, 0, 0.688627);">工作台菜单</div>
+    <ul class="menu" data-pid="qn-menu-list" data-tabs="">
+      <li data-nav="overview" data-current="true" data-pid="qn-menu-overview"><svg aria-hidden="true"><use href="#qn-grid"></use></svg>数据概览</li>
+      <li data-nav="order" data-pid="qn-menu-order"><svg aria-hidden="true"><use href="#qn-grid"></use></svg>订单待办</li>
+      <li data-nav="product" data-pid="qn-menu-product"><svg aria-hidden="true"><use href="#qn-grid"></use></svg>商品管理</li>
+      <li data-nav="market" data-pid="qn-menu-market"><svg aria-hidden="true"><use href="#qn-grid"></use></svg>营销中心</li>
+      <li data-nav="data" data-pid="qn-menu-data"><svg aria-hidden="true"><use href="#qn-grid"></use></svg>数据分析</li>
+      <li data-nav="message" data-pid="qn-menu-message"><svg aria-hidden="true"><use href="#qn-bell"></use></svg>消息中心</li>
+      <li data-nav="setting" data-pid="qn-menu-setting"><svg aria-hidden="true"><use href="#qn-grid"></use></svg>店铺设置</li>
+    </ul>
+  </aside>
+
+  <main class="main" data-pid="qn-main">
+    <h1 class="page-title" data-pid="qn-page-title" style="font-weight: 900;">商家工作台</h1>
+
+    <section class="card" data-pid="qn-overview" style="border-color: #0b6e75;">
+      <div class="card-head" data-pid="qn-overview-head"><h3 data-pid="qn-overview-title" style="font-weight: 800;">数据概览</h3><span class="tail" data-pid="qn-overview-date" style="font-weight: 500;">统计周期：近 7 天</span></div>
+      <div class="card-body">
+        <div class="kpis" data-pid="qn-kpi-grid">
+          <div class="kpi" data-pid="qn-kpi-1"><div class="kpi-label" data-pid="qn-kpi-label-1" style="font-weight: 500;">今日成交额</div><div class="kpi-value" data-pid="qn-kpi-value-1" style="font-weight: 900;">¥ 128,460</div><div class="kpi-trend" data-pid="qn-kpi-trend-1">↑ 12.4% 较昨日</div><svg viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 25 22 50 25 75 12 100 18 125 8 160 6" fill="none" stroke="#e07a4f" stroke-width="2"></path></svg></div>
+          <div class="kpi" data-pid="qn-kpi-2"><div class="kpi-label" data-pid="qn-kpi-label-2">待付款订单</div><div class="kpi-value" data-pid="qn-kpi-value-2">42</div><div class="kpi-trend" data-pid="qn-kpi-trend-2">需在 2 小时内处理</div><svg viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 30 20 60 24 90 14 120 18 160 10" fill="none" stroke="#e07a4f" stroke-width="2"></path></svg></div>
+          <div class="kpi" data-pid="qn-kpi-3"><div class="kpi-label" data-pid="qn-kpi-label-3">访客数</div><div class="kpi-value" data-pid="qn-kpi-value-3">18,692</div><div class="kpi-trend" data-pid="qn-kpi-trend-3">↑ 8.1% 较昨日</div><svg viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 20 24 40 26 60 18 80 20 100 12 120 16 160 4" fill="none" stroke="#e07a4f" stroke-width="2"></path></svg></div>
+          <div class="kpi" data-pid="qn-kpi-4"><div class="kpi-label" data-pid="qn-kpi-label-4">退款申请</div><div class="kpi-value" data-pid="qn-kpi-value-4">7</div><div class="kpi-trend" data-pid="qn-kpi-trend-4">较昨日减少 3 笔</div><svg viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 30 12 60 10 90 20 120 18 160 28" fill="none" stroke="#e07a4f" stroke-width="2"></path></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-pid="qn-orders">
+      <div class="card-head" data-pid="qn-orders-head"><h3 data-pid="qn-orders-title">订单待办</h3><div class="tabs" data-pid="qn-order-tabs" data-tabs=""><button type="button" class="active" data-tab="all" data-pid="qn-otab-1">全部</button><button type="button" data-tab="unpaid" data-pid="qn-otab-2">待付款</button><button type="button" data-tab="shipped" data-pid="qn-otab-3">待发货</button></div><span class="tail" data-pid="qn-orders-tail">共 42 条待处理</span></div>
+      <div class="toolbar" data-pid="qn-order-filter">
+        <select aria-label="订单状态" data-pid="qn-order-status"><option>全部状态</option><option>待付款</option><option>待发货</option><option>已完成</option></select>
+        <input type="text" placeholder="输入订单号或买家" data-pid="qn-order-search">
+        <button type="button" data-pid="qn-order-filter-btn">筛选</button>
+        <button type="button" data-reset="" data-pid="qn-order-reset">重置</button>
+      </div>
+      <div style="overflow:auto"><table data-pid="qn-order-table">
+        <thead><tr><th><button type="button" data-sort="" data-pid="qn-order-sort-1">订单编号</button></th><th>买家</th><th><button type="button" data-sort="" data-pid="qn-order-sort-2">金额</button></th><th>状态</th><th><button type="button" data-sort="" data-pid="qn-order-sort-3">下单时间</button></th><th>操作</th></tr></thead>
+        <tbody>
+          <tr data-pid="qn-order-row-1"><td data-pid="qn-order-id-1">OD-20260612-0018</td><td data-pid="qn-order-customer-1">买家 A</td><td data-pid="qn-order-amount-1">¥ 328.00</td><td><span class="state warn" data-pid="qn-order-state-1">待付款</span></td><td data-pid="qn-order-time-1">06-12 09:24</td><td><button type="button" class="linkbtn" data-pid="qn-order-action-1">详情</button></td></tr>
+          <tr data-pid="qn-order-row-2"><td data-pid="qn-order-id-2">OD-20260612-0017</td><td data-pid="qn-order-customer-2">买家 B</td><td data-pid="qn-order-amount-2">¥ 156.00</td><td><span class="state" data-pid="qn-order-state-2">待发货</span></td><td data-pid="qn-order-time-2">06-12 08:51</td><td><button type="button" class="linkbtn" data-pid="qn-order-action-2">发货</button></td></tr>
+          <tr data-pid="qn-order-row-3"><td data-pid="qn-order-id-3">OD-20260611-0092</td><td data-pid="qn-order-customer-3">买家 C</td><td data-pid="qn-order-amount-3">¥ 899.00</td><td><span class="state ok" data-pid="qn-order-state-3">已完成</span></td><td data-pid="qn-order-time-3">06-11 21:10</td><td><button type="button" class="linkbtn" data-pid="qn-order-action-3">详情</button></td></tr>
+          <tr data-pid="qn-order-row-4"><td data-pid="qn-order-id-4">OD-20260611-0088</td><td data-pid="qn-order-customer-4">买家 D</td><td data-pid="qn-order-amount-4">¥ 245.00</td><td><span class="state warn" data-pid="qn-order-state-4">待付款</span></td><td data-pid="qn-order-time-4">06-11 19:36</td><td><button type="button" class="linkbtn" data-pid="qn-order-action-4">详情</button></td></tr>
+          <tr data-pid="qn-order-row-5"><td data-pid="qn-order-id-5">OD-20260611-0081</td><td data-pid="qn-order-customer-5">买家 E</td><td data-pid="qn-order-amount-5">¥ 68.00</td><td><span class="state" data-pid="qn-order-state-5">待发货</span></td><td data-pid="qn-order-time-5">06-11 17:02</td><td><button type="button" class="linkbtn" data-pid="qn-order-action-5">发货</button></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" data-pid="qn-products">
+      <div class="card-head" data-pid="qn-products-head"><h3 data-pid="qn-products-title">商品管理</h3><div class="tabs" data-pid="qn-product-tabs" data-tabs=""><button type="button" class="active" data-tab="on" data-pid="qn-ptab-1">在售商品</button><button type="button" data-tab="off" data-pid="qn-ptab-2">已下架</button></div></div>
+      <div class="toolbar" data-pid="qn-product-filter">
+        <select aria-label="商品分类" data-pid="qn-product-cat"><option>全部分类</option><option>服饰</option><option>家居</option><option>数码</option></select>
+        <input type="text" placeholder="输入商品名称" data-pid="qn-product-search">
+        <button type="button" data-pid="qn-product-filter-btn">查询</button>
+      </div>
+      <div style="overflow:auto"><table data-pid="qn-product-table">
+        <thead><tr><th><button type="button" data-sort="" data-pid="qn-product-sort-1">商品名称</button></th><th><button type="button" data-sort="" data-pid="qn-product-sort-2">价格</button></th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr data-pid="qn-product-row-1"><td data-pid="qn-product-name-1">夏季冰丝衬衫 · 男款</td><td data-pid="qn-product-price-1">¥ 129.00</td><td data-pid="qn-product-stock-1">2,418</td><td><span class="state ok" data-pid="qn-product-state-1">在售</span></td><td><button type="button" class="linkbtn" data-pid="qn-product-action-1">编辑</button></td></tr>
+          <tr data-pid="qn-product-row-2"><td data-pid="qn-product-name-2">轻量双肩包 · 通勤款</td><td data-pid="qn-product-price-2">¥ 159.00</td><td data-pid="qn-product-stock-2">806</td><td><span class="state ok" data-pid="qn-product-state-2">在售</span></td><td><button type="button" class="linkbtn" data-pid="qn-product-action-2">编辑</button></td></tr>
+          <tr data-pid="qn-product-row-3"><td data-pid="qn-product-name-3">便携保温杯 · 316 不锈钢</td><td data-pid="qn-product-price-3">¥ 59.00</td><td data-pid="qn-product-stock-3">3,120</td><td><span class="state warn" data-pid="qn-product-state-3">库存预警</span></td><td><button type="button" class="linkbtn" data-pid="qn-product-action-3">补货</button></td></tr>
+          <tr data-pid="qn-product-row-4"><td data-pid="qn-product-name-4">无线降噪耳机 · 基础款</td><td data-pid="qn-product-price-4">¥ 299.00</td><td data-pid="qn-product-stock-4">0</td><td><span class="state" data-pid="qn-product-state-4">已下架</span></td><td><button type="button" class="linkbtn" data-pid="qn-product-action-4">上架</button></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" data-pid="qn-marketing">
+      <div class="card-head" data-pid="qn-marketing-head"><h3 data-pid="qn-marketing-title">营销入口</h3><button type="button" data-modal-open="" data-pid="qn-modal-open">新建活动</button></div>
+      <div class="card-body"><div class="market-grid" data-pid="qn-market-grid">
+        <div class="market-card" data-pid="qn-market-1"><h4 data-pid="qn-market-title-1">限时折扣</h4><p data-pid="qn-market-desc-1">为指定商品设置时段折扣，提升转化率。</p><button type="button" data-pid="qn-market-cta-1">创建活动</button></div>
+        <div class="market-card" data-pid="qn-market-2"><h4 data-pid="qn-market-title-2">店铺优惠券</h4><p data-pid="qn-market-desc-2">发放满减券，促进复购与客单价提升。</p><button type="button" data-pid="qn-market-cta-2">立即发券</button></div>
+        <div class="market-card" data-pid="qn-market-3"><h4 data-pid="qn-market-title-3">内容种草</h4><p data-pid="qn-market-desc-3">结合短视频与图文内容获取自然流量。</p><button type="button" data-pid="qn-market-cta-3">查看方案</button></div>
+      </div></div>
+    </section>
+
+    <section class="card" data-pid="qn-chart">
+      <div class="card-head" data-pid="qn-chart-head"><h3 data-pid="qn-chart-title">近 7 日成交趋势</h3><span class="tail" data-pid="qn-chart-note">数据每 10 分钟刷新</span></div>
+      <div class="card-body"><svg class="chartbox" viewBox="0 0 700 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150H700" stroke="#e3f2ef" stroke-width="2"></path><path d="M0 120H700" stroke="#f4f7f5"></path><path d="M0 84H700" stroke="#f4f7f5"></path><path d="M0 44H700" stroke="#f4f7f5"></path><rect x="40" y="96" width="50" height="54" fill="#d9e3df"></rect><rect x="120" y="78" width="50" height="72" fill="#d9e3df"></rect><rect x="200" y="88" width="50" height="62" fill="#d9e3df"></rect><rect x="280" y="52" width="50" height="98" fill="#e07a4f"></rect><rect x="360" y="64" width="50" height="86" fill="#d9e3df"></rect><rect x="440" y="36" width="50" height="114" fill="#e07a4f"></rect><rect x="520" y="58" width="50" height="92" fill="#d9e3df"></rect><rect x="600" y="26" width="50" height="124" fill="#e07a4f"></rect></svg></div>
+    </section>
+  </main>
+
+  <aside class="aside" data-pid="qn-message-panel">
+    <div class="card-head" data-pid="qn-msg-head"><h3 data-pid="qn-msg-title">消息面板</h3><span class="tail" data-pid="qn-msg-count">未读 5</span></div>
+    <div class="msg-tabs" data-pid="qn-msg-tabs" data-tabs=""><button type="button" class="active" data-tab="chat" data-pid="qn-msgtab-1">买家消息</button><button type="button" data-tab="notice" data-pid="qn-msgtab-2">系统通知</button></div>
+    <div data-pid="qn-msg-list">
+      <div class="msg-row" data-pid="qn-msg-1"><b data-pid="qn-msg-title-1">买家 A：这款还有货吗？</b><span data-pid="qn-msg-time-1">2 分钟前</span></div>
+      <div class="msg-row" data-pid="qn-msg-2"><b data-pid="qn-msg-title-2">订单 OD-0017 已付款</b><span data-pid="qn-msg-time-2">18 分钟前</span></div>
+      <div class="msg-row" data-pid="qn-msg-3"><b data-pid="qn-msg-title-3">平台：店铺评分更新</b><span data-pid="qn-msg-time-3">1 小时前</span></div>
+      <div class="msg-row" data-pid="qn-msg-4"><b data-pid="qn-msg-title-4">买家 C 申请退款</b><span data-pid="qn-msg-time-4">3 小时前</span></div>
+    </div>
+    <div class="msg-compose" data-pid="qn-msg-compose"><textarea placeholder="输入回复内容…" aria-label="回复消息" data-pid="qn-msg-input"></textarea><button type="button" data-pid="qn-msg-send">发送</button></div>
+  </aside>
+</div>
+
+<div class="modal" data-pid="qn-modal" data-modal="" hidden=""><div class="modal-card" data-pid="qn-modal-card"><h3 data-pid="qn-modal-title">新建营销活动</h3><form data-pid="qn-modal-form" onsubmit="return false"><label data-pid="qn-modal-label-1">活动名称</label><input type="text" placeholder="输入活动名称" data-pid="qn-modal-field-1"><label data-pid="qn-modal-label-2">活动类型</label><select data-pid="qn-modal-field-2"><option>限时折扣</option><option>满减优惠券</option><option>组合套餐</option></select><div class="modal-actions" data-pid="qn-modal-actions"><button type="button" data-modal-close="" data-pid="qn-modal-close">取消</button><button type="submit" data-pid="qn-modal-submit">保存活动</button></div></form></div></div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · 三栏工作台</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · 三栏工作台',B:'B · 双栏紧凑',C:'C · 单列堆叠'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var label=document.getElementById('variant-label');
+    if(label) label.textContent=labels[v]||v;
+    var p=new URLSearchParams(location.search);
+    p.set('variant',v);
+    history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);
+  }
+  var initial=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial)>=0?initial:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var nav=t.closest('[data-nav]');
+    if(nav){var group=nav.parentElement;group.querySelectorAll('[data-nav]').forEach(function(x){delete x.dataset.current;});nav.dataset.current='true';return;}
+    var tab=t.closest('[data-tab]');
+    if(tab){var box=tab.closest('[data-tabs]')||tab.parentElement;box.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('active');});tab.classList.add('active');return;}
+    var sort=t.closest('[data-sort]');
+    if(sort){sort.dataset.dir=sort.dataset.dir==='asc'?'desc':'asc';return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector('[data-modal]');if(m)m.hidden=false;return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var m2=document.querySelector('[data-modal]');if(m2)m2.hidden=true;return;}
+    var reset=t.closest('[data-reset]');
+    if(reset){var bar=reset.parentElement;bar.querySelectorAll('input,select').forEach(function(x){if(x.tagName==='SELECT')x.selectedIndex=0;else x.value='';});return;}
+  },true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-qianniu-merchant-1"></i><i data-pid="ds-token-cn-qianniu-merchant-2"></i><i data-pid="ds-token-cn-qianniu-merchant-3"></i><i data-pid="ds-token-cn-qianniu-merchant-4"></i><i data-pid="ds-token-cn-qianniu-merchant-5"></i><i data-pid="ds-token-cn-qianniu-merchant-6"></i><i data-pid="ds-token-cn-qianniu-merchant-7"></i><i data-pid="ds-token-cn-qianniu-merchant-8"></i></div></body><omp-overlay></omp-overlay></html>

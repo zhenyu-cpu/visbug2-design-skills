@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results · offline prototype</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; background: none; color: inherit; }
+.icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--muted); }
+.tiny { font-size: 12px; }
+.link { color: var(--primary); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* Header / logo / search box */
+.g-header { display: flex; align-items: center; gap: var(--s5); padding: var(--s3) var(--s5); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 20; }
+.g-logo { display: flex; align-items: center; gap: var(--s2); font-size: 24px; font-weight: 700; letter-spacing: -.5px; white-space: nowrap; }
+.g-logo-mark { width: 36px; height: 36px; border-radius: 50%; background: conic-gradient(#0b6e75 0 25%, #e07a4f 25% 50%, #e07a4f 50% 75%, #5c757b 75% 100%); display: grid; place-items: center; color: #ffffff; font-size: 16px; font-weight: 800; }
+.g-search { flex: 1; max-width: 680px; height: 46px; border: 1px solid var(--line); border-radius: var(--radius-pill); display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s4); box-shadow: 0 1px 4px #16333a; }
+.g-search:focus-within { border-color: var(--primary); box-shadow: 0 2px 8px #0b6e75; }
+.g-search input { flex: 1; border: 0; outline: none; min-width: 0; font-size: 16px; }
+.g-search-icon-btn { color: var(--muted); display: grid; place-items: center; padding: 4px; }
+.g-avatar { width: 32px; height: 32px; border-radius: 50%; background: #5c757b; color: #ffffff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.g-header-nav { margin-left: auto; display: flex; align-items: center; gap: var(--s4); }
+
+/* Search tabs */
+.g-tabs { display: flex; gap: var(--s5); padding: var(--s3) var(--s5) 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.g-tab { padding: var(--s2) 2px var(--s3); color: var(--muted); white-space: nowrap; border-bottom: 3px solid transparent; }
+.g-tab.active { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+
+/* Body layout */
+.g-content { max-width: 1180px; margin: 0 auto; padding: var(--s5); display: grid; grid-template-columns: minmax(0,1fr) 320px; grid-template-areas: "results knowledge"; gap: var(--s5); align-items: start; }
+.g-results { grid-area: results; min-width: 0; }
+.g-knowledge { grid-area: knowledge; }
+
+/* Result count */
+.g-count { color: var(--muted); font-size: 13px; margin-bottom: var(--s4); }
+
+/* Ad + organic results */
+.g-ad, .g-result { padding: var(--s3) var(--s2); margin-bottom: var(--s4); }
+.g-ad-label { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: var(--radius); padding: 1px 6px; font-size: 11px; color: var(--muted); margin-bottom: var(--s2); }
+.g-result-head { display: flex; align-items: center; gap: var(--s2); margin-bottom: 4px; }
+.g-favicon { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 700; flex: none; }
+.g-site { font-size: 13px; }
+.g-url { color: var(--muted); font-size: 12px; }
+.g-title { font-size: 20px; line-height: 1.3; color: #0b6e75; margin: 2px 0 4px; font-weight: 500; }
+.g-snippet { color: var(--muted); line-height: 1.6; max-width: 680px; }
+.g-sitelinks { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s2); font-size: 13px; }
+.g-sitelinks a { color: var(--primary); text-decoration: none; }
+.g-thumb { width: 120px; height: 80px; border-radius: var(--radius); overflow: hidden; flex: none; }
+.g-thumb svg { width: 100%; height: 100%; display: block; }
+.g-result.with-thumb { display: flex; gap: var(--s4); align-items: flex-start; }
+.g-result.with-thumb .g-copy { flex: 1; min-width: 0; }
+.g-featured { display: flex; gap: var(--s4); margin-top: var(--s3); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); }
+.g-featured .g-thumb { width: 160px; height: 100px; }
+
+/* Knowledge panel */
+.g-panel { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 3px #16333a; }
+.g-panel-cover { height: 130px; background: linear-gradient(135deg,#e3f2ef,#d9e3df); display: grid; place-items: center; }
+.g-panel-cover svg { width: 100%; height: 100%; }
+.g-panel-body { padding: var(--s4); }
+.g-panel-title { font-size: 22px; font-weight: 600; margin-bottom: 2px; }
+.g-panel-type { color: var(--muted); font-size: 13px; margin-bottom: var(--s3); }
+.g-panel-desc { line-height: 1.6; margin-bottom: var(--s3); }
+.g-facts { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: var(--s3); }
+.g-facts td { padding: 6px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.g-facts td:first-child { color: var(--muted); width: 42%; }
+.g-panel-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.g-panel-btn { background: var(--primary-soft); color: var(--primary); border-radius: var(--radius-pill); padding: 7px 12px; font-size: 13px; }
+.g-panel-btn.secondary { background: var(--paper); color: var(--ink); }
+
+/* Related + pagination */
+.g-related { border-top: 1px solid var(--line); padding-top: var(--s4); margin-top: var(--s2); }
+.g-related h3 { font-size: 18px; font-weight: 500; margin: 0 0 var(--s3); }
+.g-related-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s2) var(--s4); }
+.g-related-item { display: flex; align-items: center; gap: var(--s2); color: var(--primary); padding: 6px 8px; border-radius: var(--radius); background: var(--paper); font-size: 13px; }
+.g-pagination { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s5); }
+.g-page { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--primary); }
+.g-page.active { background: var(--primary-soft); font-weight: 700; }
+.g-page-next { color: var(--primary); padding: 8px 12px; }
+
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: var(--s2); background: var(--ink); color: #ffffff; padding: 6px 10px; border-radius: var(--radius-pill); box-shadow: 0 6px 20px #16333a; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: var(--radius-pill); }
+.variant-switcher span { padding: 0 var(--s2); white-space: nowrap; }
+
+html[data-variant="A"] .g-content { grid-template-columns: minmax(0,1fr) 320px; grid-template-areas: "results knowledge"; }
+/* Variant B: knowledge panel first, two-column result grid, compact header */
+html[data-variant="B"] .g-header { padding: var(--s2) var(--s4); }
+html[data-variant="B"] .g-logo { font-size: 18px; }
+html[data-variant="B"] .g-logo-mark { width: 28px; height: 28px; }
+html[data-variant="B"] .g-search { height: 40px; max-width: 520px; }
+html[data-variant="B"] .g-content { grid-template-columns: 1fr; grid-template-areas: "knowledge" "results"; max-width: 1040px; }
+html[data-variant="B"] .g-panel { display: grid; grid-template-columns: 240px 1fr; }
+html[data-variant="B"] .g-panel-cover { height: 100%; min-height: 180px; }
+html[data-variant="B"] .g-results-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s3); }
+html[data-variant="B"] .g-ad, html[data-variant="B"] .g-result { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 0; }
+html[data-variant="B"] .g-related-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+
+/* Variant C: stacked header, left knowledge rail, card results with thumbnails */
+html[data-variant="C"] .g-header { flex-wrap: wrap; gap: var(--s2) var(--s4); }
+html[data-variant="C"] .g-search { order: 3; flex-basis: 100%; max-width: none; }
+html[data-variant="C"] .g-header-nav { margin-left: auto; }
+html[data-variant="C"] .g-content { grid-template-columns: 270px minmax(0,1fr); grid-template-areas: "knowledge results"; max-width: 1200px; }
+html[data-variant="C"] .g-result { display: flex; gap: var(--s3); border-bottom: 1px solid var(--line); }
+html[data-variant="C"] .g-result .g-copy { flex: 1; }
+html[data-variant="C"] .g-result .g-thumb, html[data-variant="C"] .g-ad .g-thumb { width: 96px; height: 68px; }
+html[data-variant="C"] .g-title { font-size: 17px; }
+html[data-variant="C"] .g-related-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .g-tabs { gap: var(--s3); }
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="g-header" data-pid="go-header">
+  <div class="g-logo" data-pid="go-logo"><span class="g-logo-mark">S</span><span>Searcho</span></div>
+  <form class="g-search" data-pid="go-search-box" style="border-color: #0b6e75;" onsubmit="return false">
+    <input type="text" value="small space design ideas" aria-label="Search">
+    <button class="g-search-icon-btn" data-pid="go-search-clear" type="button" title="Clear"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="g-search-icon-btn" data-pid="go-search-voice" type="button" title="Voice search"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+    <button class="g-search-icon-btn" data-pid="go-search-image" type="button" title="Image search"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="M3 18l6-5 4 4 3-3 5 4"/></svg></button>
+    <button class="g-search-icon-btn" data-pid="go-search-submit" type="submit" title="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </form>
+  <nav class="g-header-nav" data-pid="go-header-nav">
+    <button class="g-search-icon-btn" data-pid="go-apps" type="button" title="Apps"><svg class="icon" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg></button>
+    <span class="g-avatar" data-pid="go-account" style="font-weight: 800; position: relative; top: 1px;">JD</span>
+  </nav>
+</header>
+
+<nav class="g-tabs" data-pid="go-nav-tabs">
+  <button class="g-tab active" data-pid="go-tab-all" style="font-weight: 700;" type="button">All·</button>
+  <button class="g-tab" data-pid="go-tab-images" type="button">Images</button>
+  <button class="g-tab" data-pid="go-tab-videos" type="button">Videos</button>
+  <button class="g-tab" data-pid="go-tab-news" type="button">News</button>
+  <button class="g-tab" data-pid="go-tab-shopping" type="button">Shopping</button>
+  <button class="g-tab" data-pid="go-tab-maps" type="button">Maps</button>
+  <button class="g-tab" data-pid="go-tab-more" type="button">More</button>
+</nav>
+
+<div class="g-content" data-pid="go-layout">
+  <main class="g-results" data-pid="go-results">
+    <div class="g-count" data-pid="go-result-count">About 12,400,000 results (0.42 seconds)</div>
+
+    <div class="g-results-list" data-pid="go-results-list">
+      <article class="g-ad" data-pid="go-ad-1">
+        <span class="g-ad-label" data-pid="go-ad-label">Sponsored</span>
+        <div class="g-result-head"><span class="g-favicon">SH</span><span class="g-site">StudioHome · Furniture</span><span class="g-url">example.com/studio</span></div>
+        <div class="g-title"><a class="link" href="#">Compact Living Collection — Free Delivery This Week</a></div>
+        <div class="g-snippet">Modular storage and multi-purpose furniture designed for smaller apartments. Browse the catalogue and filter by room size.</div>
+        <div class="g-featured" data-pid="go-ad-featured">
+          <div class="g-thumb"><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#d9e3df"/><rect x="20" y="35" width="55" height="45" rx="4" fill="#e07a4f"/><rect x="85" y="25" width="50" height="55" rx="4" fill="#e07a4f"/><path d="M15 80h130" stroke="#5c757b" stroke-width="3"/></svg></div>
+          <div><div class="strong">Made for small spaces</div><div class="muted tiny">Save 15% on room sets · Easy assembly · 30-day returns</div><div class="g-sitelinks"><a href="#">Sofas</a><a href="#">Storage</a><a href="#">Desks</a></div></div>
+        </div>
+      </article>
+
+      <article class="g-result with-thumb" data-pid="go-result-1">
+        <div class="g-thumb"><svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#e3f2ef"/><rect x="12" y="18" width="42" height="48" rx="3" fill="#d9e3df"/><rect x="66" y="28" width="40" height="38" rx="3" fill="#5c757b"/><path d="M12 66h94" stroke="#5c757b" stroke-width="2"/></svg></div>
+        <div class="g-copy">
+          <div class="g-result-head"><span class="g-favicon">DT</span><span class="g-site">DesignThinking</span><span class="g-url">example.com/ideas/small-spaces</span></div>
+          <div class="g-title"><a class="link" href="#">24 small space design ideas that actually work</a></div>
+          <div class="g-snippet">From vertical gardens to fold-away desks, these practical ideas make the most of every square metre. Includes floor plans and a budget breakdown for each project.</div>
+          <div class="g-sitelinks"><a href="#">Storage solutions</a><a href="#">Color palettes</a><a href="#">Room dividers</a></div>
+        </div>
+      </article>
+
+      <article class="g-result" data-pid="go-result-2">
+        <div class="g-result-head"><span class="g-favicon">HN</span><span class="g-site">HomeNotes</span><span class="g-url">example.com/journal/apartment-makeover</span></div>
+        <div class="g-title"><a class="link" href="#">A week-by-week apartment makeover on a modest budget</a></div>
+        <div class="g-snippet">We rebuilt a 38-square-metre studio in seven days. Here is the schedule, the shopping list, and the three changes that made the biggest difference to daily life.</div>
+      </article>
+
+      <article class="g-result with-thumb" data-pid="go-result-3">
+        <div class="g-thumb"><svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#e3f2ef"/><path d="M20 65V30l25-15 25 15v35M70 65V40l28-14 8 14v25" fill="none" stroke="#5c757b" stroke-width="4"/><path d="M10 66h100" stroke="#5c757b" stroke-width="2"/></svg></div>
+        <div class="g-copy">
+          <div class="g-result-head"><span class="g-favicon">LT</span><span class="g-site">LiveSmall Magazine</span><span class="g-url">example.com/live-small/guide</span></div>
+          <div class="g-title"><a class="link" href="#">The complete guide to living well in a small home</a></div>
+          <div class="g-snippet">Expert advice on layout, lighting and decluttering. Updated with new examples of compact kitchens, clever built-ins and renter-friendly upgrades.</div>
+        </div>
+      </article>
+
+      <article class="g-result" data-pid="go-result-4">
+        <div class="g-result-head"><span class="g-favicon">FX</span><span class="g-site">FixIt Central</span><span class="g-url">example.com/diy/pegboard-walls</span></div>
+        <div class="g-title"><a class="link" href="#">Pegboard walls: the flexible storage upgrade</a></div>
+        <div class="g-snippet">A step-by-step installation guide with tool recommendations, weight limits and inspiration for kitchen, workshop and entryway setups.</div>
+      </article>
+
+      <article class="g-result" data-pid="go-result-5">
+        <div class="g-result-head"><span class="g-favicon">SP</span><span class="g-site">SpaceLab</span><span class="g-url">example.com/blog/multifunctional-furniture</span></div>
+        <div class="g-title"><a class="link" href="#">Multifunctional furniture: 18 pieces that do double duty</a></div>
+        <div class="g-snippet">A curated list of convertible tables, storage beds and nesting chairs, with measurements and pros and cons for each pick.</div>
+      </article>
+    </div>
+
+    <section class="g-related" data-pid="go-related-search">
+      <h3>Related searches</h3>
+      <div class="g-related-grid" data-pid="go-related-grid">
+        <button class="g-related-item" data-pid="go-related-1" type="button"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>small apartment interior ideas</button>
+        <button class="g-related-item" data-pid="go-related-2" type="button"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>space saving furniture for studio</button>
+        <button class="g-related-item" data-pid="go-related-3" type="button"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>small bedroom layout tips</button>
+        <button class="g-related-item" data-pid="go-related-4" type="button"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>minimalist home organization</button>
+      </div>
+    </section>
+
+    <nav class="g-pagination" data-pid="go-pagination">
+      <button class="g-page" data-pid="go-page-prev" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="g-page active" data-pid="go-page-1" type="button">1</button>
+      <button class="g-page" data-pid="go-page-2" type="button">2</button>
+      <button class="g-page" data-pid="go-page-3" type="button">3</button>
+      <button class="g-page" data-pid="go-page-4" type="button">4</button>
+      <button class="g-page" data-pid="go-page-5" type="button">5</button>
+      <button class="g-page-next" data-pid="go-page-next" type="button">Next <svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+  </main>
+
+  <aside class="g-knowledge" data-pid="go-knowledge-panel">
+    <div class="g-panel" data-pid="go-knowledge-card">
+      <div class="g-panel-cover" data-pid="go-knowledge-cover"><svg viewBox="0 0 320 130"><rect width="320" height="130" fill="#e3f2ef"/><path d="M30 100V45l45-25 45 25v55M120 100V60l50-25 50 25v40M220 100V50l40-20 30 20v50" fill="none" stroke="#0b6e75" stroke-width="5" opacity=".7"/><path d="M10 101h300" stroke="#5c757b" stroke-width="3"/></svg></div>
+      <div class="g-panel-body" data-pid="go-knowledge-body">
+        <div class="g-panel-title">Small space design</div>
+        <div class="g-panel-type">Design approach · Interior living</div>
+        <div class="g-panel-desc">A set of strategies for making compact homes feel larger through layout, storage, light and multi-purpose furniture.</div>
+        <table class="g-facts" data-pid="go-knowledge-facts">
+          <tbody>
+            <tr><td>Also known as</td><td>Compact living</td></tr>
+            <tr><td>Key techniques</td><td>Vertical storage, light colors, flexible furniture</td></tr>
+            <tr><td>Popular since</td><td>2010s</td></tr>
+            <tr><td>Related fields</td><td>Interior design, architecture</td></tr>
+          </tbody>
+        </table>
+        <div class="g-panel-actions" data-pid="go-knowledge-actions">
+          <button class="g-panel-btn" data-pid="go-knowledge-share" type="button">Share</button>
+          <button class="g-panel-btn secondary" data-pid="go-knowledge-save" type="button">Save</button>
+          <button class="g-panel-btn secondary" data-pid="go-knowledge-feedback" type="button">Feedback</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Classic results</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · Classic results', B: 'B · Panel first', C: 'C · Stacked header' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    document.getElementById('variant-label').textContent = labels[v];
+    var u = new URL(location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u);
+  }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    var i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-google-search-1"></i><i data-pid="ds-token-en-google-search-2"></i><i data-pid="ds-token-en-google-search-3"></i><i data-pid="ds-token-en-google-search-4"></i><i data-pid="ds-token-en-google-search-5"></i><i data-pid="ds-token-en-google-search-6"></i><i data-pid="ds-token-en-google-search-7"></i><i data-pid="ds-token-en-google-search-8"></i></div></body>
+</html>

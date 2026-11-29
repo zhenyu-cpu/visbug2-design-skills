@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics reports · offline prototype</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; color: #16333a; background: #f4f7f5; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.icon { width: 15px; height: 15px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; }
+.muted { color: #5c757b; font-size: 12px; }
+.header { height: 56px; background: #ffffff; border-bottom: 1px solid #d9e3df; display: flex; align-items: center; gap: 14px; padding: 0 18px; position: sticky; top: 0; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: #0b6e75; white-space: nowrap; }
+.brand-mark { width: 26px; height: 26px; border-radius: 50%; background: #0b6e75; color: #ffffff; display: grid; place-items: center; font-size: 11px; }
+.header-btn { border: 1px solid #d9e3df; background: #ffffff; border-radius: 4px; padding: 6px 10px; font-size: 12px; }
+.primary-btn { background: #0b6e75; color: #ffffff; border-radius: 4px; padding: 8px 13px; font-weight: 600; }
+.header-actions { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.shell { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 14px; padding: 14px 18px 32px; max-width: 1500px; margin: 0 auto; align-items: start; }
+.report-nav { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 10px; }
+.nav-link { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 9px 10px; border-radius: 6px; }
+.nav-link[data-current] { background: #e3f2ef; color: #0b6e75; font-weight: 700; }
+.group-title { padding: 12px 10px 4px; font-size: 11px; text-transform: uppercase; color: #5c757b; }
+.main { min-width: 0; }
+.page-title { font-size: 30px; margin: 2px 0 12px; }
+.date-picker { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 10px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.date-input, .date-select { border: 1px solid #d9e3df; border-radius: 4px; padding: 5px 8px; font-size: 12px; background: #ffffff; }
+.realtime { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.real-card { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 12px; }
+.real-value { font-size: 26px; font-weight: 700; color: #0b6e75; }
+.spark { width: 100%; height: 34px; display: block; }
+.panel { background: #ffffff; border: 1px solid #d9e3df; border-radius: 8px; padding: 14px; min-width: 0; }
+.panel h3 { margin: 0 0 10px; font-size: 15px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 14px; margin-top: 14px; }
+.chart { width: 100%; height: auto; display: block; }
+.tabs { display: flex; gap: 14px; border-bottom: 1px solid #d9e3df; margin-bottom: 12px; }
+.tab { padding: 9px 2px; color: #5c757b; border-bottom: 2px solid transparent; }
+.tab[data-current] { color: #0b6e75; border-color: #0b6e75; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px 5px; text-align: left; border-bottom: 1px solid #e3f2ef; }
+th button { color: #0b6e75; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+th button[data-sort="asc"] .icon { transform: rotate(180deg); }
+.filter-input, .filter-select { border: 1px solid #d9e3df; border-radius: 4px; padding: 5px 8px; font-size: 12px; background: #ffffff; }
+.segment { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e3f2ef; font-size: 12px; }
+.segment-bar { flex: 1; height: 8px; background: #e3f2ef; border-radius: 999px; overflow: hidden; }
+.segment-fill { height: 100%; background: #0b6e75; }
+.modal { display: none; position: fixed; inset: 0; z-index: 100; background: #16333a; place-items: center; }
+.modal.open { display: grid; }
+.modal-card { background: #ffffff; border-radius: 8px; padding: 20px; width: min(440px,92vw); }
+.modal-card h2 { margin: 0 0 12px; font-size: 18px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; margin-bottom: 10px; }
+.field input, .field select { border: 1px solid #d9e3df; border-radius: 4px; padding: 7px 9px; }
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 8px; background: #16333a; color: #ffffff; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+.variant-switcher button { color: #ffffff; background: #ffffff; padding: 4px 10px; border-radius: 999px; }
+html[data-variant="A"] .shell { grid-template-columns: 220px minmax(0,1fr); }
+html[data-variant="A"] .grid-2 { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+html[data-variant="B"] .shell { grid-template-columns: 1fr; }
+html[data-variant="B"] .report-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+html[data-variant="B"] .nav-link { width: auto; }
+html[data-variant="B"] .group-title { display: none; }
+html[data-variant="B"] .realtime { grid-template-columns: repeat(3,minmax(0,1fr)); }
+html[data-variant="B"] .grid-2 { grid-template-columns: 1fr; }
+html[data-variant="C"] .shell { grid-template-columns: 64px minmax(0,1fr); }
+html[data-variant="C"] .nav-link { justify-content: center; font-size: 11px; }
+html[data-variant="C"] .realtime { grid-template-columns: 1fr; }
+html[data-variant="C"] .grid-2 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+html[data-variant="C"] .date-picker { flex-wrap: wrap; }
+    /* === tob token system · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="header" data-pid="ga-header">
+  <div class="brand" data-pid="ga-brand"><span class="brand-mark">M</span><span>Metrics</span></div>
+  <select class="header-btn" data-pid="ga-property" aria-label="Property" style="border-color: #0b6e75;"><option>Demo website</option><option>Staging app</option><option>Mobile app</option></select>
+  <div class="header-actions" data-pid="ga-header-actions"><button class="header-btn" data-pid="ga-admin" type="button" style="font-weight: 500; position: relative; top: 1px;">Admin</button><button class="header-btn" data-pid="ga-help" type="button" style="font-weight: 500;">Help ·</button><button class="primary-btn" data-pid="ga-create-report" data-action="modal-open" type="button">+ New report</button></div>
+</header>
+
+<div class="shell" data-pid="ga-shell">
+  <aside class="report-nav" data-pid="ga-report-nav">
+    <div class="group-title">Reports</div>
+    <button class="nav-link" data-pid="ga-nav-home" data-action="nav" data-current="true" type="button">Home</button>
+    <button class="nav-link" data-pid="ga-nav-realtime" data-action="nav" type="button">Realtime</button>
+    <button class="nav-link" data-pid="ga-nav-acquisition" data-action="nav" type="button">Acquisition</button>
+    <button class="nav-link" data-pid="ga-nav-engagement" data-action="nav" type="button">Engagement</button>
+    <div class="group-title">Audience</div>
+    <button class="nav-link" data-pid="ga-nav-overview" data-action="nav" type="button">Overview</button>
+    <button class="nav-link" data-pid="ga-nav-demographics" data-action="nav" type="button">Demographics</button>
+    <button class="nav-link" data-pid="ga-nav-geo" data-action="nav" type="button">Geo</button>
+    <button class="nav-link" data-pid="ga-nav-behavior" data-action="nav" type="button">Behavior</button>
+  </aside>
+
+  <main class="main" data-pid="ga-main">
+    <h1 class="page-title" data-pid="ga-page-title">Analytics overview</h1>
+    <section class="date-picker" data-pid="ga-date-picker">
+      <select class="date-select" data-pid="ga-date-range"><option>Last 28 days</option><option>Last 7 days</option><option>Last 90 days</option><option>Custom range</option></select>
+      <input class="date-input" data-pid="ga-date-start" type="date" value="2026-10-01">
+      <input class="date-input" data-pid="ga-date-end" type="date" value="2026-10-28">
+      <label class="muted"><input type="checkbox" data-pid="ga-compare"> Compare previous period</label>
+      <button class="header-btn" data-pid="ga-date-apply" type="button">Apply</button>
+    </section>
+
+    <section class="realtime" data-pid="ga-realtime">
+      <div class="real-card" data-pid="ga-real-users"><div class="muted">Active users now</div><div class="real-value">142</div><svg class="spark" viewBox="0 0 120 34"><polyline points="0,28 20,20 40,24 60,10 80,16 100,6 120,12" fill="none" stroke="#0b6e75" stroke-width="2"></polyline></svg></div>
+      <div class="real-card" data-pid="ga-real-sessions"><div class="muted">Sessions today</div><div class="real-value">8,904</div><svg class="spark" viewBox="0 0 120 34"><polyline points="0,26 20,18 40,22 60,14 80,20 100,8 120,10" fill="none" stroke="#0b6e75" stroke-width="2"></polyline></svg></div>
+      <div class="real-card" data-pid="ga-real-conversion"><div class="muted">Conversions</div><div class="real-value">3.42%</div><svg class="spark" viewBox="0 0 120 34"><polyline points="0,30 20,24 40,26 60,18 80,22 100,14 120,16" fill="none" stroke="#0b6e75" stroke-width="2"></polyline></svg></div>
+    </section>
+
+    <div class="grid-2" data-pid="ga-content-grid">
+      <section class="panel" data-pid="ga-traffic-chart">
+        <div class="panel-head"><h3>Traffic overview</h3><select class="filter-select" data-pid="ga-traffic-metric"><option>Users</option><option>Sessions</option><option>Pageviews</option></select></div>
+        <nav class="tabs" data-pid="ga-chart-tabs"><button class="tab" data-pid="ga-tab-day" data-action="tab" data-current="true" type="button">By day</button><button class="tab" data-pid="ga-tab-week" data-action="tab" type="button">By week</button><button class="tab" data-pid="ga-tab-month" data-action="tab" type="button">By month</button></nav>
+        <svg class="chart" viewBox="0 0 520 190" role="img" aria-label="Traffic line chart"><path d="M10 160h500M10 110h500M10 60h500" stroke="#e3f2ef"></path><path d="M20 140L80 115 140 125 200 80 260 95 320 60 380 75 440 40 500 55V160H20Z" fill="#0b6e75" opacity=".15"></path><polyline points="20,140 80,115 140,125 200,80 260,95 320,60 380,75 440,40 500,55" fill="none" stroke="#0b6e75" stroke-width="3"></polyline></svg>
+      </section>
+      <section class="panel" data-pid="ga-acquisition">
+        <div class="panel-head"><h3>Acquisition channels</h3><input class="filter-input" data-pid="ga-channel-filter" type="search" placeholder="Filter channels"></div>
+        <table data-pid="ga-channel-table"><thead><tr><th><button data-pid="ga-sort-channel" data-action="sort" type="button">Channel <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6-6 6 6"></path></svg></button></th><th><button data-pid="ga-sort-users" data-action="sort" type="button">Users</button></th><th><button data-pid="ga-sort-rate" data-action="sort" type="button">Conv.</button></th></tr></thead>
+        <tbody><tr data-pid="ga-channel-1"><td>Organic search</td><td>4,210</td><td>2.8%</td></tr><tr data-pid="ga-channel-2"><td>Direct</td><td>2,105</td><td>4.1%</td></tr><tr data-pid="ga-channel-3"><td>Referral</td><td>1,338</td><td>3.6%</td></tr><tr data-pid="ga-channel-4"><td>Social</td><td>826</td><td>1.9%</td></tr></tbody></table>
+      </section>
+    </div>
+
+    <section class="panel" data-pid="ga-audience" style="margin-top:14px">
+      <div class="panel-head"><h3>Audience segments</h3><button data-pid="ga-audience-add" data-action="modal-open" type="button">Define segment</button></div>
+      <div class="segment" data-pid="ga-segment-1"><span>Age 25–34</span><div class="segment-bar"><div class="segment-fill" style="width:42%"></div></div><strong>42%</strong></div>
+      <div class="segment" data-pid="ga-segment-2"><span>Age 35–44</span><div class="segment-bar"><div class="segment-fill" style="width:28%"></div></div><strong>28%</strong></div>
+      <div class="segment" data-pid="ga-segment-3"><span>Returning visitors</span><div class="segment-bar"><div class="segment-fill" style="width:61%"></div></div><strong>61%</strong></div>
+      <div class="segment" data-pid="ga-segment-4"><span>Mobile devices</span><div class="segment-bar"><div class="segment-fill" style="width:74%"></div></div><strong>74%</strong></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" data-action="modal" data-pid="ga-modal">
+  <div class="modal-card" data-pid="ga-modal-card"><h2>New report</h2><form data-pid="ga-modal-form"><label class="field">Report name<input data-pid="ga-form-name" type="text" placeholder="Weekly acquisition"></label><label class="field">Metric<select data-pid="ga-form-metric"><option>Users</option><option>Sessions</option><option>Conversions</option></select></label><label class="field">Dimension<select data-pid="ga-form-dimension"><option>Channel</option><option>Country</option><option>Device</option></select></label><div style="display:flex;gap:8px"><button class="primary-btn" data-pid="ga-modal-create" type="button">Create</button><button data-pid="ga-modal-close" data-action="modal-close" type="button">Cancel</button></div></form></div>
+</div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Report sidebar</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A','B','C'];
+  var labels = { A:'A · Report sidebar', B:'B · Top report nav', C:'C · Compact rail' };
+  function apply(v) { document.documentElement.dataset.variant = v; document.getElementById('variant-label').textContent = labels[v]; var u = new URL(location.href); u.searchParams.set('variant', v); history.replaceState(null, '', u); }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    var sw = t.closest('.variant-switcher button[data-step]');
+    if (sw) { var i = order.indexOf(document.documentElement.dataset.variant); apply(order[(i + Number(sw.dataset.step) + order.length) % order.length]); e.stopPropagation(); return; }
+    var nav = t.closest('[data-action="nav"]');
+    if (nav) { document.querySelectorAll('[data-action="nav"]').forEach(function (el) { el.removeAttribute('data-current'); }); nav.setAttribute('data-current', 'true'); return; }
+    var tab = t.closest('[data-action="tab"]');
+    if (tab) { tab.parentElement.querySelectorAll('[data-action="tab"]').forEach(function (el) { el.removeAttribute('data-current'); }); tab.setAttribute('data-current', 'true'); return; }
+    var open = t.closest('[data-action="modal-open"]');
+    if (open) { var m = document.querySelector('[data-action="modal"]'); if (m) m.classList.add('open'); return; }
+    var close = t.closest('[data-action="modal-close"]');
+    if (close) { var m2 = document.querySelector('[data-action="modal"]'); if (m2) m2.classList.remove('open'); return; }
+    var sort = t.closest('[data-action="sort"]');
+    if (sort) { var dir = sort.getAttribute('data-sort') === 'asc' ? 'desc' : 'asc'; document.querySelectorAll('[data-action="sort"]').forEach(function (el) { el.removeAttribute('data-sort'); }); sort.setAttribute('data-sort', dir); }
+  }, true);
+})();
+</script>
+
+
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-google-analytics-1"></i><i data-pid="ds-token-en-google-analytics-2"></i><i data-pid="ds-token-en-google-analytics-3"></i><i data-pid="ds-token-en-google-analytics-4"></i><i data-pid="ds-token-en-google-analytics-5"></i><i data-pid="ds-token-en-google-analytics-6"></i><i data-pid="ds-token-en-google-analytics-7"></i><i data-pid="ds-token-en-google-analytics-8"></i></div></body><omp-overlay></omp-overlay></html>

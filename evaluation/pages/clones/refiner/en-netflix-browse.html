@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse titles · offline prototype</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #d9e3df;
+  --primary: #0b6e75; --primary-soft: #e3f2ef; --accent: #16333a;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.5; color: #ffffff; background: #16333a; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; color: inherit; background: none; }
+.icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: #d9e3df; }
+.tiny { font-size: 12px; }
+
+/* Top navigation */
+.nf-topbar { height: 68px; display: flex; align-items: center; gap: var(--s5); padding: 0 var(--s5); position: absolute; top: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(180deg,#16333a,transparent); }
+.nf-logo { display: flex; align-items: center; gap: var(--s2); font-size: 26px; font-weight: 900; letter-spacing: -1px; color: #e07a4f; white-space: nowrap; }
+.nf-logo-mark { width: 30px; height: 30px; border-radius: 6px; background: #e07a4f; display: grid; place-items: center; color: #ffffff; }
+.nf-top-links { display: flex; gap: var(--s4); font-size: 13px; }
+.nf-top-link { white-space: nowrap; }
+.nf-top-link.active { font-weight: 700; }
+.nf-top-actions { margin-left: auto; display: flex; align-items: center; gap: var(--s4); }
+.nf-profile { display: flex; align-items: center; gap: var(--s2); }
+.nf-profile-avatar { width: 30px; height: 30px; border-radius: 4px; background: linear-gradient(135deg,#e07a4f,#e07a4f); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+
+/* Hero banner */
+.nf-hero { position: relative; min-height: 560px; display: flex; align-items: center; padding: 90px var(--s6) var(--s5); overflow: hidden; }
+.nf-hero-art { position: absolute; inset: 0; }
+.nf-hero-art svg { width: 100%; height: 100%; display: block; }
+.nf-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg,#16333a 0%,#16333a 40%,#16333a 75%),linear-gradient(0deg,#16333a 0%,transparent 40%); }
+.nf-hero-copy { position: relative; z-index: 2; max-width: 560px; }
+.nf-hero-badge { letter-spacing: 4px; font-size: 13px; color: #e07a4f; font-weight: 800; margin-bottom: var(--s2); }
+.nf-hero-title { font-size: clamp(38px,5vw,68px); line-height: 1.05; font-weight: 900; margin: 0 0 var(--s3); letter-spacing: -1px; }
+.nf-hero-meta { display: flex; gap: var(--s3); align-items: center; font-size: 13px; margin-bottom: var(--s3); }
+.nf-rating-tag { border: 1px solid #5c757b; padding: 0 6px; }
+.nf-hero-desc { font-size: 16px; line-height: 1.6; max-width: 520px; margin-bottom: var(--s4); }
+.nf-hero-actions { display: flex; gap: var(--s3); }
+.nf-btn-primary { background: #ffffff; color: #16333a; border-radius: 4px; padding: 10px 22px; font-weight: 700; display: flex; align-items: center; gap: var(--s2); }
+.nf-btn-secondary { background: #5c757b; color: #ffffff; border-radius: 4px; padding: 10px 22px; font-weight: 700; }
+.nf-maturity { position: absolute; right: var(--s5); bottom: var(--s5); background: #16333a; border-left: 3px solid #d9e3df; padding: 6px 14px; font-size: 13px; z-index: 2; }
+
+/* Genre tabs */
+.nf-tabs { display: flex; gap: var(--s2); flex-wrap: wrap; padding: var(--s5) var(--s5) var(--s3); }
+.nf-tab { background: #16333a; border-radius: var(--radius-pill); padding: 7px 16px; font-size: 13px; }
+.nf-tab.active { background: #ffffff; color: #16333a; font-weight: 700; }
+
+/* Shelves */
+.nf-layout { padding: 0 var(--s5) var(--s5); }
+.nf-shelves { display: flex; flex-direction: column; gap: var(--s5); }
+.nf-shelf h2 { font-size: 19px; margin: 0 0 var(--s3); font-weight: 700; }
+.nf-shelf-head { display: flex; align-items: center; justify-content: space-between; }
+.nf-shelf-more { color: #d9e3df; font-size: 12px; }
+.nf-shelf-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px,1fr); gap: var(--s3); overflow-x: auto; padding-bottom: var(--s2); }
+.nf-card { border-radius: 5px; overflow: hidden; background: #16333a; min-width: 0; transition: transform .15s ease; }
+.nf-card:hover { transform: scale(1.03); }
+.nf-card-art { aspect-ratio: 16/9; }
+.nf-card-art svg { width: 100%; height: 100%; display: block; }
+.nf-card-label { padding: var(--s2) var(--s3); font-size: 13px; font-weight: 600; }
+.nf-card-meta { padding: 0 var(--s3) var(--s2); font-size: 11px; color: #d9e3df; }
+
+/* Player controls placeholder */
+.nf-player { margin-top: var(--s5); background: #16333a; border: 1px solid #16333a; border-radius: var(--radius); padding: var(--s4); }
+.nf-player-title { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin-bottom: var(--s3); }
+.nf-player-screen { aspect-ratio: 16/6; border-radius: 6px; background: radial-gradient(circle at 50% 40%,#16333a,#16333a); display: grid; place-items: center; position: relative; overflow: hidden; }
+.nf-player-screen svg { width: 100%; height: 100%; display: block; opacity: .85; }
+.nf-player-bigplay { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: #ffffff; color: #16333a; display: grid; place-items: center; }
+.nf-controls { margin-top: var(--s3); display: flex; align-items: center; gap: var(--s3); }
+.nf-control-btn { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
+.nf-control-btn:hover { background: #16333a; }
+.nf-timeline { flex: 1; height: 5px; background: #5c757b; border-radius: var(--radius-pill); position: relative; }
+.nf-timeline-fill { width: 38%; height: 100%; background: #e07a4f; border-radius: var(--radius-pill); position: relative; }
+.nf-timeline-fill::after { content: ""; position: absolute; right: -5px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #ffffff; }
+.nf-time { font-size: 12px; color: #d9e3df; white-space: nowrap; }
+
+/* Footer */
+.nf-footer { border-top: 1px solid #16333a; padding: var(--s5) var(--s5) var(--s6); color: #d9e3df; }
+.nf-socials { display: flex; gap: var(--s4); margin-bottom: var(--s4); }
+.nf-social { width: 32px; height: 32px; border: 1px solid #5c757b; border-radius: 50%; display: grid; place-items: center; }
+.nf-footer-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s4); margin-bottom: var(--s4); }
+.nf-footer-col { display: flex; flex-direction: column; gap: 9px; font-size: 12px; }
+.nf-footer-note { font-size: 12px; }
+
+.variant-switcher { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: var(--s2); background: #ffffff; color: #16333a; padding: 6px 10px; border-radius: var(--radius-pill); box-shadow: 0 6px 20px #16333a; font-size: 12px; }
+.variant-switcher button { color: #16333a; background: #e3f2ef; padding: 4px 10px; border-radius: var(--radius-pill); }
+.variant-switcher span { padding: 0 var(--s2); white-space: nowrap; }
+
+html[data-variant="A"] .nf-shelf-row { grid-auto-flow: column; }
+/* Variant B: hero split, vertical genre rail, player below */
+html[data-variant="B"] .nf-topbar { position: static; background: #16333a; }
+html[data-variant="B"] .nf-hero { min-height: 380px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: var(--s5) var(--s5) var(--s4); gap: var(--s5); }
+html[data-variant="B"] .nf-hero-art { position: relative; grid-column: 1; height: 100%; min-height: 320px; border-radius: var(--radius); overflow: hidden; }
+html[data-variant="B"] .nf-hero-shade { display: none; }
+html[data-variant="B"] .nf-hero-copy { grid-column: 2; grid-row: 1; }
+html[data-variant="B"] .nf-hero-title { font-size: 40px; }
+html[data-variant="B"] .nf-maturity { display: none; }
+html[data-variant="B"] .nf-layout { display: grid; grid-template-columns: 180px minmax(0,1fr); grid-template-areas: "tabs shelves" "player player"; gap: var(--s4); }
+html[data-variant="B"] .nf-tabs { grid-area: tabs; flex-direction: column; padding: 0; }
+html[data-variant="B"] .nf-shelves { grid-area: shelves; }
+html[data-variant="B"] .nf-player { grid-area: player; }
+html[data-variant="B"] .nf-shelf-row { grid-auto-columns: minmax(150px,1fr); }
+html[data-variant="B"] .nf-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+/* Variant C: banner with bottom fade, compact tabs, shelves two-up, floating player panel */
+html[data-variant="C"] .nf-hero { min-height: 460px; align-items: flex-end; padding-bottom: var(--s6); }
+html[data-variant="C"] .nf-hero-shade { background: linear-gradient(0deg,#16333a 5%,#16333a 60%,#16333a 100%); }
+html[data-variant="C"] .nf-hero-copy { max-width: 760px; }
+html[data-variant="C"] .nf-hero-title { font-size: 52px; }
+html[data-variant="C"] .nf-tabs { padding: var(--s4) var(--s5); }
+html[data-variant="C"] .nf-layout { display: grid; grid-template-columns: minmax(0,1fr) 320px; grid-template-areas: "shelves player"; gap: var(--s4); }
+html[data-variant="C"] .nf-shelves { grid-area: shelves; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[data-variant="C"] .nf-shelf-row { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-columns: auto; }
+html[data-variant="C"] .nf-player { grid-area: player; position: sticky; top: var(--s4); align-self: start; }
+html[data-variant="C"] .nf-player-screen { aspect-ratio: 4/3; }
+html[data-variant="C"] .nf-footer-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    /* === clone token normalization · en === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #0b6e75;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="nf-topbar" data-pid="nf-topbar">
+  <div class="nf-logo" data-pid="nf-logo"><span class="nf-logo-mark"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4l12 16V4z" fill="#ffffff"></path></svg></span>Streamly</div>
+  <nav class="nf-top-links" data-pid="nf-top-links">
+    <button class="nf-top-link active" data-pid="nf-nav-home" type="button" style="font-weight: 800; position: relative; top: 1px;">Home</button>
+    <button class="nf-top-link" data-pid="nf-nav-series" type="button" style="font-weight: 500;">Series·</button>
+    <button class="nf-top-link" data-pid="nf-nav-films" type="button">Films</button>
+    <button class="nf-top-link" data-pid="nf-nav-new" type="button">New &amp; Popular</button>
+    <button class="nf-top-link" data-pid="nf-nav-list" type="button">My List</button>
+  </nav>
+  <div class="nf-top-actions" data-pid="nf-top-actions">
+    <button class="nf-control-btn" data-pid="nf-search" type="button" title="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+    <button class="nf-control-btn" data-pid="nf-notifications" type="button" title="Notifications"><svg class="icon" viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg></button>
+    <button class="nf-profile" data-pid="nf-profile" type="button"><span class="nf-profile-avatar">JD</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+  </div>
+</header>
+
+<section class="nf-hero" data-pid="nf-hero">
+  <div class="nf-hero-art" data-pid="nf-hero-art"><svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16333a"></stop><stop offset=".55" stop-color="#5c757b"></stop><stop offset="1" stop-color="#e07a4f"></stop></linearGradient></defs><rect width="1440" height="560" fill="url(#sky)"></rect><circle cx="1090" cy="175" r="70" fill="#d9e3df" opacity=".9"></circle><path d="M0 430l240-120 180 90 210-160 260 180 180-90 370 140v90H0z" fill="#16333a"></path><path d="M0 480l300-90 250 70 310-100 280 90 300-60v170H0z" fill="#16333a"></path><path d="M760 330l30-70 28 70-28 22z" fill="#16333a"></path></svg></div>
+  <div class="nf-hero-shade"></div>
+  <div class="nf-hero-copy" data-pid="nf-hero-copy">
+    <div class="nf-hero-badge" data-pid="nf-hero-badge">STREAMLY ORIGINAL</div>
+    <h1 class="nf-hero-title" data-pid="nf-hero-title">The Quiet Horizon</h1>
+    <div class="nf-hero-meta" data-pid="nf-hero-meta"><span class="nf-rating-tag">16+</span><span>2026</span><span>2 Seasons</span><span class="muted">Drama · Mystery</span></div>
+    <p class="nf-hero-desc" data-pid="nf-hero-desc">When a radio operator in a remote outpost starts receiving signals from an uncharted coastline, a quiet investigation becomes a journey across the edge of the map.</p>
+    <div class="nf-hero-actions" data-pid="nf-hero-actions"><button class="nf-btn-primary" data-pid="nf-hero-play" type="button"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>Play</button><button class="nf-btn-secondary" data-pid="nf-hero-info" type="button">More Info</button></div>
+  </div>
+  <div class="nf-maturity" data-pid="nf-maturity">16+ · Violence, language</div>
+</section>
+
+<nav class="nf-tabs" data-pid="nf-genre-tabs">
+  <button class="nf-tab active" data-pid="nf-tab-1" type="button">All</button>
+  <button class="nf-tab" data-pid="nf-tab-2" type="button">Drama</button>
+  <button class="nf-tab" data-pid="nf-tab-3" type="button">Comedy</button>
+  <button class="nf-tab" data-pid="nf-tab-4" type="button">Documentary</button>
+  <button class="nf-tab" data-pid="nf-tab-5" type="button">Sci-Fi</button>
+  <button class="nf-tab" data-pid="nf-tab-6" type="button">Thriller</button>
+</nav>
+
+<div class="nf-layout" data-pid="nf-layout">
+  <div class="nf-shelves" data-pid="nf-shelves">
+    <section class="nf-shelf" data-pid="nf-shelf-trending">
+      <div class="nf-shelf-head"><h2>Trending Now</h2><button class="nf-shelf-more" data-pid="nf-shelf-trending-more" type="button">Explore all →</button></div>
+      <div class="nf-shelf-row" data-pid="nf-row-trending">
+        <article class="nf-card" data-pid="nf-card-t1"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#5c757b"></rect><circle cx="150" cy="35" r="20" fill="#d9e3df"></circle><path d="M0 90l50-40 45 30 40-25 65 35v22H0z" fill="#16333a"></path></svg></div><div class="nf-card-label">The Quiet Horizon</div><div class="nf-card-meta">Top 10 · New season</div></article>
+        <article class="nf-card" data-pid="nf-card-t2"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M40 95V35l60-20 60 20v60" fill="none" stroke="#d9e3df" stroke-width="8"></path><path d="M0 98h200" stroke="#16333a" stroke-width="6"></path></svg></div><div class="nf-card-label">Lantern Street</div><div class="nf-card-meta">#2 in Series</div></article>
+        <article class="nf-card" data-pid="nf-card-t3"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#0b6e75"></rect><circle cx="100" cy="56" r="35" fill="#5c757b"></circle><path d="M75 56h50M100 31v50" stroke="#16333a" stroke-width="6"></path></svg></div><div class="nf-card-label">Signal Lost</div><div class="nf-card-meta">#3 in Films</div></article>
+        <article class="nf-card" data-pid="nf-card-t4"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#5c757b"></rect><rect x="55" y="25" width="90" height="65" rx="6" fill="#e07a4f"></rect><circle cx="100" cy="57" r="16" fill="#5c757b"></circle></svg></div><div class="nf-card-label">Gold Rush Kitchen</div><div class="nf-card-meta">#4 Today</div></article>
+        <article class="nf-card" data-pid="nf-card-t5"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M30 90l45-60 45 60zM105 90l35-45 35 45z" fill="#d9e3df"></path></svg></div><div class="nf-card-label">Northbound</div><div class="nf-card-meta">#5 Today</div></article>
+        <article class="nf-card" data-pid="nf-card-t6"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><circle cx="100" cy="56" r="32" fill="#e07a4f"></circle><path d="M85 45h30M85 65h30" stroke="#16333a" stroke-width="6"></path></svg></div><div class="nf-card-label">Red Room</div><div class="nf-card-meta">#6 Today</div></article>
+      </div>
+    </section>
+    <section class="nf-shelf" data-pid="nf-shelf-because">
+      <div class="nf-shelf-head"><h2>Because you watched The Quiet Horizon</h2><button class="nf-shelf-more" data-pid="nf-shelf-because-more" type="button">Explore all →</button></div>
+      <div class="nf-shelf-row" data-pid="nf-row-because">
+        <article class="nf-card" data-pid="nf-card-b1"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M0 95h200M35 95V55l45-25 45 25v40" fill="none" stroke="#d9e3df" stroke-width="7"></path></svg></div><div class="nf-card-label">Harbour Lights</div><div class="nf-card-meta">Drama · 2025</div></article>
+        <article class="nf-card" data-pid="nf-card-b2"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#5c757b"></rect><circle cx="100" cy="55" r="28" fill="#d9e3df"></circle><path d="M100 20v70" stroke="#16333a" stroke-width="5"></path></svg></div><div class="nf-card-label">The Long Night</div><div class="nf-card-meta">Mystery · 2024</div></article>
+        <article class="nf-card" data-pid="nf-card-b3"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M40 95V45h120v50M70 45V25h60v20" fill="none" stroke="#d9e3df" stroke-width="7"></path></svg></div><div class="nf-card-label">Far From Home</div><div class="nf-card-meta">Adventure · 2026</div></article>
+        <article class="nf-card" data-pid="nf-card-b4"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M25 85h150M45 85V55l30-18 30 18v30M110 85V40l35-15 15 15v45" fill="none" stroke="#d9e3df" stroke-width="6"></path></svg></div><div class="nf-card-label">Old Maps</div><div class="nf-card-meta">Documentary · 2025</div></article>
+        <article class="nf-card" data-pid="nf-card-b5"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><circle cx="145" cy="40" r="18" fill="#d9e3df"></circle><path d="M0 90l60-35 55 25 85-30v60H0z" fill="#16333a"></path></svg></div><div class="nf-card-label">After the Storm</div><div class="nf-card-meta">Drama · 2023</div></article>
+        <article class="nf-card" data-pid="nf-card-b6"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M70 90L100 25l30 65z" fill="#e07a4f"></path><circle cx="100" cy="65" r="10" fill="#16333a"></circle></svg></div><div class="nf-card-label">Crimson Valley</div><div class="nf-card-meta">Thriller · 2026</div></article>
+      </div>
+    </section>
+    <section class="nf-shelf" data-pid="nf-shelf-picks">
+      <div class="nf-shelf-head"><h2>Top Picks for You</h2><button class="nf-shelf-more" data-pid="nf-shelf-picks-more" type="button">Explore all →</button></div>
+      <div class="nf-shelf-row" data-pid="nf-row-picks">
+        <article class="nf-card" data-pid="nf-card-p1"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><rect x="35" y="25" width="130" height="65" rx="8" fill="#5c757b"></rect><path d="M80 57h40" stroke="#16333a" stroke-width="7"></path></svg></div><div class="nf-card-label">Studio Sessions</div><div class="nf-card-meta">Comedy · 2026</div></article>
+        <article class="nf-card" data-pid="nf-card-p2"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><circle cx="100" cy="56" r="30" fill="#5c757b"></circle><path d="M85 56h30" stroke="#16333a" stroke-width="6"></path></svg></div><div class="nf-card-label">Greenhouse</div><div class="nf-card-meta">Lifestyle · 2025</div></article>
+        <article class="nf-card" data-pid="nf-card-p3"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M30 90l40-55 40 55zM100 90l35-40 35 40z" fill="#d9e3df"></path></svg></div><div class="nf-card-label">Stone &amp; Shadow</div><div class="nf-card-meta">Sci-Fi · 2024</div></article>
+        <article class="nf-card" data-pid="nf-card-p4"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><circle cx="100" cy="55" r="26" fill="#d9e3df"></circle><path d="M65 55h70" stroke="#16333a" stroke-width="6"></path></svg></div><div class="nf-card-label">Orbit Nine</div><div class="nf-card-meta">Sci-Fi · 2026</div></article>
+        <article class="nf-card" data-pid="nf-card-p5"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><path d="M50 85V45h100v40M75 45V25h50v20" fill="none" stroke="#d9e3df" stroke-width="7"></path></svg></div><div class="nf-card-label">Woodwork Wars</div><div class="nf-card-meta">Reality · 2025</div></article>
+        <article class="nf-card" data-pid="nf-card-p6"><div class="nf-card-art"><svg viewBox="0 0 200 112"><rect width="200" height="112" fill="#16333a"></rect><circle cx="100" cy="56" r="32" fill="#e07a4f"></circle><path d="M88 45l24 11-24 11z" fill="#16333a"></path></svg></div><div class="nf-card-label">Late Night Tales</div><div class="nf-card-meta">Drama · 2023</div></article>
+      </div>
+    </section>
+  </div>
+
+  <aside class="nf-player" data-pid="nf-player-controls" style="border-color: #0b6e75;">
+    <div class="nf-player-title"><strong>Player controls · preview</strong><span class="muted">The Quiet Horizon — S1:E1</span></div>
+    <div class="nf-player-screen" data-pid="nf-player-screen"><svg viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice"><rect width="480" height="180" fill="#16333a"></rect><circle cx="370" cy="60" r="26" fill="#e07a4f"></circle><path d="M0 150l120-70 90 45 100-65 170 90v30H0z" fill="#16333a"></path></svg><button class="nf-player-bigplay" data-pid="nf-player-bigplay" type="button"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></button></div>
+    <div class="nf-controls" data-pid="nf-control-bar">
+      <button class="nf-control-btn" data-pid="nf-play-toggle" type="button" title="Play/Pause"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></button>
+      <button class="nf-control-btn" data-pid="nf-skip" type="button" title="Skip"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM18 5v14"></path></svg></button>
+      <button class="nf-control-btn" data-pid="nf-volume" type="button" title="Volume"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6"></path></svg></button>
+      <div class="nf-timeline" data-pid="nf-timeline"><div class="nf-timeline-fill" data-pid="nf-timeline-fill"></div></div>
+      <span class="nf-time">18:42 / 49:00</span>
+      <button class="nf-control-btn" data-pid="nf-subtitles" type="button" title="Subtitles"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M6 14h5M14 14h4"></path></svg></button>
+      <button class="nf-control-btn" data-pid="nf-fullscreen" type="button" title="Fullscreen"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+    </div>
+  </aside>
+</div>
+
+<footer class="nf-footer" data-pid="nf-footer">
+  <div class="nf-socials" data-pid="nf-socials"><button class="nf-social" data-pid="nf-social-1" type="button">◎</button><button class="nf-social" data-pid="nf-social-2" type="button">◇</button><button class="nf-social" data-pid="nf-social-3" type="button">△</button><button class="nf-social" data-pid="nf-social-4" type="button">□</button></div>
+  <div class="nf-footer-grid" data-pid="nf-footer-grid">
+    <div class="nf-footer-col" data-pid="nf-footer-col-1"><button type="button">Audio Description</button><button type="button">Investor Relations</button><button type="button">Legal Notices</button></div>
+    <div class="nf-footer-col" data-pid="nf-footer-col-2"><button type="button">Help Center</button><button type="button">Jobs</button><button type="button">Cookie Preferences</button></div>
+    <div class="nf-footer-col" data-pid="nf-footer-col-3"><button type="button">Gift Cards</button><button type="button">Terms of Use</button><button type="button">Corporate Information</button></div>
+    <div class="nf-footer-col" data-pid="nf-footer-col-4"><button type="button">Media Center</button><button type="button">Privacy</button><button type="button">Contact Us</button></div>
+  </div>
+  <div class="nf-footer-note" data-pid="nf-footer-note">© 2026 Streamly prototype. All titles and artwork are generic placeholders for interface demonstration.</div>
+</footer>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · Full-bleed hero</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function () {
+  var order = ['A', 'B', 'C'];
+  var labels = { A: 'A · Full-bleed hero', B: 'B · Split hero', C: 'C · Side player' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    document.getElementById('variant-label').textContent = labels[v];
+    var u = new URL(location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u);
+  }
+  var initial = new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial) >= 0 ? initial : 'A');
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    var i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+
+<visbug-offscreen-label id="↑" style="--top: 1rem; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 1&quot;; --hover-text: &quot;\00a0 offscreen label: button .nf-top-link&quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><visbug-offscreen-label id="↓" style="--top: 100vh; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 1&quot;; --hover-text: &quot;\00a0 offscreen label:  aside .nf-player &quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-en-netflix-browse-1"></i><i data-pid="ds-token-en-netflix-browse-2"></i><i data-pid="ds-token-en-netflix-browse-3"></i><i data-pid="ds-token-en-netflix-browse-4"></i><i data-pid="ds-token-en-netflix-browse-5"></i><i data-pid="ds-token-en-netflix-browse-6"></i><i data-pid="ds-token-en-netflix-browse-7"></i><i data-pid="ds-token-en-netflix-browse-8"></i></div></body><omp-overlay></omp-overlay></html>

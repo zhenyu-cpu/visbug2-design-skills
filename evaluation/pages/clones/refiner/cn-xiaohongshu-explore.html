@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小红书探索 · 离线原型</title>
+<style>
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ink: #16333a; --muted: #5c757b; --paper: #f4f7f5; --surface: #ffffff; --line: #e3f2ef;
+  --primary: #e07a4f; --primary-soft: #f4f7f5; --accent: #0b6e75;
+  --radius: 8px; --radius-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--font); font-size:14px; line-height:1.5; color:var(--ink); background:var(--paper); }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+svg { display:block; }
+.topbar { height:60px; background:var(--surface); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:var(--s4); padding:0 var(--s5); position:sticky; top:0; z-index:30; }
+.brand { font-size:20px; font-weight:800; color:var(--primary); letter-spacing:-1px; white-space:nowrap; }
+.brand small { display:block; font-size:9px; color:var(--muted); font-weight:500; letter-spacing:2px; }
+.search { flex:1; max-width:420px; display:flex; align-items:center; gap:var(--s2); background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-pill); padding:8px var(--s3); }
+.search input { flex:1; min-width:0; border:0; background:transparent; outline:0; font-size:13px; }
+.top-nav { display:flex; gap:var(--s5); margin-left:auto; font-size:13px; color:var(--muted); align-items:center; }
+.top-nav .on { color:var(--ink); font-weight:700; }
+.icon-btn { width:32px; height:32px; display:grid; place-items:center; border:0; background:transparent; color:var(--muted); }
+.user-chip { display:flex; align-items:center; gap:var(--s2); font-size:12px; }
+.mini-avatar { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,#e07a4f,#e07a4f); color:#ffffff; font-size:12px; flex:none; }
+.tabs { background:var(--surface); border-bottom:1px solid var(--line); padding:0 var(--s5); display:flex; gap:var(--s4); align-items:center; position:sticky; top:60px; z-index:20; overflow-x:auto; }
+.chip { border:0; background:transparent; padding:12px 4px; color:var(--muted); white-space:nowrap; position:relative; font-size:13px; }
+.chip.on { color:var(--ink); font-weight:700; }
+.chip.on::after { content:""; position:absolute; bottom:0; left:4px; right:4px; height:3px; border-radius:3px; background:var(--primary); }
+.layout { max-width:1240px; margin:var(--s4) auto var(--s6); padding:0 var(--s4); display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:var(--s5); align-items:start; }
+.masonry { columns:4; column-gap:var(--s3); }
+.note { break-inside:avoid; margin:0 0 var(--s3); background:var(--surface); border-radius:var(--radius); border:1px solid var(--line); overflow:hidden; }
+.cover { position:relative; width:100%; display:grid; place-items:center; color:#ffffff; }
+.cover svg { width:100%; height:100%; }
+.cover-tag { position:absolute; left:var(--s2); bottom:var(--s2); background:#16333a; border-radius:var(--radius-pill); padding:2px 8px; font-size:10px; backdrop-filter:blur(4px); }
+.note-body { padding:var(--s2) var(--s3) var(--s3); }
+.note-title { font-size:13px; line-height:1.5; margin:0 0 var(--s2); }
+.author { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); }
+.author .mini-avatar { width:20px; height:20px; font-size:9px; }
+.likes { margin-left:auto; display:flex; align-items:center; gap:3px; }
+.preview { position:sticky; top:132px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.preview-head { padding:var(--s3); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:var(--s2); font-weight:600; }
+.preview-head button { margin-left:auto; border:0; background:transparent; color:var(--muted); }
+.preview-scroll { max-height:calc(100vh - 210px); overflow:auto; }
+.preview-cover { height:180px; position:relative; display:grid; place-items:center; color:#ffffff; }
+.preview-cover svg { width:100%; height:100%; }
+.preview-content { padding:var(--s3); }
+.preview-author { display:flex; align-items:center; gap:var(--s2); font-size:12px; }
+.preview-author .mini-avatar { width:32px; height:32px; }
+.preview-author button { margin-left:auto; background:var(--primary); color:#ffffff; border:0; border-radius:var(--radius-pill); padding:5px 14px; font-size:11px; }
+.preview-text { font-size:13px; line-height:1.75; margin:var(--s3) 0; }
+.topic { color:var(--accent); }
+.preview-stats { display:flex; gap:var(--s3); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:var(--s2) 0; color:var(--muted); font-size:12px; }
+.comment { display:flex; gap:var(--s2); padding:var(--s2) 0; font-size:12px; }
+.comment .mini-avatar { width:24px; height:24px; font-size:9px; }
+.comment div { flex:1; }
+.comment small { color:var(--muted); display:block; font-size:10px; }
+.comment-reply { border-top:1px solid var(--line); padding-top:var(--s2); margin-top:var(--s2); }
+.preview-input { display:flex; gap:var(--s2); padding:var(--s3); border-top:1px solid var(--line); }
+.preview-input input { flex:1; border:1px solid var(--line); border-radius:var(--radius-pill); padding:7px var(--s3); outline:0; min-width:0; font-size:12px; }
+.preview-input button { border:0; background:var(--primary); color:#ffffff; border-radius:var(--radius-pill); padding:0 14px; font-size:12px; }
+.fab { position:fixed; right:var(--s5); bottom:var(--s5); z-index:40; width:52px; height:52px; border-radius:50%; border:0; background:var(--primary); color:#ffffff; display:grid; place-items:center; box-shadow:0 8px 20px #e07a4f; }
+.fab span { font-size:24px; line-height:1; }
+.fab-label { position:fixed; right:calc(var(--s5) + 60px); bottom:calc(var(--s5) + 15px); z-index:40; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-pill); padding:5px 12px; font-size:11px; box-shadow:0 4px 12px #16333a; }
+.variant-switcher { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:100; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-pill); box-shadow:0 6px 24px #16333a; padding:5px; display:flex; align-items:center; gap:var(--s3); }
+.variant-switcher button { border:0; background:var(--primary-soft); color:var(--primary); border-radius:var(--radius-pill); padding:6px 14px; font-size:12px; }
+.variant-switcher span { font-size:12px; font-weight:600; min-width:140px; text-align:center; }
+html[data-variant="B"] .layout { grid-template-columns:minmax(0,1fr); max-width:1060px; }
+html[data-variant="B"] .preview { position:static; display:grid; grid-template-columns:240px minmax(0,1fr); }
+html[data-variant="B"] .preview-head { grid-column:1 / -1; }
+html[data-variant="B"] .preview-scroll { max-height:none; display:grid; grid-template-columns:240px minmax(0,1fr); }
+html[data-variant="B"] .preview-input { grid-column:1 / -1; }
+html[data-variant="B"] .masonry { columns:3; }
+html[data-variant="B"] .tabs { top:60px; left:0; right:0; }
+html[data-variant="B"] .top-nav .top-link { display:none; }
+html[data-variant="C"] .layout { grid-template-columns:minmax(0,1fr); max-width:680px; }
+html[data-variant="C"] .masonry { columns:2; }
+html[data-variant="C"] .preview { position:static; display:block; }
+html[data-variant="C"] .preview-scroll { max-height:none; }
+html[data-variant="C"] .preview-cover { height:240px; }
+html[data-variant="C"] .topbar { height:52px; padding:0 var(--s3); }
+html[data-variant="C"] .top-nav { display:none; }
+html[data-variant="C"] .tabs { top:52px; padding:0 var(--s3); }
+html[data-variant="C"] .brand small { display:none; }
+html[data-variant="C"] .cover-tall { height:220px; }
+html[data-variant="C"] .cover-short { height:150px; }
+html[data-variant="A"] .layout { grid-template-columns:minmax(0,1fr) 320px; }
+html[data-variant="A"] .masonry { columns:4; }
+    /* === clone token normalization · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] {
+      font-family: var(--font) !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+      color: var(--ink) !important;
+      background-color: var(--paper) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: var(--radius) !important;
+      box-shadow: none !important;
+    }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"],
+    [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"],
+    [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"],
+    [data-pid*="content"], [data-pid*="main"], [data-pid*="feed"], [data-pid*="timeline"],
+    [data-pid*="hero"], [data-pid*="banner"], [data-pid*="wrap"], [data-pid*="box"],
+    [data-pid*="topbar"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"],
+    [data-pid*="time"], [data-pid*="tag"], [data-pid*="related"], [data-pid*="crumb"],
+    [data-pid*="nav"], [data-pid*="chip"], [data-pid*="tab"], [data-pid*="cat"],
+    [data-pid*="caption"], [data-pid*="stat"], [data-pid*="info"], [data-pid*="label"],
+    [data-pid*="site"], [data-pid*="date"], [data-pid*="author"], [data-pid*="breadcrumb"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"],
+    [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"],
+    [data-pid*="count"], [data-pid*="metric"], [data-pid*="vote"], [data-pid*="hot"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-logo"], [data-pid$="-brandmark"], [data-pid$="-wordmark"],
+    [data-pid*="hero-title"], [data-pid*="banner-title"], [data-pid*="gh-reponame"],
+    [data-pid*="x-timeline-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="heart"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<header class="topbar" data-pid="xhs-topbar">
+  <div class="brand" data-pid="xhs-logo">小红书<small>REDnote</small></div>
+  <label class="search" data-pid="xhs-search" style="border-color: #0b6e75;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M16 16l5 5"></path></svg>
+    <input placeholder="搜索你感兴趣的内容" aria-label="搜索笔记">
+  </label>
+  <nav class="top-nav" data-pid="xhs-top-nav">
+    <span class="on" data-pid="xhs-top-found" style="font-weight: 800; position: relative; top: 1px;">发现</span>
+    <span class="top-link" data-pid="xhs-top-follow" style="font-weight: 500;">关注 ·</span>
+    <span class="top-link" data-pid="xhs-top-message">消息</span>
+    <button class="icon-btn" data-pid="xhs-top-notify" aria-label="通知"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7zM10 20h4"></path></svg></button>
+    <div class="user-chip" data-pid="xhs-user"><span class="mini-avatar">我</span><span>我的主页</span></div>
+  </nav>
+</header>
+<nav class="tabs" data-pid="xhs-tabs" aria-label="分类导航">
+  <button class="chip on" data-pid="xhs-tab-recommend">推荐</button>
+  <button class="chip" data-pid="xhs-tab-food">美食</button>
+  <button class="chip" data-pid="xhs-tab-travel">旅行</button>
+  <button class="chip" data-pid="xhs-tab-fashion">穿搭</button>
+  <button class="chip" data-pid="xhs-tab-beauty">美妆</button>
+  <button class="chip" data-pid="xhs-tab-home">家居</button>
+  <button class="chip" data-pid="xhs-tab-fitness">健身</button>
+  <button class="chip" data-pid="xhs-tab-digital">数码</button>
+  <button class="chip" data-pid="xhs-tab-study">学习</button>
+  <button class="chip" data-pid="xhs-tab-pet">萌宠</button>
+</nav>
+<main class="layout" data-pid="xhs-layout">
+  <section class="masonry" data-pid="xhs-masonry" aria-label="瀑布流笔记">
+    <article class="note" data-pid="xhs-note-1">
+      <div class="cover cover-tall" style="height:230px;background:linear-gradient(160deg,#d9e3df,#e07a4f)" data-pid="xhs-cover-1"><svg viewBox="0 0 200 230" preserveAspectRatio="none"><circle cx="160" cy="40" r="40" fill="#ffffff" opacity=".35"></circle><path d="M0 190 Q60 130 110 175 T200 145 V230 H0Z" fill="#ffffff" opacity=".25"></path></svg><span class="cover-tag" data-pid="xhs-covertag-1">周末食谱</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-1">一个人也要好好吃饭：十分钟搞定的暖心晚餐</p><div class="author" data-pid="xhs-author-1"><span class="mini-avatar" style="background:#e07a4f">厨</span><span>小厨日记</span><span class="likes" data-pid="xhs-likes-1">♥ 2.3万</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-2">
+      <div class="cover cover-short" style="height:165px;background:linear-gradient(160deg,#d9e3df,#e3f2ef)" data-pid="xhs-cover-2"><svg viewBox="0 0 200 165" preserveAspectRatio="none"><path d="M0 120 L60 55 L100 100 L145 30 L200 110 V165 H0Z" fill="#ffffff" opacity=".3"></path><circle cx="45" cy="35" r="18" fill="#ffffff" opacity=".5"></circle></svg><span class="cover-tag" data-pid="xhs-covertag-2">城市漫步</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-2">这条老街真的太好拍了，附完整步行路线地图</p><div class="author" data-pid="xhs-author-2"><span class="mini-avatar" style="background:#5c757b">拍</span><span>随手拍先生</span><span class="likes" data-pid="xhs-likes-2">♥ 8,912</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-3">
+      <div class="cover cover-tall" style="height:260px;background:linear-gradient(160deg,#d9e3df,#d9e3df)" data-pid="xhs-cover-3"><svg viewBox="0 0 200 260" preserveAspectRatio="none"><rect x="30" y="70" width="140" height="150" rx="12" fill="#ffffff" opacity=".28"></rect><circle cx="100" cy="130" r="35" fill="#ffffff" opacity=".4"></circle></svg><span class="cover-tag" data-pid="xhs-covertag-3">穿搭灵感</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-3">换季衣橱整理思路，基础款也能搭出新鲜感</p><div class="author" data-pid="xhs-author-3"><span class="mini-avatar" style="background:#5c757b">搭</span><span>一格衣橱</span><span class="likes" data-pid="xhs-likes-3">♥ 1.6万</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-4">
+      <div class="cover cover-short" style="height:150px;background:linear-gradient(160deg,#d9e3df,#d9e3df)" data-pid="xhs-cover-4"><svg viewBox="0 0 200 150" preserveAspectRatio="none"><path d="M0 150 Q50 40 100 100 T200 60 V150Z" fill="#ffffff" opacity=".28"></path></svg><span class="cover-tag" data-pid="xhs-covertag-4">居家好物</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-4">把阳台变成小花园的第 30 天，记录一下变化</p><div class="author" data-pid="xhs-author-4"><span class="mini-avatar" style="background:#5c757b">植</span><span>阳台种植日记</span><span class="likes" data-pid="xhs-likes-4">♥ 6,430</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-5">
+      <div class="cover cover-tall" style="height:245px;background:linear-gradient(160deg,#f4f7f5,#d9e3df)" data-pid="xhs-cover-5"><svg viewBox="0 0 200 245" preserveAspectRatio="none"><circle cx="100" cy="120" r="60" fill="#ffffff" opacity=".3"></circle><rect x="60" y="100" width="80" height="90" rx="8" fill="#ffffff" opacity=".2"></rect></svg><span class="cover-tag" data-pid="xhs-covertag-5">烘焙日常</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-5">零失败戚风蛋糕配方，新手也能一次成功</p><div class="author" data-pid="xhs-author-5"><span class="mini-avatar" style="background:#e07a4f">甜</span><span>甜品实验室</span><span class="likes" data-pid="xhs-likes-5">♥ 3.1万</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-6">
+      <div class="cover cover-short" style="height:175px;background:linear-gradient(160deg,#d9e3df,#f4f7f5)" data-pid="xhs-cover-6"><svg viewBox="0 0 200 175" preserveAspectRatio="none"><rect x="45" y="30" width="110" height="115" rx="10" fill="#ffffff" opacity=".45"></rect><path d="M60 60h80M60 85h60M60 110h70" stroke="#5c757b" stroke-width="5" opacity=".3"></path></svg><span class="cover-tag" data-pid="xhs-covertag-6">效率工具</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-6">我的笔记系统搭建过程，附模板和流程图</p><div class="author" data-pid="xhs-author-6"><span class="mini-avatar" style="background:#5c757b">记</span><span>效率研究所</span><span class="likes" data-pid="xhs-likes-6">♥ 9,765</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-7">
+      <div class="cover cover-tall" style="height:220px;background:linear-gradient(160deg,#d9e3df,#d9e3df)" data-pid="xhs-cover-7"><svg viewBox="0 0 200 220" preserveAspectRatio="none"><circle cx="70" cy="90" r="45" fill="#ffffff" opacity=".3"></circle><circle cx="140" cy="150" r="55" fill="#ffffff" opacity=".22"></circle></svg><span class="cover-tag" data-pid="xhs-covertag-7">护肤清单</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-7">换季护肤做减法，我的精简流程分享</p><div class="author" data-pid="xhs-author-7"><span class="mini-avatar" style="background:#e07a4f">美</span><span>护肤笔记</span><span class="likes" data-pid="xhs-likes-7">♥ 1.2万</span></div></div>
+    </article>
+    <article class="note" data-pid="xhs-note-8">
+      <div class="cover cover-short" style="height:185px;background:linear-gradient(160deg,#d9e3df,#5c757b)" data-pid="xhs-cover-8"><svg viewBox="0 0 200 185" preserveAspectRatio="none"><path d="M0 185 L70 70 L120 130 L200 40 V185Z" fill="#ffffff" opacity=".24"></path></svg><span class="cover-tag" data-pid="xhs-covertag-8">周末徒步</span></div>
+      <div class="note-body"><p class="note-title" data-pid="xhs-title-8">城市周边徒步路线，全程树荫不怕晒</p><div class="author" data-pid="xhs-author-8"><span class="mini-avatar" style="background:#0b6e75">徒</span><span>走出办公室</span><span class="likes" data-pid="xhs-likes-8">♥ 5,208</span></div></div>
+    </article>
+  </section>
+  <aside class="preview" data-pid="xhs-detail-preview" aria-label="笔记详情预览">
+    <div class="preview-head" data-pid="xhs-preview-head">笔记详情<button data-pid="xhs-preview-close" aria-label="关闭">✕</button></div>
+    <div class="preview-scroll" data-pid="xhs-preview-scroll">
+      <div class="preview-cover" style="background:linear-gradient(160deg,#d9e3df,#e07a4f)" data-pid="xhs-preview-cover"><svg viewBox="0 0 320 180" preserveAspectRatio="none"><circle cx="255" cy="35" r="45" fill="#ffffff" opacity=".3"></circle><path d="M0 150 Q80 90 160 135 T320 105 V180 H0Z" fill="#ffffff" opacity=".25"></path></svg></div>
+      <div class="preview-content">
+        <h3 data-pid="xhs-preview-title">一个人也要好好吃饭：十分钟搞定的暖心晚餐</h3>
+        <div class="preview-author" data-pid="xhs-preview-author"><span class="mini-avatar" style="background:#e07a4f">厨</span><span>小厨日记</span><button data-pid="xhs-preview-follow">关注</button></div>
+        <p class="preview-text" data-pid="xhs-preview-text">今天分享一套特别适合工作日的晚餐组合，准备时间不到十分钟。食材都是常见的，调味也简单，重点是顺序：先处理主食，再煎香配菜，最后统一装盘。<span class="topic">#晚餐吃什么</span> <span class="topic">#一人食</span></p>
+        <div class="preview-stats" data-pid="xhs-preview-stats"><span data-pid="xhs-stat-like">♥ 2.3万</span><span data-pid="xhs-stat-collect">☆ 8,420</span><span data-pid="xhs-stat-comment">💬 316</span></div>
+        <div class="comment" data-pid="xhs-comment-1"><span class="mini-avatar" style="background:#5c757b">A</span><div><b>阿柚</b><small>2小时前</small>看起来很清爽，明天就试试！</div></div>
+        <div class="comment" data-pid="xhs-comment-2"><span class="mini-avatar" style="background:#5c757b">M</span><div><b>慢慢来</b><small>5小时前</small>请问酱汁的比例是多少呀？<div class="comment-reply">作者回复：一勺生抽、半勺醋、少许糖，按口味调整就好。</div></div></div>
+        <div class="comment" data-pid="xhs-comment-3"><span class="mini-avatar" style="background:#5c757b">J</span><div><b>橘子汽水</b><small>昨天</small>已收藏，感谢分享～</div></div>
+      </div>
+    </div>
+    <div class="preview-input" data-pid="xhs-preview-input"><input placeholder="说点什么..." aria-label="写评论"><button type="button" data-pid="xhs-preview-send">发送</button></div>
+  </aside>
+</main>
+<div class="fab-label" data-pid="xhs-fab-label">发布笔记</div>
+<button class="fab" data-pid="xhs-fab" aria-label="发布笔记"><span>+</span></button>
+<nav class="variant-switcher" aria-label="原型变体切换">
+  <button type="button" data-step="-1" data-pid="xhs-switch-prev">上一个</button>
+  <span id="variant-label" data-pid="xhs-switch-label">A · 推荐瀑布流</span>
+  <button type="button" data-step="1" data-pid="xhs-switch-next">下一个</button>
+</nav>
+<script>
+(function () {
+  const order = ['A', 'B', 'C'];
+  const labels = { A: 'A · 推荐瀑布流', B: 'B · 详情置顶', C: 'C · 双列沉浸' };
+  function apply(v) {
+    document.documentElement.dataset.variant = v;
+    const label = document.getElementById('variant-label');
+    if (label) label.textContent = labels[v];
+    const u = new URL(window.location.href);
+    u.searchParams.set('variant', v);
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  const initial = new URL(window.location.href).searchParams.get('variant');
+  apply(order.includes(initial) ? initial : 'A');
+  document.addEventListener('click', e => {
+    const btn = e.target instanceof Element ? e.target.closest('.variant-switcher button[data-step]') : null;
+    if (!btn) return;
+    const i = order.indexOf(document.documentElement.dataset.variant);
+    apply(order[(i + Number(btn.dataset.step) + order.length) % order.length]);
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+
+<visbug-offscreen-label id="↑" style="--top: 1rem; --left: calc(50vw - 0.5rem); --max-width: 1854px; --position: fixed; --count: &quot;\00a0 3&quot;; --hover-text: &quot;\00a0 offscreen label: span .top-link&quot;; --label-bg: var(--theme-purple); display: none;"></visbug-offscreen-label><div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-xiaohongshu-explore-1"></i><i data-pid="ds-token-cn-xiaohongshu-explore-2"></i><i data-pid="ds-token-cn-xiaohongshu-explore-3"></i><i data-pid="ds-token-cn-xiaohongshu-explore-4"></i><i data-pid="ds-token-cn-xiaohongshu-explore-5"></i><i data-pid="ds-token-cn-xiaohongshu-explore-6"></i><i data-pid="ds-token-cn-xiaohongshu-explore-7"></i><i data-pid="ds-token-cn-xiaohongshu-explore-8"></i></div></body><omp-overlay></omp-overlay></html>

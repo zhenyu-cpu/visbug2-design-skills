@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业管理后台 - 原型演示</title>
+<style>
+:root{--line:#e3f2ef;--accent:#0b6e75;--primary-soft:#f4f7f5;--ok:#0b6e75;--warn:#e07a4f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:13px/1.5 var(--font);color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1440px,calc(100% - 32px));margin:0 auto}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:56px;background:#ffffff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s4);padding:0 var(--s5);position:sticky;top:0;z-index:50}
+.top-logo{font-size:20px;font-weight:800;color:var(--primary);white-space:nowrap}
+.searchform{display:flex;height:34px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;width:300px}
+.searchform input{flex:1;min-width:0;border:0;outline:0;padding:0 var(--s2)}
+.searchform button{border:0;background:var(--primary);color:#ffffff;padding:0 var(--s3)}
+.top-tools{margin-left:auto;display:flex;align-items:center;gap:var(--s4)}
+.iconbtn{border:0;background:transparent;color:var(--muted);width:28px;height:28px;display:grid;place-items:center}
+.iconbtn svg{width:18px;height:18px}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#e3f2ef,#d9e3df);display:grid;place-items:center;color:#ffffff;font-size:12px;font-weight:800}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"tree main";gap:var(--s4);padding:var(--s4) 0;align-items:start}
+.tree{grid-area:tree;background:#ffffff;border:1px solid var(--line);border-radius:var(--radius)}
+.main{grid-area:main;min-width:0}
+.page-title{font-size:26px;margin:0 0 var(--s4);font-weight:800}
+.tree-head{padding:var(--s4);font-weight:700;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s2)}
+.tree-head button{margin-left:auto;border:1px solid var(--primary);background:var(--primary-soft);color:var(--primary);border-radius:5px;padding:4px 10px;font-size:12px}
+.tree-search{padding:var(--s3);border-bottom:1px solid var(--line)}
+.tree-search input{width:100%;border:1px solid var(--line);border-radius:5px;padding:6px 8px;outline:0}
+.tree-list{list-style:none;margin:0;padding:var(--s2)}
+.tree-list li{padding:8px var(--s3);border-radius:6px;color:var(--muted);cursor:pointer}
+.tree-list li[data-current]{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.tree-list li.depth-2{padding-left:calc(var(--s5) + var(--s2))}
+.tree-list li.depth-3{padding-left:calc(var(--s6) + var(--s3))}
+.card{background:#ffffff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:var(--s4)}
+.card-head{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.card-head h3{margin:0;font-size:15px}
+.card-head .tail{margin-left:auto;color:var(--muted);font-size:12px}
+.card-body{padding:var(--s4)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.kpi{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3)}
+.kpi-label{font-size:12px;color:var(--muted)}
+.kpi-value{font-size:24px;font-weight:800;color:var(--primary)}
+.kpi-note{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:var(--s2)}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:var(--radius-pill)}
+.tabs button.active{background:var(--primary);color:#ffffff;font-weight:700}
+.toolbar{display:flex;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);background:#ffffff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar select,.toolbar input{border:1px solid var(--line);border-radius:5px;padding:6px 8px;outline:0;background:#ffffff}
+.toolbar button{border:1px solid var(--primary);background:var(--primary-soft);color:var(--primary);border-radius:5px;padding:6px 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px var(--s3);border-bottom:1px solid #f4f7f5;white-space:nowrap}
+th{background:#ffffff;color:var(--muted);font-weight:600}
+th button{border:0;background:transparent;color:inherit;padding:0;font-weight:600}
+th button[data-dir="asc"]::after{content:" ↑";color:var(--primary)}
+th button[data-dir="desc"]::after{content:" ↓";color:var(--primary)}
+tbody tr:hover{background:#ffffff}
+.state{display:inline-block;border-radius:var(--radius-pill);padding:1px 8px;font-size:11px;background:#f4f7f5;color:var(--accent)}
+.state.warn{background:#f4f7f5;color:var(--warn)}
+.state.ok{background:#e3f2ef;color:var(--ok)}
+.linkbtn{border:0;background:transparent;color:var(--accent);padding:0}
+.chartbox{width:100%;height:130px;display:block}
+.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+.role-card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.role-card h4{margin:0 0 var(--s2);font-size:14px}
+.role-card p{margin:0 0 var(--s3);font-size:12px;color:var(--muted)}
+.switch{display:inline-flex;align-items:center;gap:var(--s2);font-size:12px;color:var(--muted)}
+.switch i{width:32px;height:18px;border-radius:var(--radius-pill);background:#d9e3df;position:relative;display:inline-block}
+.switch i::before{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#ffffff}
+.switch.on i{background:var(--primary)}
+.switch.on i::before{left:16px}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.app-card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+.app-card h4{margin:0 0 var(--s2);font-size:13px}
+.app-card p{margin:0 0 var(--s3);font-size:11px;color:var(--muted)}
+.app-card button{border:1px solid var(--primary);background:#ffffff;color:var(--primary);border-radius:5px;padding:4px 10px;font-size:12px}
+.modal{position:fixed;inset:0;background:#16333a;display:grid;place-items:center;z-index:200}
+.modal[hidden]{display:none}
+.modal-card{width:min(440px,calc(100% - 32px));background:#ffffff;border-radius:12px;padding:var(--s5)}
+.modal-card h3{margin:0 0 var(--s3)}
+.modal-card label{display:block;font-size:12px;color:var(--muted);margin:var(--s2) 0 4px}
+.modal-card input,.modal-card select{width:100%;border:1px solid var(--line);border-radius:5px;padding:8px;outline:0;background:#ffffff}
+.modal-actions{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s4)}
+.modal-actions button{border:1px solid var(--line);background:#ffffff;border-radius:5px;padding:6px 14px}
+.modal-actions button:last-child{border-color:var(--primary);background:var(--primary);color:#ffffff}
+.variant-switcher{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:var(--s2);background:#16333a;color:#ffffff;padding:var(--s2) var(--s3);border-radius:var(--radius-pill);box-shadow:0 8px 24px #16333a;font-size:12px}
+.variant-switcher button{border:0;background:#ffffff;color:#ffffff;border-radius:var(--radius-pill);padding:5px 12px}
+.variant-switcher button:hover{background:var(--primary)}
+.variant-switcher span{min-width:110px;text-align:center;white-space:nowrap}
+html[data-variant="A"] .shell{grid-template-columns:260px minmax(0,1fr);grid-template-areas:"tree main"}
+html[data-variant="B"] .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"tree" "main"}
+html[data-variant="B"] .tree-list{display:flex;flex-wrap:wrap;gap:var(--s2)}
+html[data-variant="B"] .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+html[data-variant="B"] .main>.wide{grid-column:1/-1;margin:0}
+html[data-variant="B"] .kpis{grid-template-columns:repeat(2,1fr)}
+html[data-variant="C"] .shell{grid-template-columns:minmax(0,1fr) 240px;grid-template-areas:"main tree"}
+html[data-variant="C"] .main{display:flex;flex-direction:column}
+html[data-variant="C"] [data-pid$="-audit"]{order:-1}
+html[data-variant="C"] .app-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1080px){.shell,.shell[style]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"tree" "main"!important}.main{display:block!important}.tree-list{display:flex;flex-wrap:wrap;gap:var(--s2)}.kpis{grid-template-columns:repeat(2,1fr)}}
+    /* === tob token system · cn === */
+    :root {
+      --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --ink: #16333a; --muted: #5c757b; --primary: #e07a4f;
+      --paper: #f4f7f5; --surface: #f4f7f5;
+      --radius: 8px; --radius-pill: 999px;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    }
+    body { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background: var(--paper) !important; }
+    [data-pid] { font-family: var(--font) !important; font-size: 16px !important; line-height: 1.5 !important; color: var(--ink) !important; background-color: var(--paper) !important; padding: 0 !important; margin: 0 !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+    [data-pid] [data-pid] { background-color: var(--paper) !important; }
+    [data-pid*="section"], [data-pid*="panel"], [data-pid*="card"], [data-pid*="bar"], [data-pid*="header"], [data-pid*="footer"], [data-pid*="nav"], [data-pid*="list"], [data-pid*="grid"], [data-pid*="sidebar"], [data-pid*="aside"], [data-pid*="toolbar"], [data-pid*="content"], [data-pid*="main"], [data-pid*="table"], [data-pid*="chart"], [data-pid*="modal"], [data-pid*="form"], [data-pid*="hero"], [data-pid*="wrap"], [data-pid*="box"], [data-pid*="shell"], [data-pid*="layout"] { padding: var(--s4) !important; }
+    [data-pid*="sub"], [data-pid*="desc"], [data-pid*="meta"], [data-pid*="note"], [data-pid*="time"], [data-pid*="tag"], [data-pid*="status"], [data-pid*="crumb"], [data-pid*="nav"], [data-pid*="tab"], [data-pid*="label"], [data-pid*="date"], [data-pid*="owner"], [data-pid*="site"] { color: var(--muted) !important; font-size: 12px !important; }
+    [data-pid*="title"], [data-pid*="name"], [data-pid*="price"], [data-pid*="total"], [data-pid*="cta"], [data-pid*="action"], [data-pid*="heading"], [data-pid*="value"], [data-pid*="count"], [data-pid*="metric"], [data-pid*="amount"], [data-pid*="kpi"] { color: var(--primary) !important; font-size: 24px !important; }
+    [data-pid$="-page-title"] { color: var(--ink) !important; font-size: 40px !important; }
+    [data-pid*="avatar"], [data-pid*="dot-"], [data-pid*="icon"], [data-pid*="face"] { border-radius: 50% !important; }
+    [data-pid*="badge"], [data-pid*="chip"], [data-pid*="pill"], [data-pid*="toggle"] { border-radius: var(--radius-pill) !important; }
+    .variant-switcher { box-shadow: none !important; }
+</style>
+<script type="module" src="/skills/visbug2-workbench/adapter.template.js"></script>
+<style>
+.ds-token-strip{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
+.ds-token-strip > i{display:block;width:1px;height:1px}
+.ds-token-strip > i:nth-child(1){color:#16333a !important;background-color:#ffffff !important}
+.ds-token-strip > i:nth-child(2){color:#5c757b !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(3){color:#ffffff !important;background-color:#16333a !important}
+.ds-token-strip > i:nth-child(4){color:#16333a !important;background-color:#d9e3df !important}
+.ds-token-strip > i:nth-child(5){color:#16333a !important;background-color:#e3f2ef !important}
+.ds-token-strip > i:nth-child(6){color:#ffffff !important;background-color:#0b6e75 !important}
+.ds-token-strip > i:nth-child(7){color:#e3f2ef !important;background-color:#f4f7f5 !important}
+.ds-token-strip > i:nth-child(8){color:#ffffff !important;background-color:#e07a4f !important}
+</style></head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="fs-grid" viewBox="0 0 100 100"><rect x="14" y="14" width="32" height="32" fill="currentColor"/><rect x="54" y="14" width="32" height="32" fill="currentColor"/><rect x="14" y="54" width="32" height="32" fill="currentColor"/><rect x="54" y="54" width="32" height="32" fill="currentColor"/></symbol><symbol id="fs-bell" viewBox="0 0 100 100"><path d="M28 68h44l-6-10V44a16 16 0 0 0-32 0v14z" fill="currentColor"/></symbol><symbol id="fs-search" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="currentColor" stroke-width="8"/><path d="m62 62 24 24" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></symbol></svg>
+
+<header class="topbar" data-pid="fs-topbar">
+  <span class="top-logo" data-pid="fs-logo">企业管理后台</span>
+  <form class="searchform" data-pid="fs-search-form" onsubmit="return false"><input type="text" value="搜索成员、部门或应用" aria-label="全局搜索" data-pid="fs-search-input"><button type="submit" data-pid="fs-search-btn">搜索</button></form>
+  <div class="top-tools" data-pid="fs-top-tools">
+    <button type="button" class="iconbtn" aria-label="通知" data-pid="fs-tool-notify"><svg aria-hidden="true"><use href="#fs-bell"/></svg></button>
+    <button type="button" class="iconbtn" aria-label="应用" data-pid="fs-tool-apps"><svg aria-hidden="true"><use href="#fs-grid"/></svg></button>
+    <button type="button" class="iconbtn" aria-label="搜索" data-pid="fs-tool-search"><svg aria-hidden="true"><use href="#fs-search"/></svg></button>
+    <span class="avatar" data-pid="fs-avatar">管</span>
+  </div>
+</header>
+
+<div class="wrap shell" data-pid="fs-shell">
+  <aside class="tree" data-pid="fs-dept-tree">
+    <div class="tree-head" data-pid="fs-dept-head">部门树 <button type="button" data-modal-open data-pid="fs-modal-open">新增部门</button></div>
+    <div class="tree-search" data-pid="fs-dept-search"><input type="text" placeholder="搜索部门" aria-label="搜索部门" data-pid="fs-dept-search-input"></div>
+    <ul class="tree-list" data-pid="fs-dept-list" data-tabs>
+      <li data-nav="root" data-current="true" data-pid="fs-dept-1">全部成员</li>
+      <li class="depth-2" data-nav="product" data-pid="fs-dept-2">产品中心</li>
+      <li class="depth-2" data-nav="tech" data-pid="fs-dept-3">研发中心</li>
+      <li class="depth-3" data-nav="frontend" data-pid="fs-dept-4">前端组</li>
+      <li class="depth-3" data-nav="backend" data-pid="fs-dept-5">后端组</li>
+      <li class="depth-2" data-nav="market" data-pid="fs-dept-6">市场部</li>
+      <li class="depth-2" data-nav="hr" data-pid="fs-dept-7">人力资源部</li>
+    </ul>
+  </aside>
+
+  <main class="main" data-pid="fs-main">
+    <h1 class="page-title wide" data-pid="fs-page-title">组织概览</h1>
+
+    <section class="card wide" data-pid="fs-org-overview">
+      <div class="card-head" data-pid="fs-org-head"><h3 data-pid="fs-org-title">组织概览</h3><span class="tail" data-pid="fs-org-note">数据截至 2026-06-12</span></div>
+      <div class="card-body"><div class="kpis" data-pid="fs-org-kpi-grid">
+        <div class="kpi" data-pid="fs-org-kpi-1"><div class="kpi-label" data-pid="fs-org-label-1">成员总数</div><div class="kpi-value" data-pid="fs-org-value-1">248</div><div class="kpi-note" data-pid="fs-org-meta-1">本月新增 12</div></div>
+        <div class="kpi" data-pid="fs-org-kpi-2"><div class="kpi-label" data-pid="fs-org-label-2">部门数量</div><div class="kpi-value" data-pid="fs-org-value-2">18</div><div class="kpi-note" data-pid="fs-org-meta-2">含 6 个二级部门</div></div>
+        <div class="kpi" data-pid="fs-org-kpi-3"><div class="kpi-label" data-pid="fs-org-label-3">管理员</div><div class="kpi-value" data-pid="fs-org-value-3">9</div><div class="kpi-note" data-pid="fs-org-meta-3">超级管理员 2</div></div>
+        <div class="kpi" data-pid="fs-org-kpi-4"><div class="kpi-label" data-pid="fs-org-label-4">已启用应用</div><div class="kpi-value" data-pid="fs-org-value-4">32</div><div class="kpi-note" data-pid="fs-org-meta-4">本周新增 3</div></div>
+      </div><svg class="chartbox" viewBox="0 0 700 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120H700" stroke="#e3f2ef" stroke-width="2"/><rect x="40" y="72" width="70" height="48" fill="#d9e3df"/><rect x="140" y="56" width="70" height="64" fill="#e07a4f"/><rect x="240" y="82" width="70" height="38" fill="#d9e3df"/><rect x="340" y="46" width="70" height="74" fill="#e07a4f"/><rect x="440" y="66" width="70" height="54" fill="#d9e3df"/><rect x="540" y="34" width="70" height="86" fill="#e07a4f"/></svg></div>
+    </section>
+
+    <section class="card wide" data-pid="fs-members">
+      <div class="card-head" data-pid="fs-members-head"><h3 data-pid="fs-members-title">成员管理</h3><div class="tabs" data-pid="fs-member-tabs" data-tabs><button type="button" class="active" data-tab="all" data-pid="fs-mtab-1">全部成员</button><button type="button" data-tab="active" data-pid="fs-mtab-2">已激活</button><button type="button" data-tab="invited" data-pid="fs-mtab-3">待加入</button></div></div>
+      <div class="toolbar" data-pid="fs-member-filter"><select aria-label="成员状态" data-pid="fs-member-status"><option>全部状态</option><option>已激活</option><option>已禁用</option><option>待加入</option></select><input type="text" placeholder="姓名 / 邮箱 / 手机号" data-pid="fs-member-search"><button type="button" data-pid="fs-member-filter-btn">筛选</button><button type="button" data-reset data-pid="fs-member-reset">重置</button></div>
+      <div style="overflow:auto"><table data-pid="fs-member-table">
+        <thead><tr><th><button type="button" data-sort data-pid="fs-member-sort-1">成员</button></th><th>部门</th><th>角色</th><th><button type="button" data-sort data-pid="fs-member-sort-2">加入时间</button></th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr data-pid="fs-member-row-1"><td data-pid="fs-member-name-1">张明 · zhangming@example.com</td><td data-pid="fs-member-dept-1">产品中心</td><td data-pid="fs-member-role-1">管理员</td><td data-pid="fs-member-date-1">2025-08-12</td><td><span class="state ok" data-pid="fs-member-state-1">已激活</span></td><td><button type="button" class="linkbtn" data-pid="fs-member-action-1">编辑</button></td></tr>
+          <tr data-pid="fs-member-row-2"><td data-pid="fs-member-name-2">李欣 · lixin@example.com</td><td data-pid="fs-member-dept-2">研发中心</td><td data-pid="fs-member-role-2">普通成员</td><td data-pid="fs-member-date-2">2025-09-03</td><td><span class="state ok" data-pid="fs-member-state-2">已激活</span></td><td><button type="button" class="linkbtn" data-pid="fs-member-action-2">编辑</button></td></tr>
+          <tr data-pid="fs-member-row-3"><td data-pid="fs-member-name-3">王宇 · wangyu@example.com</td><td data-pid="fs-member-dept-3">前端组</td><td data-pid="fs-member-role-3">部门主管</td><td data-pid="fs-member-date-3">2026-01-18</td><td><span class="state ok" data-pid="fs-member-state-3">已激活</span></td><td><button type="button" class="linkbtn" data-pid="fs-member-action-3">编辑</button></td></tr>
+          <tr data-pid="fs-member-row-4"><td data-pid="fs-member-name-4">陈晨 · chenchen@example.com</td><td data-pid="fs-member-dept-4">市场部</td><td data-pid="fs-member-role-4">普通成员</td><td data-pid="fs-member-date-4">2026-04-22</td><td><span class="state warn" data-pid="fs-member-state-4">待加入</span></td><td><button type="button" class="linkbtn" data-pid="fs-member-action-4">重发邀请</button></td></tr>
+          <tr data-pid="fs-member-row-5"><td data-pid="fs-member-name-5">赵敏 · zhaomin@example.com</td><td data-pid="fs-member-dept-5">人力资源部</td><td data-pid="fs-member-role-5">普通成员</td><td data-pid="fs-member-date-5">2026-05-30</td><td><span class="state" data-pid="fs-member-state-5">已禁用</span></td><td><button type="button" class="linkbtn" data-pid="fs-member-action-5">启用</button></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" data-pid="fs-permissions">
+      <div class="card-head" data-pid="fs-permissions-head"><h3 data-pid="fs-permissions-title">权限配置</h3><div class="tabs" data-pid="fs-role-tabs" data-tabs><button type="button" class="active" data-tab="role" data-pid="fs-ptab-1">角色管理</button><button type="button" data-tab="scope" data-pid="fs-ptab-2">数据权限</button></div></div>
+      <div class="card-body"><div class="role-grid" data-pid="fs-role-grid">
+        <div class="role-card" data-pid="fs-role-1"><h4 data-pid="fs-role-title-1">超级管理员</h4><p data-pid="fs-role-desc-1">可管理全部组织设置、成员与应用。</p><span class="switch on" data-pid="fs-role-toggle-1"><i></i>已启用</span></div>
+        <div class="role-card" data-pid="fs-role-2"><h4 data-pid="fs-role-title-2">部门主管</h4><p data-pid="fs-role-desc-2">可管理本部门成员与审批流程。</p><span class="switch on" data-pid="fs-role-toggle-2"><i></i>已启用</span></div>
+        <div class="role-card" data-pid="fs-role-3"><h4 data-pid="fs-role-title-3">应用管理员</h4><p data-pid="fs-role-desc-3">可配置应用授权与可见范围。</p><span class="switch on" data-pid="fs-role-toggle-3"><i></i>已启用</span></div>
+        <div class="role-card" data-pid="fs-role-4"><h4 data-pid="fs-role-title-4">普通成员</h4><p data-pid="fs-role-desc-4">仅访问被授权的应用与数据。</p><span class="switch" data-pid="fs-role-toggle-4"><i></i>自定义中</span></div>
+      </div></div>
+    </section>
+
+    <section class="card" data-pid="fs-apps">
+      <div class="card-head" data-pid="fs-apps-head"><h3 data-pid="fs-apps-title">应用管理</h3><span class="tail" data-pid="fs-apps-note">已安装 32 个应用</span></div>
+      <div class="card-body"><div class="app-grid" data-pid="fs-app-grid">
+        <div class="app-card" data-pid="fs-app-1"><h4 data-pid="fs-app-title-1">审批中心</h4><p data-pid="fs-app-desc-1">6 个流程模板运行中</p><button type="button" data-pid="fs-app-action-1">配置</button></div>
+        <div class="app-card" data-pid="fs-app-2"><h4 data-pid="fs-app-title-2">考勤打卡</h4><p data-pid="fs-app-desc-2">覆盖 18 个部门</p><button type="button" data-pid="fs-app-action-2">配置</button></div>
+        <div class="app-card" data-pid="fs-app-3"><h4 data-pid="fs-app-title-3">云文档</h4><p data-pid="fs-app-desc-3">成员活跃率 86%</p><button type="button" data-pid="fs-app-action-3">配置</button></div>
+        <div class="app-card" data-pid="fs-app-4"><h4 data-pid="fs-app-title-4">会议助手</h4><p data-pid="fs-app-desc-4">本周预约 124 场</p><button type="button" data-pid="fs-app-action-4">配置</button></div>
+      </div></div>
+    </section>
+
+    <section class="card wide" data-pid="fs-audit">
+      <div class="card-head" data-pid="fs-audit-head"><h3 data-pid="fs-audit-title">审计日志</h3><div class="tabs" data-pid="fs-audit-tabs" data-tabs><button type="button" class="active" data-tab="all" data-pid="fs-atab-1">全部事件</button><button type="button" data-tab="login" data-pid="fs-atab-2">登录事件</button><button type="button" data-tab="config" data-pid="fs-atab-3">配置变更</button></div></div>
+      <div class="toolbar" data-pid="fs-audit-filter"><select aria-label="事件类型" data-pid="fs-audit-type"><option>全部类型</option><option>成员变更</option><option>权限变更</option><option>应用配置</option></select><input type="text" placeholder="操作人 / 事件描述" data-pid="fs-audit-search"><button type="button" data-pid="fs-audit-filter-btn">查询</button></div>
+      <div style="overflow:auto"><table data-pid="fs-audit-table">
+        <thead><tr><th><button type="button" data-sort data-pid="fs-audit-sort-1">时间</button></th><th>操作人</th><th>事件</th><th>对象</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr data-pid="fs-audit-row-1"><td data-pid="fs-audit-time-1">06-12 10:14</td><td data-pid="fs-audit-owner-1">admin</td><td data-pid="fs-audit-event-1">修改成员角色</td><td data-pid="fs-audit-target-1">李欣</td><td><span class="state ok" data-pid="fs-audit-result-1">成功</span></td></tr>
+          <tr data-pid="fs-audit-row-2"><td data-pid="fs-audit-time-2">06-12 09:38</td><td data-pid="fs-audit-owner-2">admin</td><td data-pid="fs-audit-event-2">新增应用授权</td><td data-pid="fs-audit-target-2">审批中心</td><td><span class="state ok" data-pid="fs-audit-result-2">成功</span></td></tr>
+          <tr data-pid="fs-audit-row-3"><td data-pid="fs-audit-time-3">06-11 17:20</td><td data-pid="fs-audit-owner-3">ops01</td><td data-pid="fs-audit-event-3">调整部门结构</td><td data-pid="fs-audit-target-3">研发中心</td><td><span class="state warn" data-pid="fs-audit-result-3">需复核</span></td></tr>
+          <tr data-pid="fs-audit-row-4"><td data-pid="fs-audit-time-4">06-11 14:06</td><td data-pid="fs-audit-owner-4">system</td><td data-pid="fs-audit-event-4">成员登录</td><td data-pid="fs-audit-target-4">张明</td><td><span class="state ok" data-pid="fs-audit-result-4">成功</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" data-pid="fs-modal" data-modal hidden><div class="modal-card" data-pid="fs-modal-card"><h3 data-pid="fs-modal-title">新增部门</h3><form data-pid="fs-modal-form" onsubmit="return false"><label data-pid="fs-modal-label-1">部门名称</label><input type="text" placeholder="输入部门名称" data-pid="fs-modal-field-1"><label data-pid="fs-modal-label-2">上级部门</label><select data-pid="fs-modal-field-2"><option>全部成员</option><option>产品中心</option><option>研发中心</option></select><div class="modal-actions" data-pid="fs-modal-actions"><button type="button" data-modal-close data-pid="fs-modal-close">取消</button><button type="submit" data-pid="fs-modal-submit">保存</button></div></form></div></div>
+
+<nav class="variant-switcher" aria-label="原型变体切换"><button type="button" data-step="-1">上一个</button><span id="variant-label">A · 部门树左置</span><button type="button" data-step="1">下一个</button></nav>
+<script>
+(function(){
+  var order=['A','B','C'];
+  var labels={A:'A · 部门树左置',B:'B · 双列面板',C:'C · 日志优先'};
+  function apply(v){
+    document.documentElement.dataset.variant=v;
+    var label=document.getElementById('variant-label');
+    if(label) label.textContent=labels[v]||v;
+    var p=new URLSearchParams(location.search);
+    p.set('variant',v);
+    history.replaceState(null,'',location.pathname+'?'+p.toString()+location.hash);
+  }
+  var initial=new URLSearchParams(location.search).get('variant');
+  apply(order.indexOf(initial)>=0?initial:'A');
+  document.addEventListener('click',function(e){
+    var t=e.target instanceof Element?e.target:null;
+    if(!t) return;
+    var sw=t.closest('.variant-switcher button[data-step]');
+    if(sw){var i=order.indexOf(document.documentElement.dataset.variant);apply(order[(i+Number(sw.dataset.step)+order.length)%order.length]);e.stopPropagation();return;}
+    var nav=t.closest('[data-nav]');
+    if(nav){var group=nav.parentElement;group.querySelectorAll('[data-nav]').forEach(function(x){delete x.dataset.current;});nav.dataset.current='true';return;}
+    var tab=t.closest('[data-tab]');
+    if(tab){var box=tab.closest('[data-tabs]')||tab.parentElement;box.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('active');});tab.classList.add('active');return;}
+    var sort=t.closest('[data-sort]');
+    if(sort){sort.dataset.dir=sort.dataset.dir==='asc'?'desc':'asc';return;}
+    var open=t.closest('[data-modal-open]');
+    if(open){var m=document.querySelector('[data-modal]');if(m)m.hidden=false;return;}
+    var close=t.closest('[data-modal-close]');
+    if(close){var m2=document.querySelector('[data-modal]');if(m2)m2.hidden=true;return;}
+    var reset=t.closest('[data-reset]');
+    if(reset){var bar=reset.parentElement;bar.querySelectorAll('input,select').forEach(function(x){if(x.tagName==='SELECT')x.selectedIndex=0;else x.value='';});return;}
+  },true);
+})();
+</script>
+<div class="ds-token-strip" aria-hidden="true"><i data-pid="ds-token-cn-feishu-admin-1"></i><i data-pid="ds-token-cn-feishu-admin-2"></i><i data-pid="ds-token-cn-feishu-admin-3"></i><i data-pid="ds-token-cn-feishu-admin-4"></i><i data-pid="ds-token-cn-feishu-admin-5"></i><i data-pid="ds-token-cn-feishu-admin-6"></i><i data-pid="ds-token-cn-feishu-admin-7"></i><i data-pid="ds-token-cn-feishu-admin-8"></i></div></body>
+</html>
